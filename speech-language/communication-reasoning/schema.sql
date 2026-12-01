@@ -74,7 +74,7 @@ grant select,insert on public.toolkit_assignments,public.toolkit_attempts to aut
 
 create function public.toolkit_validate_attempt() returns trigger
 language plpgsql security invoker set search_path='' as $$
-declare a public.toolkit_assignments; k text; count_value numeric; rating jsonb; p jsonb:=new.payload;
+declare a public.toolkit_assignments; k text; count_value numeric; rating jsonb; p jsonb:=new.payload; pilot jsonb:=p->'pilot';
 begin
  select * into a from public.toolkit_assignments where id=new.assignment_id and participant_id=new.participant_id;
  if not found then raise exception 'Assignment unavailable'; end if;
@@ -113,6 +113,28 @@ begin
  or p->>'stage' in ('Watch a model','Try together') or p->>'performance'='supported'
  or (p->'support'->>'verbal')::numeric+(p->'support'->>'specific')::numeric+(p->'support'->>'modelling')::numeric>0
  or p->'support'->>'visual'='prompted') then raise exception 'First response must precede teaching'; end if;
+ if p ? 'pilot' then
+  if jsonb_typeof(pilot) is distinct from 'object' or pilot->>'version' is distinct from '1'
+   or coalesce(p->>'entryType','response')<>'response'
+   or a.module_id not in ('F02.2','F04.3','F07','F01.3','F09.1','F09.2')
+   or coalesce(pilot->>'series','') !~ '^[a-z][a-z0-9-]{0,31}$'
+   or coalesce(pilot->>'item','') !~ '^[a-z][a-z0-9-]{0,31}$'
+   or coalesce(pilot->>'exposure','') not in ('unseen','practised','unknown')
+   or coalesce(pilot->>'result','') not in ('met','not-met','not-sampled')
+   or p->>'phase' is distinct from case pilot->>'phase' when 'baseline' then 'first' when 'practice' then 'teaching'
+     when 'transfer' then 'transfer' when 'maintenance' then 'transfer' end
+  then raise exception 'Invalid pilot record'; end if;
+  if pilot->>'result'<>'not-sampled' and pilot->>'phase' in ('baseline','transfer') and pilot->>'exposure'<>'unseen'
+  then raise exception 'Pilot baseline and transfer require an unpracticed item'; end if;
+  if (pilot->>'result'='not-sampled') is distinct from (p->>'performance'='not-observed')
+   or (pilot->>'result'<>'not-sampled' and p->'support'->>'visual'='not-observed')
+  then raise exception 'Pilot result and observed conditions disagree'; end if;
+  if pilot->>'phase'<>'practice' and (p->>'performance'='supported'
+   or coalesce(p->>'modelViewed','')<>'false' or coalesce(p->>'backgroundRevealed','')<>'false'
+   or p->>'stage' in ('Watch a model','Try together') or p->'support'->>'visual'='prompted'
+   or (p->'support'->>'verbal')::numeric+(p->'support'->>'specific')::numeric+(p->'support'->>'modelling')::numeric>0)
+  then raise exception 'Pilot probes must precede teaching'; end if;
+ end if;
  if p->>'firstResponseId' is not null then
   if p->>'phase'='first' then raise exception 'First response cannot link another first response'; end if;
   if not exists(select 1 from public.toolkit_attempts t where t.id=(p->>'firstResponseId')::uuid and t.assignment_id=a.id and t.participant_id=new.participant_id and t.payload->>'phase'='first') then raise exception 'Invalid first response link'; end if;

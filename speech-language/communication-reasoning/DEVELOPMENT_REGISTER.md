@@ -85,3 +85,14 @@ Duplicate copies of the request are consolidated into one update. Existing IDs, 
 Verification: seven automated test groups pass in Edge, including selection-before-comparison, three-subject evidence persistence, separate output format, mobile width, retained F04.3 evidence fields, unexpected-question scripts, and enjoyment without scoring/saving. Existing sample isolation, private export exclusion and simulated cloud retry/sign-out tests remain passing. Fixed narrow-screen matrix overflow by containing horizontal scrolling within the table.
 
 These are prototype implementations, not clinical validation. Live participant assignments, saved responses and longitudinal measurement remain blocked on isolated database execution, RLS denial tests, approved host sign-in integration and explicit release authorisation. No live schema changes, deployment, merge or identifiable participant content are included. Earlier queued F08.2/F10.2/F11.2 work and safety/access priorities retain their order.
+
+## Evidence and measurement review — 1 December 2026
+
+| ID | Development | Status |
+|---|---|---|
+| CRT-030 | Evidence rationale and pilot protocol | Selective targeted review, scope and limits documented. Explicit text structure and guided inferencing have supporting research. Toolkit efficacy, transfer to real interaction and scoring agreement remain untested. |
+| CRT-031 | Quick longitudinal pilot record | Built for F01.3, F02.2, F04.3, F07, F09.1 and F09.2. One criterion per opportunity with comparable-series/item codes, exposure, phase, result or not sampled, and existing cue fields. Earliest versions retain their original record shape. |
+| CRT-032 | Data recording review | Corrected assignment clearing an existing draft. Worked relational examples mark teaching exposure. Oral pilot probes can save without building a teaching matrix. Synthetic-only pilot CSV omits responses, notes and participant identifiers. |
+| CRT-033 | Integration recheck | Beam, Therapy-Games and PAT main heads matched earlier inspection. Track advanced with consultation-only file changes. Metadata confirmed Track participant and therapy tables, with no toolkit tables and no available database branch. No live rows read. |
+
+Eight automated test groups passed. Before using identifiable records, review scoring and sample parity with a clinician, run the proposed schema and seed with synthetic identities in an isolated database, test signed-in save/read-back and permission denial/revocation, and confirm the amendment workflow. Browser tests do not exercise live access policies.

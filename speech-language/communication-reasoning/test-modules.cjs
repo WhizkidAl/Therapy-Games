@@ -65,8 +65,75 @@ test('Update 03: comparison gate, multi-subject persistence, relational explanat
  await page.fill('#r-subject-0','Bicycle');await page.fill('#r-subject-1','Bus');await page.check('#dimension-function');await page.check('#dimension-mechanism');await page.locator('#buildMatrix').click();await page.fill('#r-compare-function-0-attribute','Carries a rider');await page.fill('#r-compare-function-0-evidence','Synthetic description');await page.locator('#addSubject').click();await page.fill('#r-subject-2','Train');assert.equal(await page.locator('#r-compare-function-0-attribute').inputValue(),'Carries a rider');await page.fill('#r-compare-function-2-example','Fictional commuter service');await page.fill('#r-comparative-output','Both carry passengers, whereas their mechanisms differ.');await page.selectOption('#comparisonFormat','oral');await page.locator('#save').click();assert.equal(await page.locator('#history tr').count(),1);
  let saved=await page.evaluate(()=>JSON.parse(sessionStorage.getItem('wk-toolkit-synthetic-v2')).attempts);assert.equal(saved[0].payload.responses['comparison-format'],'oral');assert.equal(saved[0].payload.responses['subject-2'],'Train');assert.equal(saved[0].payload.responses['compare-function-0-evidence'],'Synthetic description');assert.equal(saved[0].payload.activityVersion,'0.3.0');
  await page.setViewportSize({width:390,height:844});assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
- await page.locator('#library button').filter({hasText:'F04 ·'}).click();await page.locator('#relational summary').click();assert.equal(await page.locator('[data-response^="relational-"]').count(),5);assert.equal(await page.locator('#r-purpose-basis').count(),1);assert.equal(await page.locator('#r-effect-basis').count(),1);
+ await page.locator('#library button').filter({hasText:'F04 ·'}).click();await page.locator('#relational > summary').click();assert.equal(await page.locator('[data-response^="relational-"]').count(),5);assert.equal(await page.locator('#r-purpose-basis').count(),1);assert.equal(await page.locator('#r-effect-basis').count(),1);
  await page.locator('#library button').filter({hasText:'F01 ·'}).click();await page.selectOption('#module','F01.3');assert.equal(await page.locator('#r-understand').count(),1);assert.match(await page.locator('#practice').innerText(),/moment to think/);
  await page.locator('#library button').filter({hasText:'F09 ·'}).click();await page.selectOption('#mode','enjoy');assert.equal(await page.locator('#capture').isVisible(),false);assert.equal(await page.locator('#review').isVisible(),false);await page.fill('#r-topic','A synthetic surprising ending');assert.equal(await page.locator('[data-response^="humour-"]').count(),6);saved=await page.evaluate(()=>JSON.parse(sessionStorage.getItem('wk-toolkit-synthetic-v2')).attempts);assert.equal(saved.length,1);await page.selectOption('#mode','teach-me');assert.equal(await page.locator('#capture').isVisible(),true);assert.equal(await page.locator('#r-topic').count(),1);await page.selectOption('#mode','investigate');assert.equal(await page.locator('#r-topic').count(),1);assert.deepEqual(errors,[]);
  }finally{await browser.close()}
+});
+test('pilot keeps baseline, supported practice, transfer and missing observations distinct',async()=>{
+ const browser=await chromium.launch({headless:true,channel:'msedge'});
+ try {
+  const page=await browser.newPage();
+  const errors=[];
+  page.on('pageerror',e=>errors.push(e.message));
+  await page.goto(pathToFileURL(path.join(__dirname,'index.html')).href);
+  await page.locator('#library button').filter({hasText:'F04 ·'}).click();
+  await page.fill('#r-action','FICTIONAL_FREE_TEXT');
+  await page.locator('#assign').click();
+  assert.equal(await page.locator('#r-action').inputValue(),'FICTIONAL_FREE_TEXT');
+  async function card({phase,item,exposure,result,performance,visual,date}) {
+   await page.locator('#pilotPanel summary').click();
+   await page.fill('#pilotSeries','explain-a');
+   await page.fill('#pilotItem',item);
+   await page.selectOption('#pilotPhase',phase);
+   await page.selectOption('#pilotExposure',exposure);
+   await page.selectOption('#pilotResult',result);
+   await page.selectOption('#performance',performance);
+   await page.selectOption('#visual',visual);
+   await page.selectOption('#presentation','oral');
+   await page.selectOption('#complexity','concrete');
+   await page.selectOption('#familiarity','familiar');
+   await page.fill('#sessionDate',date);
+  }
+  await card({phase:'baseline',item:'probe-01',exposure:'unknown',result:'not-met',performance:'independent',visual:'none',date:'2026-12-01'});
+  await page.locator('#save').click();
+  assert.match(await page.locator('#status').innerText(),/unpracticed item/);
+  await page.selectOption('#pilotExposure','unseen');
+  await page.locator('#save').click();
+  await page.locator('#newResponse').click();
+  await card({phase:'practice',item:'practice-01',exposure:'practised',result:'met',performance:'supported',visual:'prompted',date:'2026-12-01'});
+  await page.fill('#specific','1');
+  await page.locator('#save').click();
+  await page.locator('#newResponse').click();
+  await card({phase:'transfer',item:'probe-02',exposure:'unseen',result:'met',performance:'independent',visual:'none',date:'2026-12-08'});
+  await page.locator('#relational > summary').first().click();
+  await page.getByText('Show worked examples (changes task conditions)',{exact:true}).click();
+  await page.locator('#save').click();
+  assert.match(await page.locator('#status').innerText(),/before teaching/);
+  await page.on('dialog',d=>d.accept());
+  await page.locator('#newResponse').click();
+  await card({phase:'transfer',item:'probe-03',exposure:'unseen',result:'met',performance:'independent',visual:'none',date:'2026-12-08'});
+  await page.locator('#save').click();
+  await page.locator('#newResponse').click();
+  await card({phase:'maintenance',item:'probe-04',exposure:'unseen',result:'not-sampled',performance:'not-observed',visual:'not-observed',date:'2026-12-15'});
+  await page.locator('#save').click();
+  await page.reload();
+  await page.locator('#library button').filter({hasText:'F04 ·'}).click();
+  assert.equal(await page.locator('#pilotRows li').count(),4);
+  const download=page.waitForEvent('download');
+  await page.locator('#exportPilot').click();
+  const csv=fs.readFileSync(await (await download).path(),'utf8');
+  assert.match(csv,/"explain-a","probe-03","transfer","unseen","met"/);
+  assert.match(csv,/"maintenance","unseen","not-sampled"/);
+  assert.doesNotMatch(csv,/FICTIONAL_FREE_TEXT|demo-01|probe-02/);
+  await page.selectOption('#participant','demo-02');
+  assert.equal(await page.locator('#pilotHistory').isVisible(),false);
+  await page.locator('#library button').filter({hasText:'F07 ·'}).click();
+  await page.locator('#assign').click();
+  await card({phase:'baseline',item:'probe-01',exposure:'unseen',result:'met',performance:'independent',visual:'none',date:'2026-12-01'});
+  await page.locator('#save').click();
+  assert.match(await page.locator('#pilotRows').innerText(),/baseline.*unseen.*met/);
+  assert.equal(await page.locator('#r-comparative-output').count(),0);
+  assert.deepEqual(errors,[]);
+ } finally { await browser.close(); }
 });

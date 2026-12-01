@@ -49,3 +49,7 @@ Select F01, assign F01.2, save a question in Things I Wonder About, then choose 
 
 ## Update 03
 Comparative matrices, relational explanation, unexpected-question practice and unscored enjoyment now extend the same toolkit. See CLINICAL_UPDATE_03.md and register entries CRT-024–CRT-029. Seven test groups pass. Real cloud storage remains pending; no production release is included. Rebuild with develop-content.cjs followed by build-modules.cjs. Content archives retain prior versions.
+
+## Longitudinal pilot review
+
+The optional quick record captures one opportunity at a time across baseline, practice, transfer and delayed follow-up, with outcome, task exposure and separate cue fields. It is available in F01.3, F02.2, F04.3, F07, F09.1 and F09.2. Rows are ordered by date. Export synthetic pilot CSV for analysis of the selected fictional workspace. Eight browser and adapter test groups pass. The optional pilot validation in the proposed SQL remains unexecuted.
