@@ -96,3 +96,15 @@ These are prototype implementations, not clinical validation. Live participant a
 | CRT-033 | Integration recheck | Beam, Therapy-Games and PAT main heads matched earlier inspection. Track advanced with consultation-only file changes. Metadata confirmed Track participant and therapy tables, with no toolkit tables and no available database branch. No live rows read. |
 
 Eight automated test groups passed. Before using identifiable records, review scoring and sample parity with a clinician, run the proposed schema and seed with synthetic identities in an isolated database, test signed-in save/read-back and permission denial/revocation, and confirm the amendment workflow. Browser tests do not exercise live access policies.
+
+## Telehealth and Delivery Infrastructure
+
+### CRT-034 · Shared media viewing
+
+**Status:** Future development. Queue for a later delivery release. No dependency for the current pilot.
+
+- Let an authorised clinician and participant watch the same video at the same time in a telehealth session. Synchronise play, pause and replay at the same position across both devices.
+- Play audio locally on each device. Each viewer controls their own volume and mute without affecting shared playback. The telehealth microphone or screen share is not the source of the video's audio.
+- Keep communication frameworks, comprehension questions and visual organisers available alongside the video so that either viewer can refer to them during a pause or replay.
+- Integrate with **Teach Me**, where the participant can explain or replay a moment for the listener, and **Investigate**, where the pair can revisit a moment to check a clue or discuss competing interpretations.
+- Acceptance check: two separate devices can play, pause and replay together, maintain local audio controls, and recover a shared play position after a brief disconnection. Confirm both activity modes can show their teaching supports beside the video.
