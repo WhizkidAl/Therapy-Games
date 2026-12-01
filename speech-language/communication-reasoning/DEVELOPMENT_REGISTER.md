@@ -48,3 +48,23 @@ Database SQL has been reviewed as source but has NOT been executed. Mock cloud t
 3. Wire the existing approved sign-in client into the toolkit host; provision explicit toolkit access without expanding permissions in unrelated tools.
 4. Complete real-browser sign-in, saved response/reload, revocation and concurrent-use checks; review retention and amendments before recording real participants.
 5. Release only after the production restriction is explicitly lifted. Keep this work on the existing development branch until then.
+
+## Clinical Development Update 02 — 1 December 2026
+
+The complete master specification is in `CLINICAL_UPDATE_02.md`. This update implements the requested priorities incrementally, not every proposed module at once.
+
+| ID | Development | Status / next action |
+|---|---|---|
+| CRT-015 | F01.2 Formulating my own questions | Built and technically tested: six-stage organiser and all nine question types; clinical review pending. |
+| CRT-016 | Investigate recurring mode | Built and technically tested: ten-step workflow, participant-selected topic, integrated F02/F06 references and linked continuation responses. |
+| CRT-017 | Things I Wonder About | Built and technically tested: per-participant question collection, refresh persistence in synthetic mode, revisit into Investigate. Question entries are excluded from outcome counts. Live persistence remains pending. |
+| CRT-018 | F10.2 How people and groups work | Nine-topic investigation bank available. Full graded teaching sequence remains planned. Understanding, not neurotypical conformity, is the aim. |
+| CRT-019 | F08.2 Understanding my own responses | Full specification recorded; implementation queued. Acceptance, resilience, compromise, suppression, privacy and protection are exploratory possibilities, allowing mixed feelings and uncertainty. |
+| CRT-020 | F11.2 Agency, privacy and boundaries | Full specification and configurable agreement requirements recorded; implementation queued. Preserve existing F11 access. Canonical non-negotiable trigger list needs clinician verification; do not invent or replace it. |
+| CRT-021 | Teach Me extension | Built and technically tested: participant-selected topic, six self-check questions, oral/written/visual presentation metadata. No audio capture. |
+| CRT-022 | Additional operational measures | Built and technically tested: eight targets; optional numerator/denominator; separate independence, complexity, cueing, familiarity, presentation and qualitative observations. No automatic mastery threshold. |
+| CRT-023 | Update 02 version preservation | Prior catalogue archived as `content-v0.2.0.json`. F01 parent advances to 0.2.0; F01.2 starts at 0.1.0. Activity and measurement metadata advance to 0.2.0; prior responses are retained. |
+
+Verification: six test groups pass. Added coverage for saving/reopening questions, excluding questions from response counts, participant isolation, continuation links without overwriting earlier responses, invalid accuracy denominators, optional unscored observations, all question types, Teach Me self-checks and mobile width. Existing cloud-adapter simulations continue to pass. No live schema was applied and no genuine clinical records were entered.
+
+Cloud schema changes remain unapplied proposals. Questions use a distinct `entryType: wonder` in the existing planned append-only response store, with no clinical score; investigations reference the original question and prior response. Server validation is prepared for participant-scoped links and measurement bounds but still needs isolated PostgreSQL execution and RLS testing. The production restriction remains in effect.

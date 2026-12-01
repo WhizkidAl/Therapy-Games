@@ -82,7 +82,22 @@ begin
  or p->>'moduleId' is distinct from a.module_id or p->>'contentVersion' is distinct from a.content_version
  or p->>'rubricVersion' is distinct from a.rubric_version then raise exception 'Version mismatch'; end if;
  if coalesce(p->>'phase','') not in ('first','teaching','transfer') or coalesce(p->>'performance','') not in ('independent','supported','not-observed')
- or coalesce(p->>'mode','') not in ('organiser','teach-me') then raise exception 'Invalid conditions'; end if;
+ or coalesce(p->>'mode','') not in ('organiser','teach-me','investigate') then raise exception 'Invalid conditions'; end if;
+ if coalesce(p->>'entryType','response') not in ('response','wonder') then raise exception 'Invalid entry type'; end if;
+ if p->>'entryType'='wonder' and (length(btrim(coalesce(p->'responses'->>'question','')))=0 or p->>'performance'<>'not-observed') then raise exception 'Question collection entry is not an outcome'; end if;
+ if p->>'wonderId' is not null and not exists(select 1 from public.toolkit_attempts t where t.id=(p->>'wonderId')::uuid and t.participant_id=new.participant_id and t.payload->>'entryType'='wonder') then raise exception 'Invalid question link'; end if;
+ if p->>'continuationOf' is not null and not exists(select 1 from public.toolkit_attempts t where t.id=(p->>'continuationOf')::uuid and t.participant_id=new.participant_id and t.assignment_id=new.assignment_id and t.payload->>'mode'='investigate' and coalesce(t.payload->>'entryType','response')='response') then raise exception 'Invalid continuation'; end if;
+ if p ? 'measures' then
+  if coalesce(p->'measures'->>'version','')<>'0.2.0' or coalesce(p->'measures'->>'target','') not in ('','question','shared','differentiation','reflection','flexibility','agency','strategy','generalisation') then raise exception 'Invalid measurement version or target'; end if;
+  if p->'measures'->'accuracy' is distinct from 'null'::jsonb then
+   if coalesce(p->'measures'->>'target','')='' or jsonb_typeof(p->'measures'->'accuracy'->'successful') is distinct from 'number' or jsonb_typeof(p->'measures'->'accuracy'->'applicable') is distinct from 'number' then raise exception 'Invalid accuracy'; end if;
+   if (p->'measures'->'accuracy'->>'successful')::numeric<0 or (p->'measures'->'accuracy'->>'applicable')::numeric<1 or (p->'measures'->'accuracy'->>'applicable')::numeric>100 or (p->'measures'->'accuracy'->>'successful')::numeric>(p->'measures'->'accuracy'->>'applicable')::numeric then raise exception 'Invalid denominator'; end if;
+   foreach k in array array['successful','applicable'] loop
+    count_value:=(p->'measures'->'accuracy'->>k)::numeric;
+    if count_value<>trunc(count_value) then raise exception 'Accuracy must count whole opportunities'; end if;
+   end loop;
+  end if;
+ end if;
  if coalesce(p->>'sessionDate','') !~ '^\d{4}-\d{2}-\d{2}$' then raise exception 'Session date required'; end if;
  perform (p->>'sessionDate')::date;
  if coalesce(jsonb_typeof(p->'responses'),'')<>'object' or p->'responses'='{}'::jsonb then raise exception 'Response required'; end if;

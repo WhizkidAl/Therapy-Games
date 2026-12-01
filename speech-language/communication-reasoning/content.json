@@ -12,10 +12,12 @@
         "Check your understanding"
       ],
       "example": "Compare two parks: describe what is similar and what is different.",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "status": "draft",
       "rubricVersion": "0.1.0",
-      "modules": []
+      "modules": [
+        "F01.2"
+      ]
     },
     {
       "id": "F02",
@@ -218,6 +220,48 @@
     }
   ],
   "modules": [
+    {
+      "id": "F01.2",
+      "parentId": "F01",
+      "version": "0.1.0",
+      "title": "Formulating my own questions",
+      "purpose": "Turn something you notice or do not understand into a specific question you can investigate.",
+      "prompts": [
+        [
+          "notice",
+          "Notice: what have I noticed?",
+          "Describe an observation without needing to explain it yet."
+        ],
+        [
+          "identify",
+          "Identify: what do I not understand?",
+          "It is fine to be unsure or to have several questions."
+        ],
+        [
+          "explore",
+          "Explore: what specifically am I curious about?",
+          "Choose a feature, change, relationship or claim that interests you."
+        ],
+        [
+          "formulate",
+          "Formulate: what is my question?",
+          "Name what you want to find out. Make the scope manageable."
+        ],
+        [
+          "investigate",
+          "Investigate: where or from whom could I find information?",
+          "Choose a source, observation or person; consider how you could check it."
+        ],
+        [
+          "reflect",
+          "Reflect: what have I discovered?",
+          "What remains uncertain? Has this raised another question?"
+        ]
+      ],
+      "model": "Notice: several people are trying the same hobby. Vague question: “Why is everyone doing that?” More specific question: “What reasons do members of this hobby group give for trying it?” Investigate by asking willing people or reading accounts; do not assume everyone has the same reason.",
+      "activity": "Move from an observation to a curiosity, then try two question types. Choose a question that interests you and explain how you might investigate it.",
+      "practice": "Try narrowing “How does science work?” to a mechanism question about something you have noticed. A personal or philosophical question may need discussion rather than one factual answer."
+    },
     {
       "id": "F02.2",
       "parentId": "F02",
@@ -624,5 +668,212 @@
     }
   ],
   "rubricVersion": "teach-me-0.1.0",
-  "clinicalStatus": "Draft for clinician review; informal observations, not a standardised assessment."
+  "clinicalStatus": "Draft for clinician review; informal observations, not a standardised assessment.",
+  "activityVersion": "0.2.0",
+  "measurementVersion": "0.2.0",
+  "questionTypes": [
+    [
+      "Definition",
+      "What is it?"
+    ],
+    [
+      "Description",
+      "What is it like?"
+    ],
+    [
+      "Mechanism",
+      "How does it work?"
+    ],
+    [
+      "Causation",
+      "Why does it happen?"
+    ],
+    [
+      "Motivation",
+      "Why do people do it?"
+    ],
+    [
+      "Comparison",
+      "What is the difference?"
+    ],
+    [
+      "Hypothetical reasoning",
+      "What would happen if?"
+    ],
+    [
+      "Evidence",
+      "How do we know?"
+    ],
+    [
+      "Qualification and exceptions",
+      "Is this always true?"
+    ]
+  ],
+  "investigate": [
+    [
+      "notice",
+      "1. Notice something interesting",
+      "Begin with your own interest, observation or uncertainty.",
+      "F01"
+    ],
+    [
+      "question",
+      "2. Formulate a question",
+      "What specifically would you like to find out?",
+      "F01"
+    ],
+    [
+      "sources",
+      "3. Gather information",
+      "Record sources, what each says, and what remains uncertain. Distinguish evidence from guesses.",
+      "F01"
+    ],
+    [
+      "concepts",
+      "4. Organise concepts and examples",
+      "Use definitions, categories, examples and non-examples.",
+      "F02"
+    ],
+    [
+      "observations",
+      "5. Describe relevant observations",
+      "State what you actually observed with specific detail.",
+      "F03"
+    ],
+    [
+      "explanation",
+      "6. Explain relationships or mechanisms",
+      "How are things connected? Separate effects from inferred intentions.",
+      "F04"
+    ],
+    [
+      "conclusion",
+      "7. Develop and test a conclusion",
+      "State a claim, evidence and connection. Test an exception and qualify the claim.",
+      "F06"
+    ],
+    [
+      "alternatives",
+      "8. Consider alternative perspectives",
+      "Compare possible explanations fairly; do not assume a group has one view.",
+      "F07 / F10"
+    ],
+    [
+      "present",
+      "9. Present findings",
+      "Explain the background and reasoning to a listener. Oral, written and visual formats are valid.",
+      "F03 / F04"
+    ],
+    [
+      "reflection",
+      "10. Reflect on learning",
+      "What changed, what is uncertain, and what would you like to investigate next?",
+      "F08"
+    ]
+  ],
+  "socialInvestigations": [
+    [
+      "Belonging",
+      "Can people belong without being the same?"
+    ],
+    [
+      "Shared knowledge",
+      "How could an inside joke include or exclude someone?"
+    ],
+    [
+      "Popularity",
+      "What different reasons might make a hobby popular?"
+    ],
+    [
+      "Group dynamics",
+      "How do groups form, change and overlap?"
+    ],
+    [
+      "Social norms",
+      "Which expectations are explicit, and which might need clarification?"
+    ],
+    [
+      "Identity",
+      "How can interests and values differ within one group?"
+    ],
+    [
+      "Conformity",
+      "Why might someone act differently around different people?"
+    ],
+    [
+      "Friendship",
+      "How can trust, respect and reciprocity coexist with differences?"
+    ],
+    [
+      "Personal agency",
+      "What choices fit my own preferences and values?"
+    ]
+  ],
+  "teachSelfCheck": [
+    "Have I explained what I am talking about?",
+    "Have I provided enough background information?",
+    "Have I used specific examples?",
+    "Have I explained why the information matters?",
+    "Have I connected my ideas?",
+    "What might my listener still not understand?"
+  ],
+  "targets": [
+    [
+      "question",
+      "Question formulation",
+      "Generates a specific, relevant and investigable question; record independence separately."
+    ],
+    [
+      "shared",
+      "Shared knowledge",
+      "Identifies background information the listener needs."
+    ],
+    [
+      "differentiation",
+      "Conceptual differentiation",
+      "Distinguishes related concepts and explains the distinction."
+    ],
+    [
+      "reflection",
+      "Reflective discourse",
+      "Communicates chosen thoughts, feelings, preferences or reasons; disclosure is optional."
+    ],
+    [
+      "flexibility",
+      "Reasoning flexibility",
+      "Considers an alternative and appropriately qualifies a conclusion."
+    ],
+    [
+      "agency",
+      "Personal agency",
+      "Identifies available choices and communicates a preference with reasons."
+    ],
+    [
+      "strategy",
+      "Strategy selection",
+      "Identifies and accesses a relevant framework; record independence separately."
+    ],
+    [
+      "generalisation",
+      "Generalisation",
+      "Applies a framework to unfamiliar content or a functional situation."
+    ]
+  ],
+  "queuedModules": [
+    {
+      "id": "F10.2",
+      "title": "How people and groups work",
+      "status": "Investigation topic bank available; full sequence planned"
+    },
+    {
+      "id": "F08.2",
+      "title": "Understanding my own responses",
+      "status": "Specified; clinical review and implementation queued"
+    },
+    {
+      "id": "F11.2",
+      "title": "Personal agency, privacy and boundaries",
+      "status": "Specified; agreement and safety-trigger review queued"
+    }
+  ]
 }

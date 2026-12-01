@@ -40,3 +40,9 @@ Build and test:
 Tests need Node, Playwright and Microsoft Edge. Set `PLAYWRIGHT_MODULE` when using a bundled external runtime. Five test groups pass, including the authorised-host simulation. No dependencies were installed or upgraded. Database SQL was not executed; simulated tests are not RLS proof. No real sign-in, production save, migration, deployment or email occurred.
 
 Before activation: isolated database permission/denial tests; genuine host sign-in/save/reopen/revocation checks; clinical content and rubric approval; retention/amendment design; accessibility and print acceptance. The existing no-production-change instruction remains in force.
+
+## Update 02
+
+See `CLINICAL_UPDATE_02.md` and the register for current scope. F01.2, Investigate, Things I Wonder About, Teach Me self-checks and eight optional operational measures are now available. F10.2 has an optional nine-topic bank; F08.2 and the F11.2 agreement remain specified for later implementation. The prior catalogue is archived in `content-v0.2.0.json`. Six test groups now pass. Run the same build/test commands; `develop-content.cjs` also uses `update-02-content.cjs`.
+
+Select F01, assign F01.2, save a question in Things I Wonder About, then choose Revisit question. Continue investigation creates another linked response with fresh measurement conditions rather than rewriting earlier work. The current save model retains question and response history; no background sync or audio recording is added. The standalone copy remains synthetic-only.
