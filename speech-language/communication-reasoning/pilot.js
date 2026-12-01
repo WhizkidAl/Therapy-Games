@@ -16,7 +16,7 @@ window.ToolkitPilot = (() => {
     const target = targets[moduleId];
     byId('pilotPanel').hidden = !target;
     byId('pilotPanel').open = false;
-    byId('pilotAnchor').textContent = target ? target.join(' — ') : '';
+    byId('pilotAnchor').textContent = target ? 'Skill to look for: '+target[0]+'. What you could see or hear: '+target[1] : '';
   }
 
   function collect(moduleId, conditions) {
