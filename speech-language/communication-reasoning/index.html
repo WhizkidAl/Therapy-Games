@@ -1,18 +1,746 @@
-<!doctype html><html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'"><title>Communication and Reasoning Toolkit — synthetic prototype</title><style>
+<!doctype html><html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src https://fplfahemudvbeqqcmvbe.supabase.co; form-action 'none'; base-uri 'none'"><title>Communication and Reasoning Toolkit</title><style>
 :root{font:17px/1.55 system-ui,sans-serif;color:#183c42;background:#f3f6f3}*{box-sizing:border-box}body{margin:0}header{background:#143e45;color:white;padding:30px max(5vw,20px)}header p{max-width:760px;color:#deebe7}h1{font-size:clamp(1.7rem,4vw,2.6rem);line-height:1.15;margin:12px 0}h2{line-height:1.25}h3{font-size:1.1rem}.eyebrow{letter-spacing:.13em;text-transform:uppercase;font-size:.75rem;color:#c9dfbc}.notice{background:#fff1cf;padding:12px 5vw;color:#493e22}.layout{display:grid;grid-template-columns:280px 1fr;gap:24px;max-width:1240px;padding:28px;margin:auto}main{min-width:0}aside,section{background:white;border:1px solid #d7e2dc;border-radius:15px;padding:22px;margin-bottom:20px}aside{align-self:start}label{display:block;font-weight:600;margin:12px 0 5px}select,input,button{font:inherit;border-radius:8px;padding:10px;border:1px solid #8ca5a1;max-width:100%}select,input{width:100%;background:white;color:#183c42}button{cursor:pointer;background:#176b67;color:white;font-weight:600;margin:6px 4px 6px 0}button.secondary{background:#f3f6f3;color:#183c42}button:hover{filter:brightness(.92)}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #da8800;outline-offset:3px}button:disabled{opacity:.5;cursor:not-allowed}.library button{display:block;width:100%;text-align:left;background:white;color:#183c42;font-size:.9rem;border:1px solid transparent}.library button[aria-pressed=true]{background:#e5f1e9;border-color:#176b67}.tag{font-size:.8rem;border-radius:99px;background:#e7f0e9;padding:4px 10px;display:inline-block}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.muted,small{color:#526b6c}ol{padding-left:24px}li{padding-bottom:9px}.example{background:#f1f6ee;border-left:4px solid #86a978;padding:18px}.stages{display:flex;flex-wrap:wrap;gap:5px}.stages button{font-size:.85rem}.stages button[aria-pressed=true]{background:#173e45;color:white}.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;font-size:.85rem}td,th{padding:10px;text-align:left;border-bottom:1px solid #d7e2dc}#status{min-height:1.7em;font-weight:600;color:#175c57}.metric{font-size:1.8rem;font-weight:700}.help{font-size:.85rem}.print-only{display:none}@media(max-width:800px){.layout{grid-template-columns:1fr;padding:14px}.library{display:grid;grid-template-columns:1fr 1fr}aside{margin-bottom:0}.grid{grid-template-columns:1fr}}@media print{header,.notice,aside,.no-print,#capture,#review{display:none}.layout{display:block;padding:0}section{border:0}.print-only{display:block}}
-</style></head><body><header><div class="eyebrow">Whiz Kids · reusable learning tools</div><h1>Think it through.<br>Make your meaning clear.</h1><p>One familiar set of tools for understanding, organising and communicating. Choose a tool, learn its steps, then use it in a new situation.</p></header><div class="notice"><strong>Synthetic demonstration only.</strong> No sign-in or cloud connection. Use fictional examples only. Entries stay in this tab and disappear on refresh.</div><div class="layout"><aside><h2>Your toolkit</h2><label for="participant">Sample workspace</label><select id="participant"><option value="demo-01">Demo learner 01</option><option value="demo-02">Demo learner 02</option></select><p class="help">Switching samples demonstrates separate assignments; it is not an access-control test.</p><nav class="library" id="library" aria-label="Framework library"></nav></aside><main><section id="tool"><span class="tag" id="ref"></span><h2 id="title"></h2><p id="purpose"></p><div class="no-print"><p id="assignment"></p><button id="assign">Assign this version to sample</button><div class="stages" id="stages" aria-label="Teaching stages"></div><p id="stageHelp"></p></div><h3>My reference steps</h3><ol id="steps"></ol><div class="example"><strong>Worked example</strong><p id="example"></p></div><p class="help">Using a reference card independently is a valid strategy. These draft tools are not standardised assessments.</p><div class="no-print"><button class="secondary" id="print">Print reference card</button><button class="secondary" id="canva">Export generic Canva CSV</button></div><p class="print-only">Draft generic reference · Communication and Reasoning Toolkit · v0.1.0</p></section><section id="capture"><h2>Clinician observation</h2><p>Record the first response separately from a later supported response. Scores describe only the selected task and conditions.</p><form id="record"><div class="grid"><div><label for="phase">Observation phase</label><select id="phase"><option value="baseline">Baseline / first response</option><option value="teaching">Teaching response</option><option value="generalisation">Generalisation probe</option></select></div><div><label for="cue">Clinician support</label><select id="cue"><option value="none">None</option><option value="visual">Point to a reference step</option><option value="general">General verbal prompt</option><option value="specific">Specific verbal prompt</option><option value="model">Model / shared construction</option></select></div><div><label for="selection">Framework selection</label><select id="selection"><option value="independent">Selected independently</option><option value="prompted">Selected after a prompt</option><option value="clinician">Selected by clinician</option><option value="not-observed">Not observed</option></select></div><div><label for="reference">Reference use</label><select id="reference"><option value="independent">Used independently</option><option value="prompted">Used with prompting</option><option value="not-used">Not used</option><option value="not-observed">Not observed</option></select></div><div><label for="met">Meaningful components present</label><input id="met" type="number" min="0" max="20" step="1" required value="2"></div><div><label for="total">Applicable components assessed</label><input id="total" type="number" min="1" max="20" step="1" required value="5"></div><div><label for="engagement">Observed participation</label><select id="engagement"><option value="not-observed">Not observed</option><option value="attempted">Attempted task</option><option value="requested-support">Requested support</option><option value="chose-break">Chose a break</option><option value="declined">Declined task</option></select></div><div><label for="level">Task context</label><select id="level"><option value="familiar-concrete">Familiar concrete example</option><option value="familiar-abstract">Familiar abstract example</option><option value="novel">Novel example</option></select></div></div><p class="help">For this demo, count relevant, accurate reference components. Do not score merely repeating the question as an explanation. Define individual rubrics before real use.</p><button type="submit">Add synthetic observation</button></form><p id="status" role="status" aria-live="polite"></p></section><section id="review"><h2>Sample progress</h2><p id="summary"></p><p class="help">Separate entries retain content version, teaching stage, task context, support and selection. No combined mastery score is calculated.</p><div class="table-wrap"><table><thead><tr><th>Tool / version</th><th>Phase</th><th>Support</th><th>Components</th><th>Selection</th><th>Participation</th></tr></thead><tbody id="history"></tbody></table></div><button id="export" class="secondary">Export sample observations</button><button id="reset" class="secondary">Reset this sample</button></section></main></div><script>
-const FRAMEWORKS=[{"id":"F01","title":"Understand the question","purpose":"Work out what a task is asking.","steps":["Find the instruction word","Identify the topic","Say what the answer needs","Check your understanding"],"example":"Compare two parks: describe what is similar and what is different.","version":"0.1.0","status":"draft","rubricVersion":"0.1.0"},{"id":"F02","title":"Organise my ideas","purpose":"Group ideas before communicating them.","steps":["Name the main topic","Group related ideas","Name distinct categories","Add relevant examples","Check for repetition"],"example":"A community garden: plants (herbs, vegetables), equipment (spade, watering can), people (volunteers, visitors).","version":"0.1.0","status":"draft","rubricVersion":"0.1.0"},{"id":"F03","title":"Describe it","purpose":"Give enough specific detail for another person.","steps":["Name the thing","Choose its category","Describe key features","Explain its use","Check what distinguishes it"],"example":"A watering can is a container with a handle and spout used to water plants.","version":"0.1.0","status":"draft","rubricVersion":"0.1.0"},{"id":"F04","title":"Explain it","purpose":"Connect steps, causes or reasons.","steps":["Choose: process, cause, purpose or justification","State what needs explaining","Give relevant steps or evidence","Explain the connection","Check for missing links"],"example":"The path became wet because rain fell on it. Water collected where the ground was lower.","version":"0.1.0","status":"draft","rubricVersion":"0.1.0"},{"id":"F05","title":"Tell what happened","purpose":"Organise an event for a listener.","steps":["Set the scene","Identify the problem or event","Order the actions","Explain the outcome","Check what the listener needs"],"example":"At the garden, a hose leaked. A volunteer turned off the tap and replaced the washer. The leak stopped.","version":"0.1.0","status":"draft","rubricVersion":"0.1.0"},{"id":"F06","title":"Build and test an argument","purpose":"Support a claim and consider its limits.","steps":["State the claim","Give a reason","Provide evidence","Explain why the evidence supports the claim","Test an exception","Retain or revise the claim"],"example":"Claim: every park needs a shaded seat. Evidence: shade offers a place out of direct sun. Connection: visitors can rest there. Exception: space may be limited. Revision: provide shaded seating where practical.","version":"0.1.0","status":"draft","rubricVersion":"0.1.0"},{"id":"F07","title":"Compare two things","purpose":"Use the same features to compare fairly.","steps":["Name both things","Choose comparison features","Find similarities","Find differences","Explain why a difference matters"],"example":"A bus and a bicycle both provide transport. A bus follows a route; a bicycle allows route choice. Access needs affect which is useful.","version":"0.1.0","status":"draft","rubricVersion":"0.1.0"},{"id":"F08","title":"Reflect on an experience","purpose":"Connect an experience with your own meaning.","steps":["Describe what happened","Name thoughts or feelings if you wish","Explain what mattered","Identify what helped","Choose a next step"],"example":"I tried a new puzzle. I felt unsure. Sorting edge pieces helped. Next time I could start with those.","version":"0.1.0","status":"draft","rubricVersion":"0.1.0"},{"id":"F09","title":"Beyond the literal meaning","purpose":"Use context to explore intended meaning.","steps":["Notice unusual wording","Consider the literal meaning","Look for contextual clues","Suggest an intended meaning","Check another interpretation"],"example":"After a difficult puzzle, someone says “That was a piece of cake” with a smile. It may be humour; ask if unsure.","version":"0.1.0","status":"draft","rubricVersion":"0.1.0"},{"id":"F10","title":"Understand a social situation","purpose":"Separate observations, interpretations and boundaries.","steps":["Describe what you saw or heard","Separate facts from possible meanings","Notice your feelings and boundaries","Identify what remains unknown","Choose a safe next action"],"example":"Someone walks past without replying. They may not have heard. You can try again later; you do not have to decide their intention.","version":"0.1.0","status":"draft","rubricVersion":"0.1.0"},{"id":"F11","title":"Protect my independence","purpose":"Communicate a boundary or ask for support.","steps":["Notice a concern or boundary","Move towards safety if needed","State what happened","Say what help you want","Try another trusted person if needed"],"example":"“I do not want to share that. Please stop.” You can ask a trusted person for help without proving someone intended harm.","version":"0.1.0","status":"draft","rubricVersion":"0.1.0"},{"id":"F12","title":"Manage uncertainty","purpose":"Choose a useful step when information is incomplete.","steps":["State what you know","Name what you do not know","List safe options","Choose what to check or who to ask","Review after new information"],"example":"The excursion time is unclear. Check the notice or ask the organiser before making a travel plan.","version":"0.1.0","status":"draft","rubricVersion":"0.1.0"}];
-const STAGES=[['recognise','Recognise','What kind of thinking or communication does this situation need?'],['model','Watch a model','Think aloud through the steps using the worked example.'],['guided','Try together','Invite a response, then offer the least support needed.'],['present','Present','Communicate the organised answer to a listener.'],['independent','Use independently','Try a different example. The reference card may remain available.'],['transfer','Transfer and reflect','Try a new context. What helped, and what would you choose next time?']];
-const state={participant:'demo-01',framework:'F02',stage:'recognise',assignments:{'demo-01':{},'demo-02':{}},observations:[]};
-const el=id=>document.getElementById(id),current=()=>FRAMEWORKS.find(f=>f.id===state.framework);
-function node(tag,text){const n=document.createElement(tag);n.textContent=text;return n}
-function render(){const f=current();el('ref').textContent=f.id+' · v'+f.version+' · Draft';el('title').textContent=f.title;el('purpose').textContent=f.purpose;el('example').textContent=f.example;el('steps').replaceChildren(...f.steps.map(t=>node('li',t)));el('total').value=f.steps.length;el('met').max=f.steps.length;el('met').value=Math.min(Number(el('met').value),f.steps.length);const a=state.assignments[state.participant][f.id];el('assignment').textContent=a?'Assigned: '+f.id+' v'+a.version+' to this sample.':'Not assigned to this sample yet.';el('assign').disabled=!!a;el('record').querySelector('button').disabled=!a;el('library').replaceChildren(...FRAMEWORKS.map(t=>{const b=node('button',t.id+' · '+t.title);b.type='button';b.setAttribute('aria-pressed',t.id===f.id);b.onclick=()=>{state.framework=t.id;state.stage='recognise';el('status').textContent='';render()};return b}));el('stages').replaceChildren(...STAGES.map(([id,title])=>{const b=node('button',title);b.type='button';b.className='secondary';b.setAttribute('aria-pressed',id===state.stage);b.onclick=()=>{state.stage=id;render()};return b}));el('stageHelp').textContent=STAGES.find(s=>s[0]===state.stage)[2];renderHistory()}
-function renderHistory(){const rows=state.observations.filter(r=>r.participantId===state.participant);el('summary').textContent=rows.length+' synthetic observations · '+Object.keys(state.assignments[state.participant]).length+' assigned tools';el('history').replaceChildren(...rows.map(r=>{const tr=document.createElement('tr');[r.frameworkId+' / '+r.contentVersion,r.phase,r.cue,r.met+'/'+r.total,r.selection,r.engagement].forEach(v=>tr.append(node('td',v)));return tr}));}
-function download(value,type,name){const url=URL.createObjectURL(new Blob([value],{type}));const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
-el('participant').onchange=e=>{state.participant=e.target.value;el('status').textContent='';el('record').reset();render()};
-el('assign').onclick=()=>{const f=current();state.assignments[state.participant][f.id]={id:crypto.randomUUID(),frameworkId:f.id,version:f.version,rubricVersion:f.rubricVersion,status:'assigned',assignedAt:new Date().toISOString()};render()};
-el('record').onsubmit=e=>{e.preventDefault();const f=current(),met=Number(el('met').value),total=Number(el('total').value),phase=el('phase').value,cue=el('cue').value;const a=state.assignments[state.participant][f.id];if(!a)return;if(!Number.isInteger(met)||!Number.isInteger(total)||total<1||total>f.steps.length||met<0||met>total){el('status').textContent='Use whole numbers: present components cannot exceed assessed components or the reference steps.';return}if(phase==='baseline'&&(cue!=='none'||['model','guided'].includes(state.stage))){el('status').textContent='A model or clinician cue changes the conditions. Choose Teaching response, or record the uncued first response before modelling.';return}state.observations.push({id:crypto.randomUUID(),synthetic:true,participantId:state.participant,assignmentId:a.id,frameworkId:f.id,contentVersion:a.version,rubricVersion:a.rubricVersion,recordedAt:new Date().toISOString(),stage:state.stage,phase,cue,met,total,selection:el('selection').value,reference:el('reference').value,engagement:el('engagement').value,context:el('level').value,observer:'demo-clinician'});el('status').textContent='Added to this demo tab. Nothing was saved to cloud.';renderHistory()};
-el('export').onclick=()=>download(JSON.stringify({schemaVersion:1,synthetic:true,participantId:state.participant,assignments:state.assignments[state.participant],observations:state.observations.filter(r=>r.participantId===state.participant)},null,2),'application/json','synthetic-toolkit-observations.json');
-el('canva').onclick=()=>{const f=current(),quote=s=>'"'+s.replaceAll('"','""')+'"';const values=['framework_id','content_version','title','purpose','steps','worked_example'];download(values.join(',')+'\r\n'+[f.id,f.version,f.title,f.purpose,f.steps.join(' | '),f.example].map(quote).join(','),'text/csv;charset=utf-8','generic-'+f.id+'-v'+f.version+'.csv')};
-el('print').onclick=()=>window.print();el('reset').onclick=()=>{state.observations=state.observations.filter(r=>r.participantId!==state.participant);state.assignments[state.participant]={};el('status').textContent='Sample reset.';render()};render();
+
+textarea{width:100%;font:inherit;border:1px solid #8ca5a1;border-radius:8px;padding:12px;resize:vertical}.organiser{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.organiser-card{border:1px solid #d7e2dc;border-radius:12px;padding:16px;background:#f7faf7}.classification{grid-column:1/-1}.classification .organiser-card{margin:12px 0}.flow{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}.flow span{background:#e6f0ee;border-radius:8px;padding:10px}.flow b{align-self:center}.trend{border-left:3px solid #86a978;padding:10px 16px;margin:12px 0;overflow-wrap:anywhere}.trend strong{font-size:.8rem}dialog{max-width:min(90vw,850px);border:1px solid #176b67;border-radius:12px}pre{white-space:pre-wrap;overflow-wrap:anywhere}main{min-width:0}#savedText{max-height:65vh;overflow:auto}#history button{white-space:nowrap}#status{padding:12px;background:#eef5ef;position:static}.organiser-card label{margin-top:0}select{font-size:.9rem}.help{margin:8px 0}#stages button{font-size:.8rem}@media(max-width:800px){.organiser{grid-template-columns:1fr}}@media print{#activity,#capture,#review,#status,dialog{display:none!important}#example{display:block!important}.no-print{display:none!important}body{background:white}}
+</style></head><body><header><div class="eyebrow">Whiz Kids · Communication and Reasoning Toolkit</div><h1>Understand the reference.<br>Share the meaning.</h1><p>Choose a familiar tool, explore a new idea and explain it in your own words. You do not have to know every reference to belong.</p></header><div id="notice" class="notice">Synthetic demonstration. Use invented responses only. Saved samples survive refresh in this tab; Reset clears them. No live connection is configured.</div><div class="layout"><aside><h2>Your toolkit</h2><div><label for="participant">Participant workspace</label><select id="participant" data-lock><option value="demo-01">Demo learner 01</option><option value="demo-02">Demo learner 02</option></select></div><button id="cloud" class="secondary" data-lock>Open authorised records</button><button id="leaveCloud" hidden data-lock>Close participant records</button><p class="help">Cloud activation remains pending. The sample selector is not an access-control test.</p><nav id="library" class="library" aria-label="Framework library"></nav></aside><main><section id="tool"><span id="ref" class="tag"></span><h2 id="title"></h2><p id="purpose"></p><div class="no-print"><div><label for="module">Teaching module</label><select id="module" data-lock></select></div><p id="assignment"></p><button id="assign" class="secondary" data-lock>Assign this module version</button><div id="stages" class="stages"></div><p id="stageHelp"></p></div><div id="flow" class="flow"><span>Presented information</span><b>+</b><span>Prior knowledge</span><b>→</b><span>Inferred meaning</span><b>→</b><span>Shared recognition</span><b>→</b><span>Potential connection</span></div><p id="belonging" class="example">Shared knowledge can help people connect, but it is not a requirement for acceptance. Not recognising a reference may reflect different experiences or access. You can ask, learn more, change the topic or choose not to join.</p><h3>Reference organiser</h3><ol id="steps"></ol><p id="practice"></p><div class="no-print"><button id="model" class="secondary" data-lock>Show worked model</button></div><p id="example" class="example" hidden></p><p class="help">Draft teaching content. Informal observations only; no diagnostic or automatic mastery judgement.</p><div class="no-print"><button id="print" class="secondary" data-lock>Print generic organiser</button><button id="canva" class="secondary" data-lock>Export generic Canva CSV</button></div></section><section id="activity"><h2>Explore and explain</h2><div class="grid"><div><label for="mode">Activity mode</label><select id="mode" data-lock><option value="organiser">Visual organiser</option><option value="teach-me">Teach Me — I am the expert</option></select></div><div><label for="context">Interchangeable context</label><select id="context" data-lock></select></div></div><p id="modeHelp"></p><div class="example"><strong>Presented information</strong><p id="stimulus"></p><small id="source"></small><div><button id="revealBackground" class="secondary" data-lock>Reveal background knowledge</button><button id="revealMeaning" class="secondary" data-lock>Show one possible interpretation</button></div><p id="background" hidden></p><p id="meaning" hidden></p></div><div id="responseForm"></div></section><section id="capture"><h2>Clinician record</h2><p>Save the first response before teaching, then add a separate supported response. Rate what was meaningful and observed, not simply whether a box was filled.</p><form id="observation" onsubmit="return false"><div class="grid">
+<div><label for="sessionDate">Session date (Perth)</label><input id="sessionDate" type="date" value="" ></div>
+<div><label for="phase">Response phase</label><select id="phase" ><option value="first">Uncued first response</option><option value="teaching">Teaching / supported response</option><option value="transfer">Transfer / generalisation</option></select></div>
+<div><label for="firstResponse">Link to saved first response</label><select id="firstResponse" ></select></div>
+<div><label for="performance">Performance conditions</label><select id="performance" ><option value="">Choose…</option><option value="independent">Independent during this response</option><option value="supported">Clinician-supported</option><option value="not-observed">Not observed</option></select></div>
+<div><label for="visual">Visual scaffold use</label><select id="visual" ><option value="not-observed">Not observed</option><option value="none">Not used</option><option value="independent">Used independently</option><option value="prompted">Clinician prompted its use</option></select></div>
+<div><label for="verbal">General verbal prompts</label><input id="verbal" type="number" value="0" min="0" max="100" step="1"></div><div><label for="specific">Specific cues</label><input id="specific" type="number" value="0" min="0" max="100" step="1"></div><div><label for="modelling">Clinician models / shared constructions</label><input id="modelling" type="number" value="0" min="0" max="100" step="1"></div>
+<div><label for="selection">Framework selection</label><select id="selection" ><option value="not-observed">Not observed</option><option value="independent">Independent selection</option><option value="prompted">Prompted selection</option><option value="clinician">Chosen by clinician</option></select></div>
+<div><label for="engagement">Observed participation</label><select id="engagement" ><option value="not-observed">Not observed</option><option value="attempted">Attempted task</option><option value="requested-support">Requested support</option><option value="chose-break">Chose a break</option><option value="declined">Declined task</option></select></div>
+</div><h3>Teach Me / explanation rubric</h3><p class="help">0 = not yet demonstrated in this opportunity; 1 = partial; 2 = sufficient for the listener and task. Leave unobserved or inapplicable dimensions unscored. Support is recorded separately.</p><div id="ratings" class="grid"></div></form><button id="save">Save response and observations</button><button id="retry" hidden>Retry the same response</button><button id="newResponse" class="secondary" data-lock>Start another response</button></section><p id="status" role="status" aria-live="polite"></p><section id="review"><h2>Responses over time</h2><p id="summary"></p><p class="help">Compare like conditions: module/content/rubric version, context, mode, phase and support. Each row is one response, not a standardised trial.</p><div class="table-wrap"><table><thead><tr><th>Date</th><th>Version</th><th>Mode</th><th>Context</th><th>Phase</th><th>Support</th><th>Ratings</th><th>Response</th></tr></thead><tbody id="history"></tbody></table></div><div id="trend"></div><div id="demoControls"><button id="export" class="secondary" data-lock>Export synthetic responses</button><button id="reset" class="secondary" data-lock>Reset all samples in this tab</button></div></section></main></div><dialog id="savedDialog"><h2>Saved response</h2><pre id="savedText"></pre><button id="closeSaved">Close</button></dialog><script>window.TOOLKIT_CONTENT={
+  "schemaVersion": 2,
+  "frameworks": [
+    {
+      "id": "F01",
+      "title": "Understand the question",
+      "purpose": "Work out what a task is asking.",
+      "steps": [
+        "Find the instruction word",
+        "Identify the topic",
+        "Say what the answer needs",
+        "Check your understanding"
+      ],
+      "example": "Compare two parks: describe what is similar and what is different.",
+      "version": "0.1.0",
+      "status": "draft",
+      "rubricVersion": "0.1.0",
+      "modules": []
+    },
+    {
+      "id": "F02",
+      "title": "Organise my ideas",
+      "purpose": "Group ideas before communicating them.",
+      "steps": [
+        "Name the main topic",
+        "Group related ideas",
+        "Name distinct categories",
+        "Add relevant examples",
+        "Check for repetition"
+      ],
+      "example": "A community garden: plants (herbs, vegetables), equipment (spade, watering can), people (volunteers, visitors).",
+      "version": "0.2.0",
+      "status": "draft",
+      "rubricVersion": "0.1.0",
+      "modules": [
+        "F02.2"
+      ]
+    },
+    {
+      "id": "F03",
+      "title": "Describe it",
+      "purpose": "Give enough specific detail for another person.",
+      "steps": [
+        "Name the thing",
+        "Choose its category",
+        "Describe key features",
+        "Explain its use",
+        "Check what distinguishes it"
+      ],
+      "example": "A watering can is a container with a handle and spout used to water plants.",
+      "version": "0.1.0",
+      "status": "draft",
+      "rubricVersion": "0.1.0",
+      "modules": []
+    },
+    {
+      "id": "F04",
+      "title": "Explain it",
+      "purpose": "Connect steps, causes or reasons.",
+      "steps": [
+        "Choose: process, cause, purpose or justification",
+        "State what needs explaining",
+        "Give relevant steps or evidence",
+        "Explain the connection",
+        "Check for missing links"
+      ],
+      "example": "The path became wet because rain fell on it. Water collected where the ground was lower.",
+      "version": "0.2.0",
+      "status": "draft",
+      "rubricVersion": "0.1.0",
+      "modules": [
+        "F04.3"
+      ]
+    },
+    {
+      "id": "F05",
+      "title": "Tell what happened",
+      "purpose": "Organise an event for a listener.",
+      "steps": [
+        "Set the scene",
+        "Identify the problem or event",
+        "Order the actions",
+        "Explain the outcome",
+        "Check what the listener needs"
+      ],
+      "example": "At the garden, a hose leaked. A volunteer turned off the tap and replaced the washer. The leak stopped.",
+      "version": "0.1.0",
+      "status": "draft",
+      "rubricVersion": "0.1.0",
+      "modules": []
+    },
+    {
+      "id": "F06",
+      "title": "Build and test an argument",
+      "purpose": "Support a claim and consider its limits.",
+      "steps": [
+        "State the claim",
+        "Give a reason",
+        "Provide evidence",
+        "Explain why the evidence supports the claim",
+        "Test an exception",
+        "Retain or revise the claim"
+      ],
+      "example": "Claim: every park needs a shaded seat. Evidence: shade offers a place out of direct sun. Connection: visitors can rest there. Exception: space may be limited. Revision: provide shaded seating where practical.",
+      "version": "0.1.0",
+      "status": "draft",
+      "rubricVersion": "0.1.0",
+      "modules": []
+    },
+    {
+      "id": "F07",
+      "title": "Compare two things",
+      "purpose": "Use the same features to compare fairly.",
+      "steps": [
+        "Name both things",
+        "Choose comparison features",
+        "Find similarities",
+        "Find differences",
+        "Explain why a difference matters"
+      ],
+      "example": "A bus and a bicycle both provide transport. A bus follows a route; a bicycle allows route choice. Access needs affect which is useful.",
+      "version": "0.1.0",
+      "status": "draft",
+      "rubricVersion": "0.1.0",
+      "modules": []
+    },
+    {
+      "id": "F08",
+      "title": "Reflect on an experience",
+      "purpose": "Connect an experience with your own meaning.",
+      "steps": [
+        "Describe what happened",
+        "Name thoughts or feelings if you wish",
+        "Explain what mattered",
+        "Identify what helped",
+        "Choose a next step"
+      ],
+      "example": "I tried a new puzzle. I felt unsure. Sorting edge pieces helped. Next time I could start with those.",
+      "version": "0.1.0",
+      "status": "draft",
+      "rubricVersion": "0.1.0",
+      "modules": []
+    },
+    {
+      "id": "F09",
+      "title": "Beyond the literal meaning",
+      "purpose": "Use language, context and shared knowledge to explore meaning and possible connection.",
+      "steps": [
+        "What information is explicitly presented?",
+        "What background knowledge is needed?",
+        "What additional meaning becomes available?",
+        "Who might recognise it, and who might not?",
+        "How might recognition affect humour, connection or belonging?",
+        "How would you explain it to someone unfamiliar?",
+        "How could you obtain missing knowledge independently?"
+      ],
+      "example": "Presented information + prior knowledge → inferred meaning → shared recognition → potential social connection. Recognition is one possible pathway, not a requirement for belonging.",
+      "version": "0.2.0",
+      "status": "draft",
+      "rubricVersion": "0.1.0",
+      "modules": [
+        "F09.1",
+        "F09.2",
+        "F09.3",
+        "F09.4"
+      ]
+    },
+    {
+      "id": "F10",
+      "title": "Understand a social situation",
+      "purpose": "Separate observations, interpretations and boundaries.",
+      "steps": [
+        "Describe what you saw or heard",
+        "Separate facts from possible meanings",
+        "Notice your feelings and boundaries",
+        "Identify what remains unknown",
+        "Choose a safe next action"
+      ],
+      "example": "Someone walks past without replying. They may not have heard. You can try again later; you do not have to decide their intention.",
+      "version": "0.1.0",
+      "status": "draft",
+      "rubricVersion": "0.1.0",
+      "modules": []
+    },
+    {
+      "id": "F11",
+      "title": "Protect my independence",
+      "purpose": "Communicate a boundary or ask for support.",
+      "steps": [
+        "Notice a concern or boundary",
+        "Move towards safety if needed",
+        "State what happened",
+        "Say what help you want",
+        "Try another trusted person if needed"
+      ],
+      "example": "“I do not want to share that. Please stop.” You can ask a trusted person for help without proving someone intended harm.",
+      "version": "0.1.0",
+      "status": "draft",
+      "rubricVersion": "0.1.0",
+      "modules": []
+    },
+    {
+      "id": "F12",
+      "title": "Manage uncertainty",
+      "purpose": "Choose a useful step when information is incomplete.",
+      "steps": [
+        "State what you know",
+        "Name what you do not know",
+        "List safe options",
+        "Choose what to check or who to ask",
+        "Review after new information"
+      ],
+      "example": "The excursion time is unclear. Check the notice or ask the organiser before making a travel plan.",
+      "version": "0.1.0",
+      "status": "draft",
+      "rubricVersion": "0.1.0",
+      "modules": []
+    }
+  ],
+  "modules": [
+    {
+      "id": "F02.2",
+      "parentId": "F02",
+      "version": "0.1.0",
+      "title": "Conceptual classification",
+      "purpose": "Use a definition to decide category membership and justify a decision.",
+      "prompts": [
+        [
+          "definition",
+          "What is the working definition?",
+          "State the defining characteristics, including any limits."
+        ],
+        [
+          "defining",
+          "Which characteristics determine membership?",
+          "Separate necessary features from common or associated features."
+        ],
+        [
+          "classify",
+          "Examples, non-examples and borderline examples",
+          "Use the classification cards below. Borderline can mean the definition or evidence is incomplete."
+        ],
+        [
+          "justify",
+          "How does the definition apply to an unfamiliar example?",
+          "Link each defining characteristic to evidence, rather than relying on familiarity."
+        ],
+        [
+          "uncertain",
+          "What information would resolve uncertainty?",
+          "State what is missing; revise the definition or decision if appropriate."
+        ]
+      ],
+      "model": "For this activity, a triangle is a closed, flat shape with exactly three straight sides. A rotated triangle still belongs. A three-sided open shape does not. A blurry picture may be uncertain until its edges are clearer. Colour and orientation are associated features, not defining criteria.",
+      "activity": "Classify each card, explain why, then check the working definition.",
+      "cards": [
+        [
+          "A closed flat shape with three straight sides, rotated sideways",
+          "example",
+          "Orientation does not change the defining features."
+        ],
+        [
+          "A closed shape with four straight sides",
+          "non-example",
+          "It has four sides, not exactly three."
+        ],
+        [
+          "A three-sided outline with a gap",
+          "non-example",
+          "The working definition requires a closed shape."
+        ],
+        [
+          "A blurry outline: one edge might be curved",
+          "borderline",
+          "The evidence is insufficient; request a clearer image."
+        ]
+      ],
+      "practice": "Transfer: define a “useful explanation” for a task. Which features are defining and which are merely common? Agree the definition before classifying unfamiliar answers."
+    },
+    {
+      "id": "F04.3",
+      "parentId": "F04",
+      "version": "0.1.0",
+      "title": "Explaining actions and techniques",
+      "purpose": "Explain an action, its mechanism, possible purpose, observed effect and causal connection.",
+      "prompts": [
+        [
+          "action",
+          "Action: what happens?",
+          "Describe the action or technique precisely."
+        ],
+        [
+          "mechanism",
+          "Mechanism: how does it work?",
+          "Explain the process, convention or physical mechanism."
+        ],
+        [
+          "purpose",
+          "Purpose: what is it intended to achieve?",
+          "Label the intention as reported, inferred or unknown."
+        ],
+        [
+          "effect",
+          "Effect: what actually happens?",
+          "Describe an observed or reported effect on the recipient, audience or environment. If unavailable, say unknown."
+        ],
+        [
+          "connection",
+          "Connection: how does the action produce that effect?",
+          "Explain the link and consider other possible causes."
+        ]
+      ],
+      "model": "An invented presenter pauses before revealing a picture. The pause delays information. The presenter may intend to build anticipation (inference). Two audience members lean forwards (observation). Delaying the reveal may focus attention, but leaning forwards alone does not prove the intention or everyone’s response.",
+      "activity": "Choose a context. Explain the technique without treating a possible purpose as an observed effect.",
+      "practice": "Compare: a pause intended to create suspense could instead confuse a listener. Intended and actual outcomes can differ."
+    },
+    {
+      "id": "F09.1",
+      "parentId": "F09",
+      "version": "0.1.0",
+      "title": "Figurative language and idioms",
+      "purpose": "Explore literal wording and context-dependent meanings.",
+      "prompts": [
+        [
+          "presented",
+          "What information is explicitly presented?",
+          "Describe the words, image or action without adding an interpretation."
+        ],
+        [
+          "knowledge",
+          "What background knowledge is needed?",
+          "Name the event, story, convention or shared experience."
+        ],
+        [
+          "meaning",
+          "What additional meaning becomes available?",
+          "Connect the presented clue with the background knowledge."
+        ],
+        [
+          "audience",
+          "Who might recognise it, and who might not?",
+          "Consider experience, access and interests; do not assume knowledge from identity."
+        ],
+        [
+          "connection",
+          "How might recognition affect humour, connection or belonging?",
+          "It may invite connection, have no effect, or feel excluding. Acceptance does not depend on recognising it."
+        ],
+        [
+          "explain",
+          "How would you explain it to someone unfamiliar?",
+          "Give the missing context, identify the clue and explain the connection."
+        ],
+        [
+          "find-out",
+          "How could you obtain missing knowledge independently?",
+          "Ask respectfully, identify useful search words, check a reliable source, compare accounts or choose to leave it uncertain."
+        ]
+      ],
+      "model": "“Down a rabbit hole” can describe following unexpected research questions. First explain the literal image, then the borrowed meaning and contextual clues. An unfamiliar listener may need the expression explained rather than being tested on it.",
+      "activity": "Compare literal and figurative readings. Which contextual clue supports each? Try an idiom, then a novel figurative expression.",
+      "practice": "Explain the same message without the idiom. Ask whether the listener understands; do not assume every community uses an expression in the same way."
+    },
+    {
+      "id": "F09.2",
+      "parentId": "F09",
+      "version": "0.1.0",
+      "title": "Shared knowledge and contextual inference",
+      "purpose": "Connect explicit clues with background knowledge, keeping uncertainty visible.",
+      "prompts": [
+        [
+          "presented",
+          "What information is explicitly presented?",
+          "Describe the words, image or action without adding an interpretation."
+        ],
+        [
+          "knowledge",
+          "What background knowledge is needed?",
+          "Name the event, story, convention or shared experience."
+        ],
+        [
+          "meaning",
+          "What additional meaning becomes available?",
+          "Connect the presented clue with the background knowledge."
+        ],
+        [
+          "audience",
+          "Who might recognise it, and who might not?",
+          "Consider experience, access and interests; do not assume knowledge from identity."
+        ],
+        [
+          "connection",
+          "How might recognition affect humour, connection or belonging?",
+          "It may invite connection, have no effect, or feel excluding. Acceptance does not depend on recognising it."
+        ],
+        [
+          "explain",
+          "How would you explain it to someone unfamiliar?",
+          "Give the missing context, identify the clue and explain the connection."
+        ],
+        [
+          "find-out",
+          "How could you obtain missing knowledge independently?",
+          "Ask respectfully, identify useful search words, check a reliable source, compare accounts or choose to leave it uncertain."
+        ]
+      ],
+      "model": "“Plan B?” beside a rainy window may refer to an earlier indoor picnic plan. The words and rain are presented; the earlier agreement supplies missing context. Without that agreement, the meaning is uncertain.",
+      "activity": "Separate what the message says from what you already know. Identify the missing premise, then offer and check an inference.",
+      "practice": "Explain the clue-plus-background connection. Name another plausible interpretation and decide what information would discriminate between them."
+    },
+    {
+      "id": "F09.3",
+      "parentId": "F09",
+      "version": "0.1.0",
+      "title": "Hidden references, Easter eggs and allusions",
+      "purpose": "Find a possible reference and distinguish evidence from a guess about the creator.",
+      "prompts": [
+        [
+          "presented",
+          "What information is explicitly presented?",
+          "Describe the words, image or action without adding an interpretation."
+        ],
+        [
+          "knowledge",
+          "What background knowledge is needed?",
+          "Name the event, story, convention or shared experience."
+        ],
+        [
+          "meaning",
+          "What additional meaning becomes available?",
+          "Connect the presented clue with the background knowledge."
+        ],
+        [
+          "audience",
+          "Who might recognise it, and who might not?",
+          "Consider experience, access and interests; do not assume knowledge from identity."
+        ],
+        [
+          "connection",
+          "How might recognition affect humour, connection or belonging?",
+          "It may invite connection, have no effect, or feel excluding. Acceptance does not depend on recognising it."
+        ],
+        [
+          "explain",
+          "How would you explain it to someone unfamiliar?",
+          "Give the missing context, identify the clue and explain the connection."
+        ],
+        [
+          "find-out",
+          "How could you obtain missing knowledge independently?",
+          "Ask respectfully, identify useful search words, check a reliable source, compare accounts or choose to leave it uncertain."
+        ]
+      ],
+      "model": "An invented film briefly shows a tiny blue kite in a shop window. A viewer recalls a blue kite from an earlier story. It may be an Easter egg or simply a similar object. Matching details support a hypothesis; a reliable creator account could strengthen it, but certainty is not required.",
+      "activity": "Look for a hidden detail or allusion. Identify its possible source, evidence for the connection, and whether creator intent is confirmed or only inferred.",
+      "practice": "Create a generic hidden-reference clue for a fictional story. Ask a listener to interpret it. Explain the source and distinguish recognition from evidence that the creator intended it."
+    },
+    {
+      "id": "F09.4",
+      "parentId": "F09",
+      "version": "0.1.0",
+      "title": "Shared knowledge, social connection and belonging",
+      "purpose": "Explore recognition as one possible pathway to connection, never a condition of acceptance.",
+      "prompts": [
+        [
+          "presented",
+          "What information is explicitly presented?",
+          "Describe the words, image or action without adding an interpretation."
+        ],
+        [
+          "knowledge",
+          "What background knowledge is needed?",
+          "Name the event, story, convention or shared experience."
+        ],
+        [
+          "meaning",
+          "What additional meaning becomes available?",
+          "Connect the presented clue with the background knowledge."
+        ],
+        [
+          "audience",
+          "Who might recognise it, and who might not?",
+          "Consider experience, access and interests; do not assume knowledge from identity."
+        ],
+        [
+          "connection",
+          "How might recognition affect humour, connection or belonging?",
+          "It may invite connection, have no effect, or feel excluding. Acceptance does not depend on recognising it."
+        ],
+        [
+          "explain",
+          "How would you explain it to someone unfamiliar?",
+          "Give the missing context, identify the clue and explain the connection."
+        ],
+        [
+          "find-out",
+          "How could you obtain missing knowledge independently?",
+          "Ask respectfully, identify useful search words, check a reliable source, compare accounts or choose to leave it uncertain."
+        ]
+      ],
+      "model": "Two friends remember the invented purple-spoon picnic and laugh. A newcomer does not know the story. Explaining it may invite connection; choosing another topic may also help. The newcomer does not have to learn the joke to be accepted.",
+      "activity": "Try being the insider, newcomer and explainer. Discuss the same reference from all three positions without ranking who belongs.",
+      "practice": "Practice respectful clarification, an inclusive explanation and a boundary: “I do not know the reference”, “Would you like the backstory?”, or “Can we choose something we all want to discuss?” Discuss exclusion without blaming the newcomer."
+    }
+  ],
+  "contexts": [
+    {
+      "id": "film",
+      "domain": "Films",
+      "title": "The returning blue kite",
+      "presented": "In an invented film, a character notices a blue kite on a shelf and smiles.",
+      "knowledge": "Earlier in the story, the character and a friend made a blue kite together.",
+      "meaning": "The kite may recall their friendship; the smile is visible, but the exact intention is uncertain.",
+      "clarify": "What happened earlier with the kite?",
+      "source": "Fictional scene; no film knowledge required."
+    },
+    {
+      "id": "history",
+      "domain": "History",
+      "title": "A giant leap for a small robot",
+      "presented": "An invented robot-club poster calls a tiny robot step “a giant leap”.",
+      "knowledge": "The phrase echoes the contrast between a small step and a major achievement associated with the first Moon landing.",
+      "meaning": "A small movement may stand for a big achievement for the club.",
+      "clarify": "Does this phrase refer to a historical event?",
+      "source": "Check a primary Moon-landing transcript if exploring the historical wording; the club poster is fictional."
+    },
+    {
+      "id": "literature",
+      "domain": "Literature",
+      "title": "The unfamiliar rabbit hole",
+      "presented": "Someone says their research led them “down a rabbit hole”.",
+      "knowledge": "The expression alludes to following a rabbit into an unfamiliar world in Alice’s Adventures in Wonderland.",
+      "meaning": "They may mean one question led to many unexpected topics, rather than a physical hole.",
+      "clarify": "Do you mean the research became more complicated?",
+      "source": "Original everyday example; compare the source story if useful."
+    },
+    {
+      "id": "culture",
+      "domain": "Cultural references",
+      "title": "The lantern on the notice",
+      "presented": "An invented community notice uses a lantern symbol without an explanation.",
+      "knowledge": "A local group has used that symbol for its annual evening gathering. A lantern can have different meanings elsewhere.",
+      "meaning": "Regular attendees may recognise the event; a newcomer may reasonably need context.",
+      "clarify": "What does the lantern mean on this notice?",
+      "source": "Fictional community convention; do not assign it to a real culture."
+    },
+    {
+      "id": "science",
+      "domain": "Science",
+      "title": "An “inertia” joke",
+      "presented": "An invented comic labels a character staying on a sofa “inertia”.",
+      "knowledge": "In physics, inertia concerns resistance to a change in motion.",
+      "meaning": "The comic playfully borrows a physics term; it is not a scientific explanation of motivation.",
+      "clarify": "Which part is a physics idea and which part is the joke?",
+      "source": "Original comic described in text; no copyrighted image."
+    },
+    {
+      "id": "meme",
+      "domain": "Memes",
+      "title": "The loading-circle reaction",
+      "presented": "A fictional message shows a loading-circle icon after a puzzling question.",
+      "knowledge": "A loading circle usually signals that a device is still processing.",
+      "meaning": "Here it may suggest “I am still thinking”. The sender’s meaning can be checked.",
+      "clarify": "Are you saying you need more thinking time?",
+      "source": "Generic described visual, not a copied meme."
+    },
+    {
+      "id": "inside-joke",
+      "domain": "Inside jokes",
+      "title": "The purple spoon",
+      "presented": "Two friends say “purple spoon” and laugh. A new person looks confused.",
+      "knowledge": "At a fictional picnic, everyone forgot spoons except one friend with a purple spoon.",
+      "meaning": "The phrase recalls a shared event. The newcomer has not had access to that context.",
+      "clarify": "I missed the story—would you like to explain it?",
+      "source": "Invented shared event. Friends can explain, choose another topic or respect a wish not to join."
+    },
+    {
+      "id": "conversation",
+      "domain": "Everyday conversation",
+      "title": "Plan B?",
+      "presented": "One person looks at rain and says “Plan B?”",
+      "knowledge": "Earlier, the group agreed to use an indoor space if the picnic was rained out.",
+      "meaning": "They may be proposing the agreed alternative. Someone who missed the earlier discussion cannot be expected to know.",
+      "clarify": "What was the alternative plan?",
+      "source": "Fictional conversation."
+    }
+  ],
+  "rubric": [
+    {
+      "id": "context",
+      "title": "Contextual information",
+      "anchors": [
+        "Needed background is absent or materially inaccurate.",
+        "Some useful background is given; a key link remains missing.",
+        "Relevant background lets an unfamiliar listener understand the reference."
+      ]
+    },
+    {
+      "id": "specificity",
+      "title": "Specificity",
+      "anchors": [
+        "Referents or details are too vague to identify the meaning.",
+        "Some precise details are included; an ambiguity remains.",
+        "People, actions or concepts are identified with sufficient relevant detail."
+      ]
+    },
+    {
+      "id": "structure",
+      "title": "Explanatory structure",
+      "anchors": [
+        "An assertion is repeated without explaining the connection.",
+        "Some links are explained but the reasoning has a gap.",
+        "The explanation connects clue/action, knowledge/mechanism and meaning/effect."
+      ]
+    },
+    {
+      "id": "listener",
+      "title": "Listener knowledge awareness",
+      "anchors": [
+        "A known knowledge gap is not addressed in this opportunity.",
+        "The speaker notices or partly repairs a knowledge gap.",
+        "The speaker checks or anticipates the listener’s knowledge and adapts the explanation."
+      ]
+    }
+  ],
+  "rubricVersion": "teach-me-0.1.0",
+  "clinicalStatus": "Draft for clinician review; informal observations, not a standardised assessment."
+};</script><script>/* Uses an existing authenticated Supabase JS client supplied by the host app.
+ * No keys, session tokens or participant data are bundled in this file.
+ */
+(function(root){
+class ToolkitSupabaseAdapter{
+ constructor(client){this.db=client;this.user=null;}
+ async identity(){const {data,error}=await this.db.auth.getUser();if(error||!data?.user)throw Error('Sign in through the existing authorised app.');if(this.user&&this.user.id!==data.user.id)throw Error('Account changed. Close and reopen participant records.');this.user=data.user;return this.user;}
+ async participants(){await this.identity();const {data,error}=await this.db.from('toolkit_access').select('participant_id,participants(id,display_name)').eq('user_id',this.user.id).eq('can_record',true);if(error)throw Error('Toolkit access is not available.');return (data||[]).map(x=>x.participants).filter(Boolean);}
+ async load(participant){await this.identity();const a=await this.db.from('toolkit_assignments').select('*').eq('participant_id',participant);if(a.error)throw Error('Assignments could not be read.');const rows=[];let from=0;for(;;){const r=await this.db.from('toolkit_attempts').select('*').eq('participant_id',participant).order('created_at').order('id').range(from,from+499);if(r.error)throw Error('Responses could not be read.');rows.push(...r.data);if(r.data.length<500)break;from+=500;}return {assignments:a.data,attempts:rows.map(x=>({...x,synthetic:false}))};}
+ async assign(row){await this.identity();const r=await this.db.from('toolkit_assignments').insert({...row,created_by:this.user.id}).select().single();if(r.error)throw Error('Assignment was rejected or not confirmed.');return r.data;}
+ async saveAttempt(row){await this.identity();const payload={id:row.id,participant_id:row.participant_id,assignment_id:row.assignment_id,payload:row.payload,created_by:this.user.id};const r=await this.db.from('toolkit_attempts').insert(payload).select().single();if(r.error&&r.error.code!=='23505')throw Error('Save was rejected or interrupted. Retry the same response.');const check=await this.db.from('toolkit_attempts').select('*').eq('id',row.id).single();if(check.error||!check.data)throw Error('Read-back was not confirmed. Retry the same response.');const d=check.data;if(d.participant_id!==row.participant_id||d.assignment_id!==row.assignment_id||d.created_by!==this.user.id||canonical(d.payload)!==canonical(row.payload))throw Error('Saved response differs; do not overwrite.');return {...d,synthetic:false};}
+}
+function canonical(v){if(Array.isArray(v))return '['+v.map(canonical).join(',')+']';if(v&&typeof v==='object')return '{'+Object.keys(v).sort().map(k=>JSON.stringify(k)+':'+canonical(v[k])).join(',')+'}';return JSON.stringify(v)}
+root.ToolkitSupabaseAdapter=ToolkitSupabaseAdapter;if(typeof module!=='undefined')module.exports={ToolkitSupabaseAdapter};
+})(typeof window==='undefined'?globalThis:window);
+</script><script>/* Generic UI; participant data comes only from the selected repository adapter. */
+(function(){
+'use strict';
+const C=window.TOOLKIT_CONTENT, $=id=>document.getElementById(id);
+const stages=['Recognise','Watch a model','Try together','Present','Use independently','Transfer and reflect'];
+const S={framework:'F02',module:'F02.2',participant:'demo-01',mode:'organiser',stage:0,assignments:[],attempts:[],pending:null,dirty:false,cloud:false,adapter:null,generation:0,busy:false,knowledgeRevealed:false,modelViewed:false};
+const demoKey='wk-toolkit-synthetic-v2';
+function n(tag,text){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;return e}
+function option(value,text){const e=n('option',text);e.value=value;return e}
+function msg(text){$('status').textContent=text}
+function framework(){return C.frameworks.find(f=>f.id===S.framework)}
+function mod(){return C.modules.find(m=>m.id===S.module)||{id:S.framework,parentId:S.framework,version:framework().version,title:framework().title,purpose:framework().purpose,prompts:framework().steps.map((s,i)=>['step-'+i,s,'Use a specific example and explain your thinking.']),model:framework().example,practice:'Use a new example. Explain it to someone who does not know the topic.'}}
+function context(){return C.contexts.find(c=>c.id===$('context').value)||C.contexts[0]}
+function assignment(){return S.assignments.find(a=>a.participant_id===S.participant&&a.module_id===mod().id&&a.content_version===mod().version)}
+function persistDemo(){if(!S.cloud){try{sessionStorage.setItem(demoKey,JSON.stringify({assignments:S.assignments,attempts:S.attempts}));return true}catch{msg('Browser storage is unavailable. Sample entries remain in this tab only.');return false}}}
+function restoreDemo(){try{const v=JSON.parse(sessionStorage.getItem(demoKey)||'{}');S.assignments=Array.isArray(v.assignments)?v.assignments.filter(a=>a.participant_id?.startsWith('demo-')):[];S.attempts=Array.isArray(v.attempts)?v.attempts.filter(a=>a.synthetic===true):[]}catch{S.assignments=[];S.attempts=[]}}
+function confirmLeave(){return !S.dirty&&!S.pending||confirm('There is an unsaved response. Discard it and change selection?')}
+function clearDraft(){S.stage=0;S.dirty=false;S.pending=null;S.knowledgeRevealed=false;S.modelViewed=false;$('observation').reset();$('sessionDate').value=new Intl.DateTimeFormat('en-CA',{timeZone:'Australia/Perth'}).format(new Date());$('responseForm').replaceChildren();$('retry').hidden=true;$('save').disabled=false;setBusy(false)}
+function setBusy(b){S.busy=b;document.querySelectorAll('[data-lock]').forEach(e=>e.disabled=b);document.querySelectorAll('#responseForm input,#responseForm textarea,#responseForm select,#observation input,#observation select').forEach(e=>e.disabled=b||!!S.pending);$('save').disabled=b||!assignment()||!!S.pending;$('retry').disabled=b;$('assign').disabled=b||!!assignment();}
+function supportSummary(d){const a=d.support;return d.performance+'; visual '+a.visual+'; verbal '+a.verbal+'; specific '+a.specific+'; models '+a.modelling}
+function render(){const f=framework(),m=mod();$('title').textContent=m.title;$('ref').textContent=m.id+' · v'+m.version+' · '+f.id+' '+f.title;$('purpose').textContent=m.purpose;
+ $('library').replaceChildren(...C.frameworks.map(x=>{const b=n('button',x.id+' · '+x.title);b.type='button';b.dataset.lock='';b.setAttribute('aria-pressed',x.id===f.id);b.onclick=()=>{if(S.busy||!confirmLeave())return;clearDraft();S.framework=x.id;S.module=x.modules[0]||x.id;render()};return b}));
+ $('module').replaceChildren(option(f.id,'Core reference'),...C.modules.filter(x=>x.parentId===f.id).map(x=>option(x.id,x.id+' · '+x.title)));$('module').value=S.module;
+ $('steps').replaceChildren(...m.prompts.map(p=>n('li',p[1])));$('practice').textContent=m.practice;$('example').textContent=m.model;$('example').hidden=true;
+ $('model').textContent='Show worked model (changes task conditions)';
+ $('stages').replaceChildren(...stages.map((t,i)=>{const b=n('button',t);b.type='button';b.className='secondary';b.setAttribute('aria-pressed',S.stage===i);b.onclick=()=>{if(S.busy)return;S.stage=i;if(i===1){S.modelViewed=true;$('example').hidden=false}document.querySelectorAll('#stages button').forEach((x,j)=>x.setAttribute('aria-pressed',j===i));$('stageHelp').textContent=stageHelp(i);S.dirty=true};return b}));$('stageHelp').textContent=stageHelp(S.stage);
+ $('assignment').textContent=assignment()?'Assigned version: '+m.id+' v'+m.version:'Assign this module version before recording.';$('assign').disabled=!!assignment();$('save').disabled=!assignment();
+ $('belonging').hidden=!S.framework.startsWith('F09');$('flow').hidden=S.framework!=='F09';renderActivity();renderHistory();
+}
+function stageHelp(i){return ['Recognise what the situation asks you to understand or explain.','Observe a think-aloud model; this is teaching, not an uncued probe.','Build an answer together; record the support actually given.','Present the answer to another person, not just to the organiser.','Try a different example; record independent reference use separately.','Try a new setting and consider what helped.'][i]}
+function field(id,label,help){const box=n('div');box.className='organiser-card';const l=n('label',label);l.htmlFor='r-'+id;const t=n('textarea');t.id='r-'+id;t.rows=3;t.maxLength=2000;t.dataset.response=id;t.setAttribute('aria-describedby','help-'+id);const h=n('p',help);h.id='help-'+id;h.className='help';box.append(l,h,t);return box}
+function renderActivity(){const m=mod(),c=context();$('stimulus').textContent=c.presented;$('source').textContent=c.source;$('background').textContent=c.knowledge;$('background').hidden=true;$('meaning').textContent=c.meaning;$('meaning').hidden=true;
+ $('modeHelp').textContent=S.mode==='teach-me'?'Teach Me: you are the expert. Choose something the listener does not know. Establish what they know, explain the missing context and connection, then invite them to tell you what they understood. You may type or explain aloud; the clinician records only the relevant response.':'Use the panels to organise your thinking, then explain it to a listener.';
+ $('modeHelp').textContent+=' '+(m.activity||'');
+ const fields=m.prompts.map(p=>field(...p));
+ if(S.mode==='teach-me')fields.unshift(field('listener-before','Before: what does your listener know?','Ask; do not guess from their age, culture or interests.'));
+ if(S.mode==='teach-me')fields.push(field('teach-explanation','My Teach Me explanation','Explain the unfamiliar idea with enough context, precise details and meaningful links.'),field('listener-after','After: what did the listener understand?','Invite clarification and adapt if needed. Not knowing a reference is not a deficit.'));
+ if(m.id==='F04.3')for(const kind of ['purpose','effect']){const box=fields.find(x=>x.querySelector('[data-response="'+kind+'"]'));const l=n('label',kind==='purpose'?'Evidence for intention':'Evidence for effect');l.htmlFor='r-'+kind+'-basis';const s=n('select');s.id=l.htmlFor;s.dataset.response=kind+'-basis';s.append(option('unknown','Unknown / not established'),option('observed','Observed'),option('reported','Reported by the person / source'),option('inferred','Inferred / possible'));box.append(l,s);}
+ if(m.cards){const box=n('div');box.className='classification';box.append(n('h3','Apply the working definition'),n('p','A triangle is a closed, flat shape with exactly three straight sides. Decide before revealing feedback.'));
+ m.cards.forEach(([text,answer,why],i)=>{const card=field('card-'+i+'-why',text,'Explain which defining characteristic supports your decision.');const l=n('label','Classification');l.htmlFor='r-card-'+i;const select=n('select');select.id=l.htmlFor;select.dataset.response='card-'+i;select.append(option('','Choose…'),option('example','Example'),option('non-example','Non-example'),option('borderline','Borderline / insufficient information'));card.prepend(l,select);const b=n('button','Reveal feedback');b.type='button';b.className='secondary';const feedback=n('p');b.onclick=()=>{feedback.textContent=answer+': '+why;S.modelViewed=true;S.dirty=true};card.append(b,feedback);box.append(card)});fields.push(box);}
+ fields.push(field('clarification','Uncertainty and respectful clarification','Try: '+c.clarify+' You may ask, check an appropriate source, choose another topic, or leave uncertainty unresolved.'));
+ $('responseForm').replaceChildren(...fields);$('responseForm').className='organiser';
+ $('ratings').replaceChildren(...C.rubric.map(r=>{const box=n('div');const l=n('label',r.title);l.htmlFor='rating-'+r.id;const select=n('select');select.id=l.htmlFor;select.dataset.rating=r.id;select.append(option('','Not observed / not applicable'),...r.anchors.map((a,i)=>option(String(i),i+' — '+a)));box.append(l,select);return box}));
+}
+function collect(){const m=mod(),a=assignment();if(!a)throw Error('Assign this version first.');const support={visual:$('visual').value,verbal:Number($('verbal').value),specific:Number($('specific').value),modelling:Number($('modelling').value)};
+ const performance=$('performance').value;if(!performance)throw Error('Record whether this response was independent, supported or not observed.');
+ for(const key of ['verbal','specific','modelling'])if(!Number.isInteger(support[key])||support[key]<0||support[key]>100)throw Error('Support counts must be whole numbers from 0 to 100.');
+ if(performance==='independent'&&(support.verbal+support.specific+support.modelling>0||support.visual==='prompted'))throw Error('Record this as supported: a clinician prompt or model was given during the response.');
+ if(!/^\d{4}-\d{2}-\d{2}$/.test($('sessionDate').value))throw Error('Choose a valid session date.');
+ if($('phase').value==='first'&&(S.modelViewed||S.knowledgeRevealed||S.stage===1||S.stage===2||performance==='supported'||support.verbal+support.specific+support.modelling>0||support.visual==='prompted'))throw Error('Teaching or clinician support changes the conditions. Use a teaching or transfer response rather than an uncued first response.');
+ const responses=Object.fromEntries([...document.querySelectorAll('[data-response]')].map(e=>[e.dataset.response,e.value.trim()]));if(!Object.values(responses).some(Boolean))throw Error('Record at least one response or observation before saving.');
+ const ratings=Object.fromEntries([...document.querySelectorAll('[data-rating]')].map(e=>[e.dataset.rating,e.value===''?null:Number(e.value)]));
+ const prior=$('firstResponse').value||null;
+ if(prior&&$('phase').value==='first')throw Error('A first response cannot link to another first response.');
+ if(prior&&!S.attempts.some(r=>r.id===prior&&r.assignment_id===a.id))throw Error('The linked first response must belong to this assignment.');
+ return {id:crypto.randomUUID(),participant_id:S.participant,assignment_id:a.id,synthetic:!S.cloud,payload:{schemaVersion:2,frameworkId:S.framework,moduleId:m.id,contentVersion:m.version,rubricVersion:C.rubricVersion,contextId:context().id,contextVersion:'0.1.0',mode:S.mode,stage:stages[S.stage],sessionDate:$('sessionDate').value,phase:$('phase').value,firstResponseId:prior,performance,support,selection:$('selection').value,participation:$('engagement').value,backgroundRevealed:S.knowledgeRevealed,modelViewed:S.modelViewed,responses,ratings},created_at:new Date().toISOString()};
+}
+async function savePending(){if(S.busy||!S.pending)return;setBusy(true);const row=S.pending,ticket=S.generation;try{const saved=S.cloud?await S.adapter.saveAttempt(row):row;if(ticket!==S.generation)return;if(!S.attempts.some(a=>a.id===saved.id))S.attempts.push(saved);S.pending=null;S.dirty=false;const stored=persistDemo();msg(S.cloud?'Saved to authorised participant record and read back.':stored?'Saved synthetic response in this browser tab session.':'Saved in memory only; browser storage is unavailable.');$('retry').hidden=true;renderHistory();}catch(e){if(ticket===S.generation){msg('Not confirmed saved. Your response remains here. '+e.message);$('retry').hidden=false;}}finally{if(ticket===S.generation)setBusy(false)}}
+function renderHistory(){const a=assignment();$('firstResponse').replaceChildren(option('','No linked first response'),...S.attempts.filter(r=>r.assignment_id===a?.id&&r.payload.phase==='first').map(r=>option(r.id,r.payload.sessionDate+' · '+r.payload.contextId)));
+ const rows=S.attempts.filter(r=>r.participant_id===S.participant&&r.payload.moduleId===mod().id).sort((x,y)=>x.created_at.localeCompare(y.created_at));$('summary').textContent=rows.length+' saved responses for '+mod().id+'. Versions and support conditions remain separate; no automatic mastery judgement.';
+ $('history').replaceChildren(...rows.map(r=>{const tr=n('tr');const d=r.payload;[d.sessionDate,d.contentVersion,d.mode,d.contextId,d.phase,supportSummary(d),C.rubric.map(x=>x.title+': '+(d.ratings[x.id]??'not observed')).join('; ')].forEach(v=>tr.append(n('td',v)));const td=n('td'),b=n('button','View response');b.type='button';b.className='secondary';b.onclick=()=>{$('savedText').textContent=JSON.stringify(d,null,2);$('savedDialog').showModal()};td.append(b);tr.append(td);return tr}));
+ const groups=new Map();for(const r of rows){const d=r.payload,key=[d.contentVersion,d.rubricVersion,d.contextId,d.mode,d.phase,supportSummary(d)].join(' | ');if(!groups.has(key))groups.set(key,[]);groups.get(key).push(d)}
+ $('trend').replaceChildren(...[...groups].map(([key,ds])=>{const box=n('div');box.className='trend';box.append(n('strong',key),n('p',ds.length+' observations; '+C.rubric.map(r=>r.title+': '+ds.map(d=>d.sessionDate+' = '+(d.ratings[r.id]??'not observed')).join(' → ')).join(' | ')));return box}));
+}
+async function loadParticipant(){const ticket=++S.generation;S.assignments=[];S.attempts=[];render();setBusy(true);try{const data=await S.adapter.load(S.participant);if(ticket!==S.generation)return;S.assignments=data.assignments;S.attempts=data.attempts;render();msg('Loaded authorised records.');}catch(e){if(ticket===S.generation)msg('Records could not load; old records were cleared. '+e.message)}finally{if(ticket===S.generation)setBusy(false)}}
+async function enterCloud(){if(!confirmLeave())return;if(!window.ToolkitHost?.client){msg('Cloud activation is pending. This branch has no configured live connection.');return;}setBusy(true);try{const adapter=new window.ToolkitSupabaseAdapter(window.ToolkitHost.client);const people=await adapter.participants();if(!people.length)throw Error('No active toolkit clinician access is assigned.');clearDraft();S.adapter=adapter;S.cloud=true;if(window.ToolkitHost.client.auth.onAuthStateChange){S.authSubscription=window.ToolkitHost.client.auth.onAuthStateChange((event,session)=>{if(event==='SIGNED_OUT'||(session?.user&&session.user.id!==adapter.user.id))setTimeout(()=>exitCloud(true),0)}).data.subscription;}S.assignments=[];S.attempts=[];S.participant=people[0].id;$('participant').replaceChildren(...people.map(p=>option(p.id,p.display_name)));$('notice').textContent='Authorised clinician workspace. Records save to the existing Supabase project. Responses are not stored in this browser after closing. Generic exports exclude responses.';$('demoControls').hidden=true;$('cloud').hidden=true;$('leaveCloud').hidden=false;await loadParticipant();}catch(e){msg('Could not open authorised records. '+e.message)}finally{setBusy(false)}}
+function exitCloud(force=false){if(!force&&(S.busy||!confirmLeave()))return;S.authSubscription?.unsubscribe();S.authSubscription=null;S.generation++;$('savedDialog').close();$('savedText').textContent='';clearDraft();S.cloud=false;S.adapter=null;S.participant='demo-01';$('participant').replaceChildren(option('demo-01','Demo learner 01'),option('demo-02','Demo learner 02'));$('notice').textContent='Synthetic demonstration. Use invented responses only. Saved samples survive refresh in this tab; Reset clears them. No live connection is configured.';$('demoControls').hidden=false;$('cloud').hidden=false;$('leaveCloud').hidden=true;restoreDemo();render();msg('Participant data cleared from this view. Host sign-in is managed by the existing app.');}
+function download(text,type,name){const url=URL.createObjectURL(new Blob([text],{type}));const a=n('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+function csvExport(){const m=mod(),q=t=>'"'+t.replaceAll('"','""')+'"';download('module_id,content_version,title,purpose,organiser,example\r\n'+[m.id,m.version,m.title,m.purpose,m.prompts.map(x=>x[1]).join(' | '),m.model].map(q).join(','),'text/csv;charset=utf-8','generic-'+m.id+'-'+m.version+'.csv')}
+ $('context').replaceChildren(...C.contexts.map(c=>option(c.id,c.domain+' · '+c.title)));
+ $('sessionDate').value=new Intl.DateTimeFormat('en-CA',{timeZone:'Australia/Perth'}).format(new Date());
+ $('module').onchange=e=>{if(S.busy||!confirmLeave()){e.target.value=S.module;return}clearDraft();S.module=e.target.value;render()};
+ $('context').onchange=()=>{if(S.busy)return;if(S.dirty&&!confirmLeave()){ $('context').value=S.lastContext||'film';return;}S.lastContext=$('context').value;clearDraft();renderActivity()};
+ $('mode').onchange=e=>{if(S.busy||!confirmLeave()){e.target.value=S.mode;return}clearDraft();S.mode=e.target.value;renderActivity()};
+ $('participant').onchange=async e=>{if(S.busy||!confirmLeave()){e.target.value=S.participant;return}clearDraft();S.participant=e.target.value;if(S.cloud)await loadParticipant();else render()};
+ $('assign').onclick=async()=>{if(S.busy||assignment())return;setBusy(true);try{const m=mod();let a={id:crypto.randomUUID(),participant_id:S.participant,framework_id:S.framework,module_id:m.id,content_version:m.version,rubric_version:C.rubricVersion};if(S.cloud)a=await S.adapter.assign(a);S.assignments.push(a);persistDemo();render();msg('Module version assigned.')}catch(e){msg('Assignment not saved. '+e.message)}finally{setBusy(false)}};
+ $('save').onclick=async()=>{if(S.busy||S.pending)return;try{S.pending=collect();await savePending()}catch(e){msg(e.message)}};$('retry').onclick=savePending;
+ $('newResponse').onclick=()=>{if(S.busy||!confirmLeave())return;clearDraft();renderActivity();msg('New response ready. Keep first and supported responses separate.')};
+ $('model').onclick=()=>{S.modelViewed=true;S.dirty=true;$('example').hidden=false};
+ $('revealBackground').onclick=()=>{S.knowledgeRevealed=true;S.dirty=true;$('background').hidden=false};
+ $('revealMeaning').onclick=()=>{S.modelViewed=true;S.dirty=true;$('meaning').hidden=false};
+ $('responseForm').oninput=()=>{S.dirty=true};$('observation').oninput=()=>{S.dirty=true};
+ $('canva').onclick=csvExport;$('print').onclick=()=>window.print();$('closeSaved').onclick=()=>{$('savedDialog').close();$('savedText').textContent=''};
+ $('reset').onclick=()=>{if(S.cloud||S.busy||!confirm('Clear all fictional responses and assignments in this tab?'))return;sessionStorage.removeItem(demoKey);S.assignments=[];S.attempts=[];clearDraft();render();msg('Synthetic records cleared.')};
+ $('export').onclick=()=>{if(S.cloud)return;download(JSON.stringify({schemaVersion:2,synthetic:true,assignments:S.assignments.filter(a=>a.participant_id===S.participant),attempts:S.attempts.filter(a=>a.participant_id===S.participant)},null,2),'application/json','synthetic-toolkit-responses.json')};
+ $('cloud').onclick=enterCloud;$('leaveCloud').onclick=()=>exitCloud();
+ window.addEventListener('beforeunload',e=>{if(S.dirty||S.pending){e.preventDefault();e.returnValue='Unsaved response'}});
+ restoreDemo();render();
+})();
+
 </script></body></html>
