@@ -68,3 +68,20 @@ The complete master specification is in `CLINICAL_UPDATE_02.md`. This update imp
 Verification: six test groups pass. Added coverage for saving/reopening questions, excluding questions from response counts, participant isolation, continuation links without overwriting earlier responses, invalid accuracy denominators, optional unscored observations, all question types, Teach Me self-checks and mobile width. Existing cloud-adapter simulations continue to pass. No live schema was applied and no genuine clinical records were entered.
 
 Cloud schema changes remain unapplied proposals. Questions use a distinct `entryType: wonder` in the existing planned append-only response store, with no clinical score; investigations reference the original question and prior response. Server validation is prepared for participant-scoped links and measurement bounds but still needs isolated PostgreSQL execution and RLS testing. The production restriction remains in effect.
+
+## Clinical Development Update 03 — 1 December 2026
+
+Duplicate copies of the request are consolidated into one update. Existing IDs, architecture and prior development priorities are retained.
+
+| ID | Development | Status / next action |
+|---|---|---|
+| CRT-024 | F07 comparative discourse | Built and technically tested: choose relevant dimensions before the matrix opens; nine dimensions; two to six subjects; editable attributes, examples and evidence; relevance, similarity, contrast, significance and oral/written output. Six language scaffold types include both, whereas, although, tends to and however. Clinical review pending. |
+| CRT-025 | F04.3 relational explanation | Built and technically tested alongside the original action/mechanism/purpose/effect/connection organiser. Five relational panels and generic examples for people, objects, processes, relationships and abstract concepts. Existing observed/reported/inferred evidence labels retained. |
+| CRT-026 | F01.3 unexpected questions | Built and technically tested: understand, identify demand, retrieve, select framework, formulate, clarify/repair. Scripts support thinking time, uncertainty and limited background knowledge. Speed is not a success criterion. |
+| CRT-027 | F09 humour and shared knowledge | Built and technically tested: expectation, surprise, ambiguity, background, shared reference and enjoyment prompts. Teach Me and Investigate retain participant-led topics. |
+| CRT-028 | Enjoy and share | Built and technically tested: optional mode without scores, assignments or saved responses. Temporary notes are discarded when changing mode. No cloud write or clinical outcome is produced. Available across the library. |
+| CRT-029 | Version preservation | Update 02 catalogue archived as content-v0.3.0.json. Activity version 0.3.0; F07 and F04.3 version 0.2.0; F01/F04/F09 parents version 0.3.0; F01.3 starts at 0.1.0. Earlier records and module IDs remain unchanged. |
+
+Verification: seven automated test groups pass in Edge, including selection-before-comparison, three-subject evidence persistence, separate output format, mobile width, retained F04.3 evidence fields, unexpected-question scripts, and enjoyment without scoring/saving. Existing sample isolation, private export exclusion and simulated cloud retry/sign-out tests remain passing. Fixed narrow-screen matrix overflow by containing horizontal scrolling within the table.
+
+These are prototype implementations, not clinical validation. Live participant assignments, saved responses and longitudinal measurement remain blocked on isolated database execution, RLS denial tests, approved host sign-in integration and explicit release authorisation. No live schema changes, deployment, merge or identifiable participant content are included. Earlier queued F08.2/F10.2/F11.2 work and safety/access priorities retain their order.

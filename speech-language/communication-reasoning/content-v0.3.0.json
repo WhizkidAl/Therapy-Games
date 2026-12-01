@@ -1,0 +1,879 @@
+{
+  "schemaVersion": 2,
+  "frameworks": [
+    {
+      "id": "F01",
+      "title": "Understand the question",
+      "purpose": "Work out what a task is asking.",
+      "steps": [
+        "Find the instruction word",
+        "Identify the topic",
+        "Say what the answer needs",
+        "Check your understanding"
+      ],
+      "example": "Compare two parks: describe what is similar and what is different.",
+      "version": "0.2.0",
+      "status": "draft",
+      "rubricVersion": "0.1.0",
+      "modules": [
+        "F01.2"
+      ]
+    },
+    {
+      "id": "F02",
+      "title": "Organise my ideas",
+      "purpose": "Group ideas before communicating them.",
+      "steps": [
+        "Name the main topic",
+        "Group related ideas",
+        "Name distinct categories",
+        "Add relevant examples",
+        "Check for repetition"
+      ],
+      "example": "A community garden: plants (herbs, vegetables), equipment (spade, watering can), people (volunteers, visitors).",
+      "version": "0.2.0",
+      "status": "draft",
+      "rubricVersion": "0.1.0",
+      "modules": [
+        "F02.2"
+      ]
+    },
+    {
+      "id": "F03",
+      "title": "Describe it",
+      "purpose": "Give enough specific detail for another person.",
+      "steps": [
+        "Name the thing",
+        "Choose its category",
+        "Describe key features",
+        "Explain its use",
+        "Check what distinguishes it"
+      ],
+      "example": "A watering can is a container with a handle and spout used to water plants.",
+      "version": "0.1.0",
+      "status": "draft",
+      "rubricVersion": "0.1.0",
+      "modules": []
+    },
+    {
+      "id": "F04",
+      "title": "Explain it",
+      "purpose": "Connect steps, causes or reasons.",
+      "steps": [
+        "Choose: process, cause, purpose or justification",
+        "State what needs explaining",
+        "Give relevant steps or evidence",
+        "Explain the connection",
+        "Check for missing links"
+      ],
+      "example": "The path became wet because rain fell on it. Water collected where the ground was lower.",
+      "version": "0.2.0",
+      "status": "draft",
+      "rubricVersion": "0.1.0",
+      "modules": [
+        "F04.3"
+      ]
+    },
+    {
+      "id": "F05",
+      "title": "Tell what happened",
+      "purpose": "Organise an event for a listener.",
+      "steps": [
+        "Set the scene",
+        "Identify the problem or event",
+        "Order the actions",
+        "Explain the outcome",
+        "Check what the listener needs"
+      ],
+      "example": "At the garden, a hose leaked. A volunteer turned off the tap and replaced the washer. The leak stopped.",
+      "version": "0.1.0",
+      "status": "draft",
+      "rubricVersion": "0.1.0",
+      "modules": []
+    },
+    {
+      "id": "F06",
+      "title": "Build and test an argument",
+      "purpose": "Support a claim and consider its limits.",
+      "steps": [
+        "State the claim",
+        "Give a reason",
+        "Provide evidence",
+        "Explain why the evidence supports the claim",
+        "Test an exception",
+        "Retain or revise the claim"
+      ],
+      "example": "Claim: every park needs a shaded seat. Evidence: shade offers a place out of direct sun. Connection: visitors can rest there. Exception: space may be limited. Revision: provide shaded seating where practical.",
+      "version": "0.1.0",
+      "status": "draft",
+      "rubricVersion": "0.1.0",
+      "modules": []
+    },
+    {
+      "id": "F07",
+      "title": "Compare two things",
+      "purpose": "Use the same features to compare fairly.",
+      "steps": [
+        "Name both things",
+        "Choose comparison features",
+        "Find similarities",
+        "Find differences",
+        "Explain why a difference matters"
+      ],
+      "example": "A bus and a bicycle both provide transport. A bus follows a route; a bicycle allows route choice. Access needs affect which is useful.",
+      "version": "0.1.0",
+      "status": "draft",
+      "rubricVersion": "0.1.0",
+      "modules": []
+    },
+    {
+      "id": "F08",
+      "title": "Reflect on an experience",
+      "purpose": "Connect an experience with your own meaning.",
+      "steps": [
+        "Describe what happened",
+        "Name thoughts or feelings if you wish",
+        "Explain what mattered",
+        "Identify what helped",
+        "Choose a next step"
+      ],
+      "example": "I tried a new puzzle. I felt unsure. Sorting edge pieces helped. Next time I could start with those.",
+      "version": "0.1.0",
+      "status": "draft",
+      "rubricVersion": "0.1.0",
+      "modules": []
+    },
+    {
+      "id": "F09",
+      "title": "Beyond the literal meaning",
+      "purpose": "Use language, context and shared knowledge to explore meaning and possible connection.",
+      "steps": [
+        "What information is explicitly presented?",
+        "What background knowledge is needed?",
+        "What additional meaning becomes available?",
+        "Who might recognise it, and who might not?",
+        "How might recognition affect humour, connection or belonging?",
+        "How would you explain it to someone unfamiliar?",
+        "How could you obtain missing knowledge independently?"
+      ],
+      "example": "Presented information + prior knowledge → inferred meaning → shared recognition → potential social connection. Recognition is one possible pathway, not a requirement for belonging.",
+      "version": "0.2.0",
+      "status": "draft",
+      "rubricVersion": "0.1.0",
+      "modules": [
+        "F09.1",
+        "F09.2",
+        "F09.3",
+        "F09.4"
+      ]
+    },
+    {
+      "id": "F10",
+      "title": "Understand a social situation",
+      "purpose": "Separate observations, interpretations and boundaries.",
+      "steps": [
+        "Describe what you saw or heard",
+        "Separate facts from possible meanings",
+        "Notice your feelings and boundaries",
+        "Identify what remains unknown",
+        "Choose a safe next action"
+      ],
+      "example": "Someone walks past without replying. They may not have heard. You can try again later; you do not have to decide their intention.",
+      "version": "0.1.0",
+      "status": "draft",
+      "rubricVersion": "0.1.0",
+      "modules": []
+    },
+    {
+      "id": "F11",
+      "title": "Protect my independence",
+      "purpose": "Communicate a boundary or ask for support.",
+      "steps": [
+        "Notice a concern or boundary",
+        "Move towards safety if needed",
+        "State what happened",
+        "Say what help you want",
+        "Try another trusted person if needed"
+      ],
+      "example": "“I do not want to share that. Please stop.” You can ask a trusted person for help without proving someone intended harm.",
+      "version": "0.1.0",
+      "status": "draft",
+      "rubricVersion": "0.1.0",
+      "modules": []
+    },
+    {
+      "id": "F12",
+      "title": "Manage uncertainty",
+      "purpose": "Choose a useful step when information is incomplete.",
+      "steps": [
+        "State what you know",
+        "Name what you do not know",
+        "List safe options",
+        "Choose what to check or who to ask",
+        "Review after new information"
+      ],
+      "example": "The excursion time is unclear. Check the notice or ask the organiser before making a travel plan.",
+      "version": "0.1.0",
+      "status": "draft",
+      "rubricVersion": "0.1.0",
+      "modules": []
+    }
+  ],
+  "modules": [
+    {
+      "id": "F01.2",
+      "parentId": "F01",
+      "version": "0.1.0",
+      "title": "Formulating my own questions",
+      "purpose": "Turn something you notice or do not understand into a specific question you can investigate.",
+      "prompts": [
+        [
+          "notice",
+          "Notice: what have I noticed?",
+          "Describe an observation without needing to explain it yet."
+        ],
+        [
+          "identify",
+          "Identify: what do I not understand?",
+          "It is fine to be unsure or to have several questions."
+        ],
+        [
+          "explore",
+          "Explore: what specifically am I curious about?",
+          "Choose a feature, change, relationship or claim that interests you."
+        ],
+        [
+          "formulate",
+          "Formulate: what is my question?",
+          "Name what you want to find out. Make the scope manageable."
+        ],
+        [
+          "investigate",
+          "Investigate: where or from whom could I find information?",
+          "Choose a source, observation or person; consider how you could check it."
+        ],
+        [
+          "reflect",
+          "Reflect: what have I discovered?",
+          "What remains uncertain? Has this raised another question?"
+        ]
+      ],
+      "model": "Notice: several people are trying the same hobby. Vague question: “Why is everyone doing that?” More specific question: “What reasons do members of this hobby group give for trying it?” Investigate by asking willing people or reading accounts; do not assume everyone has the same reason.",
+      "activity": "Move from an observation to a curiosity, then try two question types. Choose a question that interests you and explain how you might investigate it.",
+      "practice": "Try narrowing “How does science work?” to a mechanism question about something you have noticed. A personal or philosophical question may need discussion rather than one factual answer."
+    },
+    {
+      "id": "F02.2",
+      "parentId": "F02",
+      "version": "0.1.0",
+      "title": "Conceptual classification",
+      "purpose": "Use a definition to decide category membership and justify a decision.",
+      "prompts": [
+        [
+          "definition",
+          "What is the working definition?",
+          "State the defining characteristics, including any limits."
+        ],
+        [
+          "defining",
+          "Which characteristics determine membership?",
+          "Separate necessary features from common or associated features."
+        ],
+        [
+          "classify",
+          "Examples, non-examples and borderline examples",
+          "Use the classification cards below. Borderline can mean the definition or evidence is incomplete."
+        ],
+        [
+          "justify",
+          "How does the definition apply to an unfamiliar example?",
+          "Link each defining characteristic to evidence, rather than relying on familiarity."
+        ],
+        [
+          "uncertain",
+          "What information would resolve uncertainty?",
+          "State what is missing; revise the definition or decision if appropriate."
+        ]
+      ],
+      "model": "For this activity, a triangle is a closed, flat shape with exactly three straight sides. A rotated triangle still belongs. A three-sided open shape does not. A blurry picture may be uncertain until its edges are clearer. Colour and orientation are associated features, not defining criteria.",
+      "activity": "Classify each card, explain why, then check the working definition.",
+      "cards": [
+        [
+          "A closed flat shape with three straight sides, rotated sideways",
+          "example",
+          "Orientation does not change the defining features."
+        ],
+        [
+          "A closed shape with four straight sides",
+          "non-example",
+          "It has four sides, not exactly three."
+        ],
+        [
+          "A three-sided outline with a gap",
+          "non-example",
+          "The working definition requires a closed shape."
+        ],
+        [
+          "A blurry outline: one edge might be curved",
+          "borderline",
+          "The evidence is insufficient; request a clearer image."
+        ]
+      ],
+      "practice": "Transfer: define a “useful explanation” for a task. Which features are defining and which are merely common? Agree the definition before classifying unfamiliar answers."
+    },
+    {
+      "id": "F04.3",
+      "parentId": "F04",
+      "version": "0.1.0",
+      "title": "Explaining actions and techniques",
+      "purpose": "Explain an action, its mechanism, possible purpose, observed effect and causal connection.",
+      "prompts": [
+        [
+          "action",
+          "Action: what happens?",
+          "Describe the action or technique precisely."
+        ],
+        [
+          "mechanism",
+          "Mechanism: how does it work?",
+          "Explain the process, convention or physical mechanism."
+        ],
+        [
+          "purpose",
+          "Purpose: what is it intended to achieve?",
+          "Label the intention as reported, inferred or unknown."
+        ],
+        [
+          "effect",
+          "Effect: what actually happens?",
+          "Describe an observed or reported effect on the recipient, audience or environment. If unavailable, say unknown."
+        ],
+        [
+          "connection",
+          "Connection: how does the action produce that effect?",
+          "Explain the link and consider other possible causes."
+        ]
+      ],
+      "model": "An invented presenter pauses before revealing a picture. The pause delays information. The presenter may intend to build anticipation (inference). Two audience members lean forwards (observation). Delaying the reveal may focus attention, but leaning forwards alone does not prove the intention or everyone’s response.",
+      "activity": "Choose a context. Explain the technique without treating a possible purpose as an observed effect.",
+      "practice": "Compare: a pause intended to create suspense could instead confuse a listener. Intended and actual outcomes can differ."
+    },
+    {
+      "id": "F09.1",
+      "parentId": "F09",
+      "version": "0.1.0",
+      "title": "Figurative language and idioms",
+      "purpose": "Explore literal wording and context-dependent meanings.",
+      "prompts": [
+        [
+          "presented",
+          "What information is explicitly presented?",
+          "Describe the words, image or action without adding an interpretation."
+        ],
+        [
+          "knowledge",
+          "What background knowledge is needed?",
+          "Name the event, story, convention or shared experience."
+        ],
+        [
+          "meaning",
+          "What additional meaning becomes available?",
+          "Connect the presented clue with the background knowledge."
+        ],
+        [
+          "audience",
+          "Who might recognise it, and who might not?",
+          "Consider experience, access and interests; do not assume knowledge from identity."
+        ],
+        [
+          "connection",
+          "How might recognition affect humour, connection or belonging?",
+          "It may invite connection, have no effect, or feel excluding. Acceptance does not depend on recognising it."
+        ],
+        [
+          "explain",
+          "How would you explain it to someone unfamiliar?",
+          "Give the missing context, identify the clue and explain the connection."
+        ],
+        [
+          "find-out",
+          "How could you obtain missing knowledge independently?",
+          "Ask respectfully, identify useful search words, check a reliable source, compare accounts or choose to leave it uncertain."
+        ]
+      ],
+      "model": "“Down a rabbit hole” can describe following unexpected research questions. First explain the literal image, then the borrowed meaning and contextual clues. An unfamiliar listener may need the expression explained rather than being tested on it.",
+      "activity": "Compare literal and figurative readings. Which contextual clue supports each? Try an idiom, then a novel figurative expression.",
+      "practice": "Explain the same message without the idiom. Ask whether the listener understands; do not assume every community uses an expression in the same way."
+    },
+    {
+      "id": "F09.2",
+      "parentId": "F09",
+      "version": "0.1.0",
+      "title": "Shared knowledge and contextual inference",
+      "purpose": "Connect explicit clues with background knowledge, keeping uncertainty visible.",
+      "prompts": [
+        [
+          "presented",
+          "What information is explicitly presented?",
+          "Describe the words, image or action without adding an interpretation."
+        ],
+        [
+          "knowledge",
+          "What background knowledge is needed?",
+          "Name the event, story, convention or shared experience."
+        ],
+        [
+          "meaning",
+          "What additional meaning becomes available?",
+          "Connect the presented clue with the background knowledge."
+        ],
+        [
+          "audience",
+          "Who might recognise it, and who might not?",
+          "Consider experience, access and interests; do not assume knowledge from identity."
+        ],
+        [
+          "connection",
+          "How might recognition affect humour, connection or belonging?",
+          "It may invite connection, have no effect, or feel excluding. Acceptance does not depend on recognising it."
+        ],
+        [
+          "explain",
+          "How would you explain it to someone unfamiliar?",
+          "Give the missing context, identify the clue and explain the connection."
+        ],
+        [
+          "find-out",
+          "How could you obtain missing knowledge independently?",
+          "Ask respectfully, identify useful search words, check a reliable source, compare accounts or choose to leave it uncertain."
+        ]
+      ],
+      "model": "“Plan B?” beside a rainy window may refer to an earlier indoor picnic plan. The words and rain are presented; the earlier agreement supplies missing context. Without that agreement, the meaning is uncertain.",
+      "activity": "Separate what the message says from what you already know. Identify the missing premise, then offer and check an inference.",
+      "practice": "Explain the clue-plus-background connection. Name another plausible interpretation and decide what information would discriminate between them."
+    },
+    {
+      "id": "F09.3",
+      "parentId": "F09",
+      "version": "0.1.0",
+      "title": "Hidden references, Easter eggs and allusions",
+      "purpose": "Find a possible reference and distinguish evidence from a guess about the creator.",
+      "prompts": [
+        [
+          "presented",
+          "What information is explicitly presented?",
+          "Describe the words, image or action without adding an interpretation."
+        ],
+        [
+          "knowledge",
+          "What background knowledge is needed?",
+          "Name the event, story, convention or shared experience."
+        ],
+        [
+          "meaning",
+          "What additional meaning becomes available?",
+          "Connect the presented clue with the background knowledge."
+        ],
+        [
+          "audience",
+          "Who might recognise it, and who might not?",
+          "Consider experience, access and interests; do not assume knowledge from identity."
+        ],
+        [
+          "connection",
+          "How might recognition affect humour, connection or belonging?",
+          "It may invite connection, have no effect, or feel excluding. Acceptance does not depend on recognising it."
+        ],
+        [
+          "explain",
+          "How would you explain it to someone unfamiliar?",
+          "Give the missing context, identify the clue and explain the connection."
+        ],
+        [
+          "find-out",
+          "How could you obtain missing knowledge independently?",
+          "Ask respectfully, identify useful search words, check a reliable source, compare accounts or choose to leave it uncertain."
+        ]
+      ],
+      "model": "An invented film briefly shows a tiny blue kite in a shop window. A viewer recalls a blue kite from an earlier story. It may be an Easter egg or simply a similar object. Matching details support a hypothesis; a reliable creator account could strengthen it, but certainty is not required.",
+      "activity": "Look for a hidden detail or allusion. Identify its possible source, evidence for the connection, and whether creator intent is confirmed or only inferred.",
+      "practice": "Create a generic hidden-reference clue for a fictional story. Ask a listener to interpret it. Explain the source and distinguish recognition from evidence that the creator intended it."
+    },
+    {
+      "id": "F09.4",
+      "parentId": "F09",
+      "version": "0.1.0",
+      "title": "Shared knowledge, social connection and belonging",
+      "purpose": "Explore recognition as one possible pathway to connection, never a condition of acceptance.",
+      "prompts": [
+        [
+          "presented",
+          "What information is explicitly presented?",
+          "Describe the words, image or action without adding an interpretation."
+        ],
+        [
+          "knowledge",
+          "What background knowledge is needed?",
+          "Name the event, story, convention or shared experience."
+        ],
+        [
+          "meaning",
+          "What additional meaning becomes available?",
+          "Connect the presented clue with the background knowledge."
+        ],
+        [
+          "audience",
+          "Who might recognise it, and who might not?",
+          "Consider experience, access and interests; do not assume knowledge from identity."
+        ],
+        [
+          "connection",
+          "How might recognition affect humour, connection or belonging?",
+          "It may invite connection, have no effect, or feel excluding. Acceptance does not depend on recognising it."
+        ],
+        [
+          "explain",
+          "How would you explain it to someone unfamiliar?",
+          "Give the missing context, identify the clue and explain the connection."
+        ],
+        [
+          "find-out",
+          "How could you obtain missing knowledge independently?",
+          "Ask respectfully, identify useful search words, check a reliable source, compare accounts or choose to leave it uncertain."
+        ]
+      ],
+      "model": "Two friends remember the invented purple-spoon picnic and laugh. A newcomer does not know the story. Explaining it may invite connection; choosing another topic may also help. The newcomer does not have to learn the joke to be accepted.",
+      "activity": "Try being the insider, newcomer and explainer. Discuss the same reference from all three positions without ranking who belongs.",
+      "practice": "Practice respectful clarification, an inclusive explanation and a boundary: “I do not know the reference”, “Would you like the backstory?”, or “Can we choose something we all want to discuss?” Discuss exclusion without blaming the newcomer."
+    }
+  ],
+  "contexts": [
+    {
+      "id": "film",
+      "domain": "Films",
+      "title": "The returning blue kite",
+      "presented": "In an invented film, a character notices a blue kite on a shelf and smiles.",
+      "knowledge": "Earlier in the story, the character and a friend made a blue kite together.",
+      "meaning": "The kite may recall their friendship; the smile is visible, but the exact intention is uncertain.",
+      "clarify": "What happened earlier with the kite?",
+      "source": "Fictional scene; no film knowledge required."
+    },
+    {
+      "id": "history",
+      "domain": "History",
+      "title": "A giant leap for a small robot",
+      "presented": "An invented robot-club poster calls a tiny robot step “a giant leap”.",
+      "knowledge": "The phrase echoes the contrast between a small step and a major achievement associated with the first Moon landing.",
+      "meaning": "A small movement may stand for a big achievement for the club.",
+      "clarify": "Does this phrase refer to a historical event?",
+      "source": "Check a primary Moon-landing transcript if exploring the historical wording; the club poster is fictional."
+    },
+    {
+      "id": "literature",
+      "domain": "Literature",
+      "title": "The unfamiliar rabbit hole",
+      "presented": "Someone says their research led them “down a rabbit hole”.",
+      "knowledge": "The expression alludes to following a rabbit into an unfamiliar world in Alice’s Adventures in Wonderland.",
+      "meaning": "They may mean one question led to many unexpected topics, rather than a physical hole.",
+      "clarify": "Do you mean the research became more complicated?",
+      "source": "Original everyday example; compare the source story if useful."
+    },
+    {
+      "id": "culture",
+      "domain": "Cultural references",
+      "title": "The lantern on the notice",
+      "presented": "An invented community notice uses a lantern symbol without an explanation.",
+      "knowledge": "A local group has used that symbol for its annual evening gathering. A lantern can have different meanings elsewhere.",
+      "meaning": "Regular attendees may recognise the event; a newcomer may reasonably need context.",
+      "clarify": "What does the lantern mean on this notice?",
+      "source": "Fictional community convention; do not assign it to a real culture."
+    },
+    {
+      "id": "science",
+      "domain": "Science",
+      "title": "An “inertia” joke",
+      "presented": "An invented comic labels a character staying on a sofa “inertia”.",
+      "knowledge": "In physics, inertia concerns resistance to a change in motion.",
+      "meaning": "The comic playfully borrows a physics term; it is not a scientific explanation of motivation.",
+      "clarify": "Which part is a physics idea and which part is the joke?",
+      "source": "Original comic described in text; no copyrighted image."
+    },
+    {
+      "id": "meme",
+      "domain": "Memes",
+      "title": "The loading-circle reaction",
+      "presented": "A fictional message shows a loading-circle icon after a puzzling question.",
+      "knowledge": "A loading circle usually signals that a device is still processing.",
+      "meaning": "Here it may suggest “I am still thinking”. The sender’s meaning can be checked.",
+      "clarify": "Are you saying you need more thinking time?",
+      "source": "Generic described visual, not a copied meme."
+    },
+    {
+      "id": "inside-joke",
+      "domain": "Inside jokes",
+      "title": "The purple spoon",
+      "presented": "Two friends say “purple spoon” and laugh. A new person looks confused.",
+      "knowledge": "At a fictional picnic, everyone forgot spoons except one friend with a purple spoon.",
+      "meaning": "The phrase recalls a shared event. The newcomer has not had access to that context.",
+      "clarify": "I missed the story—would you like to explain it?",
+      "source": "Invented shared event. Friends can explain, choose another topic or respect a wish not to join."
+    },
+    {
+      "id": "conversation",
+      "domain": "Everyday conversation",
+      "title": "Plan B?",
+      "presented": "One person looks at rain and says “Plan B?”",
+      "knowledge": "Earlier, the group agreed to use an indoor space if the picnic was rained out.",
+      "meaning": "They may be proposing the agreed alternative. Someone who missed the earlier discussion cannot be expected to know.",
+      "clarify": "What was the alternative plan?",
+      "source": "Fictional conversation."
+    }
+  ],
+  "rubric": [
+    {
+      "id": "context",
+      "title": "Contextual information",
+      "anchors": [
+        "Needed background is absent or materially inaccurate.",
+        "Some useful background is given; a key link remains missing.",
+        "Relevant background lets an unfamiliar listener understand the reference."
+      ]
+    },
+    {
+      "id": "specificity",
+      "title": "Specificity",
+      "anchors": [
+        "Referents or details are too vague to identify the meaning.",
+        "Some precise details are included; an ambiguity remains.",
+        "People, actions or concepts are identified with sufficient relevant detail."
+      ]
+    },
+    {
+      "id": "structure",
+      "title": "Explanatory structure",
+      "anchors": [
+        "An assertion is repeated without explaining the connection.",
+        "Some links are explained but the reasoning has a gap.",
+        "The explanation connects clue/action, knowledge/mechanism and meaning/effect."
+      ]
+    },
+    {
+      "id": "listener",
+      "title": "Listener knowledge awareness",
+      "anchors": [
+        "A known knowledge gap is not addressed in this opportunity.",
+        "The speaker notices or partly repairs a knowledge gap.",
+        "The speaker checks or anticipates the listener’s knowledge and adapts the explanation."
+      ]
+    }
+  ],
+  "rubricVersion": "teach-me-0.1.0",
+  "clinicalStatus": "Draft for clinician review; informal observations, not a standardised assessment.",
+  "activityVersion": "0.2.0",
+  "measurementVersion": "0.2.0",
+  "questionTypes": [
+    [
+      "Definition",
+      "What is it?"
+    ],
+    [
+      "Description",
+      "What is it like?"
+    ],
+    [
+      "Mechanism",
+      "How does it work?"
+    ],
+    [
+      "Causation",
+      "Why does it happen?"
+    ],
+    [
+      "Motivation",
+      "Why do people do it?"
+    ],
+    [
+      "Comparison",
+      "What is the difference?"
+    ],
+    [
+      "Hypothetical reasoning",
+      "What would happen if?"
+    ],
+    [
+      "Evidence",
+      "How do we know?"
+    ],
+    [
+      "Qualification and exceptions",
+      "Is this always true?"
+    ]
+  ],
+  "investigate": [
+    [
+      "notice",
+      "1. Notice something interesting",
+      "Begin with your own interest, observation or uncertainty.",
+      "F01"
+    ],
+    [
+      "question",
+      "2. Formulate a question",
+      "What specifically would you like to find out?",
+      "F01"
+    ],
+    [
+      "sources",
+      "3. Gather information",
+      "Record sources, what each says, and what remains uncertain. Distinguish evidence from guesses.",
+      "F01"
+    ],
+    [
+      "concepts",
+      "4. Organise concepts and examples",
+      "Use definitions, categories, examples and non-examples.",
+      "F02"
+    ],
+    [
+      "observations",
+      "5. Describe relevant observations",
+      "State what you actually observed with specific detail.",
+      "F03"
+    ],
+    [
+      "explanation",
+      "6. Explain relationships or mechanisms",
+      "How are things connected? Separate effects from inferred intentions.",
+      "F04"
+    ],
+    [
+      "conclusion",
+      "7. Develop and test a conclusion",
+      "State a claim, evidence and connection. Test an exception and qualify the claim.",
+      "F06"
+    ],
+    [
+      "alternatives",
+      "8. Consider alternative perspectives",
+      "Compare possible explanations fairly; do not assume a group has one view.",
+      "F07 / F10"
+    ],
+    [
+      "present",
+      "9. Present findings",
+      "Explain the background and reasoning to a listener. Oral, written and visual formats are valid.",
+      "F03 / F04"
+    ],
+    [
+      "reflection",
+      "10. Reflect on learning",
+      "What changed, what is uncertain, and what would you like to investigate next?",
+      "F08"
+    ]
+  ],
+  "socialInvestigations": [
+    [
+      "Belonging",
+      "Can people belong without being the same?"
+    ],
+    [
+      "Shared knowledge",
+      "How could an inside joke include or exclude someone?"
+    ],
+    [
+      "Popularity",
+      "What different reasons might make a hobby popular?"
+    ],
+    [
+      "Group dynamics",
+      "How do groups form, change and overlap?"
+    ],
+    [
+      "Social norms",
+      "Which expectations are explicit, and which might need clarification?"
+    ],
+    [
+      "Identity",
+      "How can interests and values differ within one group?"
+    ],
+    [
+      "Conformity",
+      "Why might someone act differently around different people?"
+    ],
+    [
+      "Friendship",
+      "How can trust, respect and reciprocity coexist with differences?"
+    ],
+    [
+      "Personal agency",
+      "What choices fit my own preferences and values?"
+    ]
+  ],
+  "teachSelfCheck": [
+    "Have I explained what I am talking about?",
+    "Have I provided enough background information?",
+    "Have I used specific examples?",
+    "Have I explained why the information matters?",
+    "Have I connected my ideas?",
+    "What might my listener still not understand?"
+  ],
+  "targets": [
+    [
+      "question",
+      "Question formulation",
+      "Generates a specific, relevant and investigable question; record independence separately."
+    ],
+    [
+      "shared",
+      "Shared knowledge",
+      "Identifies background information the listener needs."
+    ],
+    [
+      "differentiation",
+      "Conceptual differentiation",
+      "Distinguishes related concepts and explains the distinction."
+    ],
+    [
+      "reflection",
+      "Reflective discourse",
+      "Communicates chosen thoughts, feelings, preferences or reasons; disclosure is optional."
+    ],
+    [
+      "flexibility",
+      "Reasoning flexibility",
+      "Considers an alternative and appropriately qualifies a conclusion."
+    ],
+    [
+      "agency",
+      "Personal agency",
+      "Identifies available choices and communicates a preference with reasons."
+    ],
+    [
+      "strategy",
+      "Strategy selection",
+      "Identifies and accesses a relevant framework; record independence separately."
+    ],
+    [
+      "generalisation",
+      "Generalisation",
+      "Applies a framework to unfamiliar content or a functional situation."
+    ]
+  ],
+  "queuedModules": [
+    {
+      "id": "F10.2",
+      "title": "How people and groups work",
+      "status": "Investigation topic bank available; full sequence planned"
+    },
+    {
+      "id": "F08.2",
+      "title": "Understanding my own responses",
+      "status": "Specified; clinical review and implementation queued"
+    },
+    {
+      "id": "F11.2",
+      "title": "Personal agency, privacy and boundaries",
+      "status": "Specified; agreement and safety-trigger review queued"
+    }
+  ]
+}

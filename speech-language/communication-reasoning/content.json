@@ -12,11 +12,12 @@
         "Check your understanding"
       ],
       "example": "Compare two parks: describe what is similar and what is different.",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "status": "draft",
       "rubricVersion": "0.1.0",
       "modules": [
-        "F01.2"
+        "F01.2",
+        "F01.3"
       ]
     },
     {
@@ -67,7 +68,7 @@
         "Check for missing links"
       ],
       "example": "The path became wet because rain fell on it. Water collected where the ground was lower.",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "status": "draft",
       "rubricVersion": "0.1.0",
       "modules": [
@@ -112,16 +113,17 @@
     {
       "id": "F07",
       "title": "Compare two things",
-      "purpose": "Use the same features to compare fairly.",
+      "purpose": "Choose relevant dimensions before comparing two or more subjects.",
       "steps": [
-        "Name both things",
-        "Choose comparison features",
-        "Find similarities",
-        "Find differences",
-        "Explain why a difference matters"
+        "Name the subjects and comparison question",
+        "Select relevant dimensions and explain why they matter",
+        "Describe each subject using the same dimensions",
+        "Support attributes with examples or evidence",
+        "Identify similarities, contrasts and degrees",
+        "Qualify conclusions and explain their significance"
       ],
       "example": "A bus and a bicycle both provide transport. A bus follows a route; a bicycle allows route choice. Access needs affect which is useful.",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "status": "draft",
       "rubricVersion": "0.1.0",
       "modules": []
@@ -157,7 +159,7 @@
         "How could you obtain missing knowledge independently?"
       ],
       "example": "Presented information + prior knowledge → inferred meaning → shared recognition → potential social connection. Recognition is one possible pathway, not a requirement for belonging.",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "status": "draft",
       "rubricVersion": "0.1.0",
       "modules": [
@@ -324,8 +326,8 @@
     {
       "id": "F04.3",
       "parentId": "F04",
-      "version": "0.1.0",
-      "title": "Explaining actions and techniques",
+      "version": "0.2.0",
+      "title": "Explaining actions, techniques and relationships",
       "purpose": "Explain an action, its mechanism, possible purpose, observed effect and causal connection.",
       "prompts": [
         [
@@ -356,7 +358,34 @@
       ],
       "model": "An invented presenter pauses before revealing a picture. The pause delays information. The presenter may intend to build anticipation (inference). Two audience members lean forwards (observation). Delaying the reveal may focus attention, but leaning forwards alone does not prove the intention or everyone’s response.",
       "activity": "Choose a context. Explain the technique without treating a possible purpose as an observed effect.",
-      "practice": "Compare: a pause intended to create suspense could instead confuse a listener. Intended and actual outcomes can differ."
+      "practice": "Compare: a pause intended to create suspense could instead confuse a listener. Intended and actual outcomes can differ.",
+      "relational": [
+        [
+          "thing-a",
+          "Characteristics of Thing A",
+          "Replace “it” with a name and specify the relevant features."
+        ],
+        [
+          "thing-b",
+          "Characteristics or requirements of Thing B",
+          "What does B have or need in this situation?"
+        ],
+        [
+          "relationship",
+          "The specific relationship",
+          "Which feature of A corresponds to which feature or requirement of B?"
+        ],
+        [
+          "why",
+          "Why the relationship works",
+          "Explain the mechanism, complementarity or condition; “they match” is not yet an explanation."
+        ],
+        [
+          "outcome",
+          "The resulting outcome",
+          "What actually follows? Distinguish an observed outcome from a prediction."
+        ]
+      ]
     },
     {
       "id": "F09.1",
@@ -545,6 +574,48 @@
       "model": "Two friends remember the invented purple-spoon picnic and laugh. A newcomer does not know the story. Explaining it may invite connection; choosing another topic may also help. The newcomer does not have to learn the joke to be accepted.",
       "activity": "Try being the insider, newcomer and explainer. Discuss the same reference from all three positions without ranking who belongs.",
       "practice": "Practice respectful clarification, an inclusive explanation and a boundary: “I do not know the reference”, “Would you like the backstory?”, or “Can we choose something we all want to discuss?” Discuss exclusion without blaming the newcomer."
+    },
+    {
+      "id": "F01.3",
+      "parentId": "F01",
+      "version": "0.1.0",
+      "title": "Responding to unexpected questions",
+      "purpose": "Work out what is being asked and choose a useful way to respond, including asking for time or clarification.",
+      "prompts": [
+        [
+          "understand",
+          "Understand the question",
+          "Repeat or paraphrase it. Which word or assumption needs clarification?"
+        ],
+        [
+          "demand",
+          "Identify the communication demand",
+          "Does the listener need a definition, description, explanation, comparison, evidence or something else?"
+        ],
+        [
+          "retrieve",
+          "Retrieve relevant knowledge",
+          "What do I know? What background knowledge is missing?"
+        ],
+        [
+          "choose",
+          "Select a framework",
+          "Choose a relevant toolkit reference; using it is legitimate support."
+        ],
+        [
+          "formulate",
+          "Formulate a response",
+          "Provide relevant information with enough context for this listener."
+        ],
+        [
+          "repair",
+          "Clarify or repair",
+          "Check what the listener needs. Clarify a vague phrase, revise an answer or acknowledge uncertainty."
+        ]
+      ],
+      "model": "Unexpected question: “Why do these two designs work differently?” Response: “Could you tell me which feature you mean? I need a moment to compare them. I know what each does, but I do not yet know how the second one works.” Use F07 to compare known features, and F04 to explain only the mechanism you can support.",
+      "activity": "Take turns asking generic, low-stakes questions. The responder may ask for thinking time, clarification or missing context. Speed is not the goal.",
+      "practice": "Try: “Can I have a moment to think?” “Do you mean…?” “I am not sure yet.” “I do not know that background—could you explain it?” “Let me say that more clearly.”"
     }
   ],
   "contexts": [
@@ -669,7 +740,7 @@
   ],
   "rubricVersion": "teach-me-0.1.0",
   "clinicalStatus": "Draft for clinician review; informal observations, not a standardised assessment.",
-  "activityVersion": "0.2.0",
+  "activityVersion": "0.3.0",
   "measurementVersion": "0.2.0",
   "questionTypes": [
     [
@@ -875,5 +946,96 @@
       "title": "Personal agency, privacy and boundaries",
       "status": "Specified; agreement and safety-trigger review queued"
     }
+  ],
+  "comparisonDimensions": [
+    "Category",
+    "Appearance",
+    "Components",
+    "Function",
+    "Mechanism",
+    "Context",
+    "Purpose",
+    "Effect",
+    "Distinctiveness"
+  ],
+  "comparisonLanguage": [
+    [
+      "Similarity",
+      "Both A and B …"
+    ],
+    [
+      "Contrast",
+      "A … whereas B …"
+    ],
+    [
+      "Concession",
+      "Although A and B share …, they differ in …"
+    ],
+    [
+      "Degree",
+      "A is more / less … than B in this context."
+    ],
+    [
+      "Qualification",
+      "A tends to …; this may differ when …"
+    ],
+    [
+      "Significance",
+      "However, this difference matters because …"
+    ]
+  ],
+  "relationalExamples": [
+    [
+      "Objects",
+      "A small screw has a thread of the required size; the receiving hole has the corresponding thread. The matching thread lets the screw engage and hold the parts together, if fitted correctly."
+    ],
+    [
+      "People",
+      "In a fictional project, one person enjoys generating ideas and another enjoys checking details. Sharing tasks by choice can support both idea generation and review; different preferences do not guarantee compatibility."
+    ],
+    [
+      "Processes",
+      "A checklist identifies required steps; a review process checks each step against evidence. The shared criteria help the reviewer locate omissions, rather than merely saying the processes “fit”."
+    ],
+    [
+      "Relationships",
+      "Two fictional friends prefer different activities but both value taking turns. A mutually chosen plan can include both preferences; neither person must suppress a boundary to make it work."
+    ],
+    [
+      "Abstract concepts",
+      "A claim says a material absorbs water; relevant evidence describes water entering that material. The evidence bears on the claim because it tests the property being asserted, rather than merely mentioning the same topic."
+    ]
+  ],
+  "humourPrompts": [
+    [
+      "expect",
+      "What might someone expect?",
+      "Identify the expectation, convention or likely next event."
+    ],
+    [
+      "surprise",
+      "What is unexpected?",
+      "Describe the change or surprising outcome. It does not have to be funny to everyone."
+    ],
+    [
+      "ambiguity",
+      "Could it have more than one meaning?",
+      "Explore wording, images or assumptions without insisting on one interpretation."
+    ],
+    [
+      "background",
+      "What background knowledge helps?",
+      "Explain the relevant experience, fact or story; unfamiliarity is acceptable."
+    ],
+    [
+      "recognition",
+      "Is there a shared reference?",
+      "Who may recognise it? Ask rather than assuming."
+    ],
+    [
+      "enjoyment",
+      "What would you like to share or enjoy?",
+      "You can explain, laugh, say it is not your humour, change the example or simply enjoy the interaction."
+    ]
   ]
 }

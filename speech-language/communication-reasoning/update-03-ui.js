@@ -1,0 +1,20 @@
+window.ToolkitUpdate03={matrix(n,field,C){
+ const box=n('div');box.className='classification';box.id='comparison';
+ box.append(n('h3','Choose what matters before comparing'),field('comparison-question','Comparison question','What do you need to decide or explain?'));
+ const names=n('div'),choices=n('div'),body=n('div'),notice=n('p');let count=2;const cache={};
+ function subject(i){const card=field('subject-'+i,'Subject '+(i+1),'Name a person, object, process or idea.');names.append(card)}subject(0);subject(1);
+ const add=n('button','Add comparison subject');add.type='button';add.id='addSubject';add.onclick=()=>{if(count>=6)return;subject(count++);add.disabled=count===6;if(body.childNodes.length)build()};
+ choices.append(n('p','Select relevant dimensions, then build the matrix. You may revise your selection.'));
+ C.comparisonDimensions.forEach(d=>{const label=n('label'),check=n('input');check.type='checkbox';check.value=d;check.id='dimension-'+d.toLowerCase();check.onchange=()=>{remember();body.replaceChildren();notice.textContent='Selection changed. Build the matrix to continue.'};label.append(check,document.createTextNode(' '+d));choices.append(label)});
+ const buildButton=n('button','Build comparison matrix');buildButton.id='buildMatrix';buildButton.type='button';
+ function remember(){body.querySelectorAll('[data-response]').forEach(e=>cache[e.dataset.response]=e.value)}
+ function build(){box.dispatchEvent(new Event('input',{bubbles:true}));remember();body.replaceChildren();const dims=[...choices.querySelectorAll('input:checked')].map(e=>e.value);if(!dims.length){notice.textContent='Choose at least one relevant dimension first.';return}notice.textContent='Use the same dimensions for every subject. Blank cells can mean evidence is missing.';
+ const selected=n('input');selected.type='hidden';selected.dataset.response='comparison-dimensions';selected.value=dims.join(', ');body.append(selected,field('dimension-relevance','Why these dimensions?','Explain how these dimensions answer your comparison question.'));
+ const wrap=n('div');wrap.className='table-wrap';const table=n('table'),head=n('tr');head.append(n('th','Dimension'));for(let i=0;i<count;i++){const th=n('th');th.scope='col';th.textContent='Subject '+(i+1)+' (named above)';head.append(th)}table.append(head);
+ dims.forEach(d=>{const row=n('tr'),th=n('th',d);th.scope='row';row.append(th);for(let i=0;i<count;i++){const td=n('td');for(const [key,title] of [['attribute','Attribute'],['example','Example'],['evidence','Evidence / uncertainty']])td.append(field('compare-'+d.toLowerCase()+'-'+i+'-'+key,d+' · subject '+(i+1)+' · '+title,'Be specific; distinguish evidence from inference.'));row.append(td)}table.append(row)});wrap.append(table);body.append(wrap);
+ const language=n('details');language.open=true;language.append(n('summary','Language for comparison'));C.comparisonLanguage.forEach(([type,text])=>language.append(n('p',type+': '+text)));body.append(language);
+ for(const p of [['similarity','Similarities','Which relevant features do the subjects share?'],['contrast','Differences and degree','How and how much do the subjects differ? Qualify where evidence is limited.'],['significance','Why the comparison matters','Explain the significance for your question and context.'],['comparative-output','My comparative explanation','Give an oral explanation (record a transcript or observation) or a written response.']])body.append(field(...p));
+ const l=n('label','Comparative output format'),s=n('select');s.id='comparisonFormat';s.dataset.response='comparison-format';l.htmlFor=s.id;for(const v of ['written','oral']){const o=n('option',v);o.value=v;s.append(o)}body.append(l,s);
+ body.querySelectorAll('[data-response]').forEach(e=>{if(e.dataset.response in cache)e.value=cache[e.dataset.response]});selected.value=dims.join(', ');
+ }buildButton.onclick=build;box.append(names,add,n('p','Two to six subjects per comparison; start another comparison for a larger set.'),choices,buildButton,notice,body);return box;
+}};

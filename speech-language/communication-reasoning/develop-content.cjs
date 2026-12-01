@@ -43,4 +43,4 @@ const rubric=[
  {id:'listener',title:'Listener knowledge awareness',anchors:['A known knowledge gap is not addressed in this opportunity.','The speaker notices or partly repairs a knowledge gap.','The speaker checks or anticipates the listener’s knowledge and adapts the explanation.']}
 ];
 const out={...catalogue,modules,contexts,rubric,rubricVersion:'teach-me-0.1.0',clinicalStatus:'Draft for clinician review; informal observations, not a standardised assessment.'};
-fs.writeFileSync(path.join(root,'content.json'),JSON.stringify(require('./update-02-content.cjs')(out),null,2));
+fs.writeFileSync(path.join(root,'content.json'),JSON.stringify(require('./update-03-content.cjs')(require('./update-02-content.cjs')(out)),null,2));

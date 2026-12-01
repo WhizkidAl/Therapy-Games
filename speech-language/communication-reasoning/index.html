@@ -1,8 +1,10 @@
 <!doctype html><html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src https://fplfahemudvbeqqcmvbe.supabase.co; form-action 'none'; base-uri 'none'"><title>Communication and Reasoning Toolkit</title><style>
 :root{font:17px/1.55 system-ui,sans-serif;color:#183c42;background:#f3f6f3}*{box-sizing:border-box}body{margin:0}header{background:#143e45;color:white;padding:30px max(5vw,20px)}header p{max-width:760px;color:#deebe7}h1{font-size:clamp(1.7rem,4vw,2.6rem);line-height:1.15;margin:12px 0}h2{line-height:1.25}h3{font-size:1.1rem}.eyebrow{letter-spacing:.13em;text-transform:uppercase;font-size:.75rem;color:#c9dfbc}.notice{background:#fff1cf;padding:12px 5vw;color:#493e22}.layout{display:grid;grid-template-columns:280px 1fr;gap:24px;max-width:1240px;padding:28px;margin:auto}main{min-width:0}aside,section{background:white;border:1px solid #d7e2dc;border-radius:15px;padding:22px;margin-bottom:20px}aside{align-self:start}label{display:block;font-weight:600;margin:12px 0 5px}select,input,button{font:inherit;border-radius:8px;padding:10px;border:1px solid #8ca5a1;max-width:100%}select,input{width:100%;background:white;color:#183c42}button{cursor:pointer;background:#176b67;color:white;font-weight:600;margin:6px 4px 6px 0}button.secondary{background:#f3f6f3;color:#183c42}button:hover{filter:brightness(.92)}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #da8800;outline-offset:3px}button:disabled{opacity:.5;cursor:not-allowed}.library button{display:block;width:100%;text-align:left;background:white;color:#183c42;font-size:.9rem;border:1px solid transparent}.library button[aria-pressed=true]{background:#e5f1e9;border-color:#176b67}.tag{font-size:.8rem;border-radius:99px;background:#e7f0e9;padding:4px 10px;display:inline-block}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.muted,small{color:#526b6c}ol{padding-left:24px}li{padding-bottom:9px}.example{background:#f1f6ee;border-left:4px solid #86a978;padding:18px}.stages{display:flex;flex-wrap:wrap;gap:5px}.stages button{font-size:.85rem}.stages button[aria-pressed=true]{background:#173e45;color:white}.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;font-size:.85rem}td,th{padding:10px;text-align:left;border-bottom:1px solid #d7e2dc}#status{min-height:1.7em;font-weight:600;color:#175c57}.metric{font-size:1.8rem;font-weight:700}.help{font-size:.85rem}.print-only{display:none}@media(max-width:800px){.layout{grid-template-columns:1fr;padding:14px}.library{display:grid;grid-template-columns:1fr 1fr}aside{margin-bottom:0}.grid{grid-template-columns:1fr}}@media print{header,.notice,aside,.no-print,#capture,#review{display:none}.layout{display:block;padding:0}section{border:0}.print-only{display:block}}
 
+#comparison{min-width:0}#comparison .table-wrap{max-width:100%;overflow-x:auto}#comparison table{min-width:680px}#comparison td{min-width:220px}#comparison input[type=checkbox]{width:auto;margin-right:8px}
+
 textarea{width:100%;font:inherit;border:1px solid #8ca5a1;border-radius:8px;padding:12px;resize:vertical}.organiser{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.organiser-card{border:1px solid #d7e2dc;border-radius:12px;padding:16px;background:#f7faf7}.classification{grid-column:1/-1}.classification .organiser-card{margin:12px 0}.flow{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}.flow span{background:#e6f0ee;border-radius:8px;padding:10px}.flow b{align-self:center}.trend{border-left:3px solid #86a978;padding:10px 16px;margin:12px 0;overflow-wrap:anywhere}.trend strong{font-size:.8rem}dialog{max-width:min(90vw,850px);border:1px solid #176b67;border-radius:12px}pre{white-space:pre-wrap;overflow-wrap:anywhere}main{min-width:0}#savedText{max-height:65vh;overflow:auto}#history button{white-space:nowrap}#status{padding:12px;background:#eef5ef;position:static}.organiser-card label{margin-top:0}select{font-size:.9rem}.help{margin:8px 0}#stages button{font-size:.8rem}@media(max-width:800px){.organiser{grid-template-columns:1fr}}@media print{#activity,#capture,#review,#status,dialog{display:none!important}#example{display:block!important}.no-print{display:none!important}body{background:white}}
-</style></head><body><header><div class="eyebrow">Whiz Kids · Communication and Reasoning Toolkit</div><h1>Understand the reference.<br>Share the meaning.</h1><p>Choose a familiar tool, explore a new idea and explain it in your own words. You do not have to know every reference to belong.</p></header><div id="notice" class="notice">Synthetic demonstration. Use invented responses only. Saved samples survive refresh in this tab; Reset clears them. No live connection is configured.</div><div class="layout"><aside><h2>Your toolkit</h2><div><label for="participant">Participant workspace</label><select id="participant" data-lock><option value="demo-01">Demo learner 01</option><option value="demo-02">Demo learner 02</option></select></div><button id="cloud" class="secondary" data-lock>Open authorised records</button><button id="leaveCloud" hidden data-lock>Close participant records</button><p class="help">Cloud activation remains pending. The sample selector is not an access-control test.</p><nav id="library" class="library" aria-label="Framework library"></nav></aside><main><section id="tool"><span id="ref" class="tag"></span><h2 id="title"></h2><p id="purpose"></p><div class="no-print"><div><label for="module">Teaching module</label><select id="module" data-lock></select></div><p id="assignment"></p><button id="assign" class="secondary" data-lock>Assign this module version</button><div id="stages" class="stages"></div><p id="stageHelp"></p></div><div id="flow" class="flow"><span>Presented information</span><b>+</b><span>Prior knowledge</span><b>→</b><span>Inferred meaning</span><b>→</b><span>Shared recognition</span><b>→</b><span>Potential connection</span></div><p id="belonging" class="example">Shared knowledge can help people connect, but it is not a requirement for acceptance. Not recognising a reference may reflect different experiences or access. You can ask, learn more, change the topic or choose not to join.</p><h3>Reference organiser</h3><ol id="steps"></ol><p id="practice"></p><div class="no-print"><button id="model" class="secondary" data-lock>Show worked model</button></div><p id="example" class="example" hidden></p><p class="help">Draft teaching content. Informal observations only; no diagnostic or automatic mastery judgement.</p><div class="no-print"><button id="print" class="secondary" data-lock>Print generic organiser</button><button id="canva" class="secondary" data-lock>Export generic Canva CSV</button></div></section><section id="wonders" class="no-print"><h2>Things I Wonder About</h2><p>Your questions can start an investigation. You do not need to choose a prepared topic.</p><label for="wonderQuestion">A question to revisit</label><textarea id="wonderQuestion" maxlength="2000" rows="2"></textarea><button id="saveWonder" data-lock>Save question to collection</button><p class="help">Assign a module version first. A saved question is not counted as a clinical outcome.</p><div id="wonderList"></div></section><section id="activity"><h2>Explore and explain</h2><div class="grid"><div><label for="mode">Activity mode</label><select id="mode" data-lock><option value="organiser">Visual organiser</option><option value="teach-me">Teach Me — I am the expert</option><option value="investigate">Investigate — follow my curiosity</option></select></div><div><label for="context">Interchangeable context</label><select id="context" data-lock></select></div></div><p id="modeHelp"></p><div class="example"><strong>Presented information</strong><p id="stimulus"></p><small id="source"></small><div><button id="revealBackground" class="secondary" data-lock>Reveal background knowledge</button><button id="revealMeaning" class="secondary" data-lock>Show one possible interpretation</button></div><p id="background" hidden></p><p id="meaning" hidden></p></div><div id="responseForm"></div></section><section id="capture"><h2>Clinician record</h2><p>Save the first response before teaching, then add a separate supported response. Rate what was meaningful and observed, not simply whether a box was filled.</p><form id="observation" onsubmit="return false"><div class="grid">
+</style></head><body><header><div class="eyebrow">Whiz Kids · Communication and Reasoning Toolkit</div><h1>Understand the reference.<br>Share the meaning.</h1><p>Choose a familiar tool, explore a new idea and explain it in your own words. You do not have to know every reference to belong.</p></header><div id="notice" class="notice">Synthetic demonstration. Use invented responses only. Saved samples survive refresh in this tab; Reset clears them. No live connection is configured.</div><div class="layout"><aside><h2>Your toolkit</h2><div><label for="participant">Participant workspace</label><select id="participant" data-lock><option value="demo-01">Demo learner 01</option><option value="demo-02">Demo learner 02</option></select></div><button id="cloud" class="secondary" data-lock>Open authorised records</button><button id="leaveCloud" hidden data-lock>Close participant records</button><p class="help">Cloud activation remains pending. The sample selector is not an access-control test.</p><nav id="library" class="library" aria-label="Framework library"></nav></aside><main><section id="tool"><span id="ref" class="tag"></span><h2 id="title"></h2><p id="purpose"></p><div class="no-print"><div><label for="module">Teaching module</label><select id="module" data-lock></select></div><p id="assignment"></p><button id="assign" class="secondary" data-lock>Assign this module version</button><div id="stages" class="stages"></div><p id="stageHelp"></p></div><div id="flow" class="flow"><span>Presented information</span><b>+</b><span>Prior knowledge</span><b>→</b><span>Inferred meaning</span><b>→</b><span>Shared recognition</span><b>→</b><span>Potential connection</span></div><p id="belonging" class="example">Shared knowledge can help people connect, but it is not a requirement for acceptance. Not recognising a reference may reflect different experiences or access. You can ask, learn more, change the topic or choose not to join.</p><h3>Reference organiser</h3><ol id="steps"></ol><p id="practice"></p><div class="no-print"><button id="model" class="secondary" data-lock>Show worked model</button></div><p id="example" class="example" hidden></p><p class="help">Draft teaching content. Informal observations only; no diagnostic or automatic mastery judgement.</p><div class="no-print"><button id="print" class="secondary" data-lock>Print generic organiser</button><button id="canva" class="secondary" data-lock>Export generic Canva CSV</button></div></section><section id="wonders" class="no-print"><h2>Things I Wonder About</h2><p>Your questions can start an investigation. You do not need to choose a prepared topic.</p><label for="wonderQuestion">A question to revisit</label><textarea id="wonderQuestion" maxlength="2000" rows="2"></textarea><button id="saveWonder" data-lock>Save question to collection</button><p class="help">Assign a module version first. A saved question is not counted as a clinical outcome.</p><div id="wonderList"></div></section><section id="activity"><h2>Explore and explain</h2><div class="grid"><div><label for="mode">Activity mode</label><select id="mode" data-lock><option value="organiser">Visual organiser</option><option value="teach-me">Teach Me — I am the expert</option><option value="investigate">Investigate — follow my curiosity</option><option value="enjoy">Enjoy and share — no scoring or saving</option></select></div><div><label for="context">Interchangeable context</label><select id="context" data-lock></select></div></div><p id="modeHelp"></p><div class="example"><strong>Presented information</strong><p id="stimulus"></p><small id="source"></small><div><button id="revealBackground" class="secondary" data-lock>Reveal background knowledge</button><button id="revealMeaning" class="secondary" data-lock>Show one possible interpretation</button></div><p id="background" hidden></p><p id="meaning" hidden></p></div><div id="responseForm"></div></section><section id="capture"><h2>Clinician record</h2><p>Save the first response before teaching, then add a separate supported response. Rate what was meaningful and observed, not simply whether a box was filled.</p><form id="observation" onsubmit="return false"><div class="grid">
 <div><label for="sessionDate">Session date (Perth)</label><input id="sessionDate" type="date" value="" ></div>
 <div><label for="phase">Response phase</label><select id="phase" ><option value="first">Uncued first response</option><option value="teaching">Teaching / supported response</option><option value="transfer">Transfer / generalisation</option></select></div>
 <div><label for="firstResponse">Link to saved first response</label><select id="firstResponse" ></select></div>
@@ -25,11 +27,12 @@ textarea{width:100%;font:inherit;border:1px solid #8ca5a1;border-radius:8px;padd
         "Check your understanding"
       ],
       "example": "Compare two parks: describe what is similar and what is different.",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "status": "draft",
       "rubricVersion": "0.1.0",
       "modules": [
-        "F01.2"
+        "F01.2",
+        "F01.3"
       ]
     },
     {
@@ -80,7 +83,7 @@ textarea{width:100%;font:inherit;border:1px solid #8ca5a1;border-radius:8px;padd
         "Check for missing links"
       ],
       "example": "The path became wet because rain fell on it. Water collected where the ground was lower.",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "status": "draft",
       "rubricVersion": "0.1.0",
       "modules": [
@@ -125,16 +128,17 @@ textarea{width:100%;font:inherit;border:1px solid #8ca5a1;border-radius:8px;padd
     {
       "id": "F07",
       "title": "Compare two things",
-      "purpose": "Use the same features to compare fairly.",
+      "purpose": "Choose relevant dimensions before comparing two or more subjects.",
       "steps": [
-        "Name both things",
-        "Choose comparison features",
-        "Find similarities",
-        "Find differences",
-        "Explain why a difference matters"
+        "Name the subjects and comparison question",
+        "Select relevant dimensions and explain why they matter",
+        "Describe each subject using the same dimensions",
+        "Support attributes with examples or evidence",
+        "Identify similarities, contrasts and degrees",
+        "Qualify conclusions and explain their significance"
       ],
       "example": "A bus and a bicycle both provide transport. A bus follows a route; a bicycle allows route choice. Access needs affect which is useful.",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "status": "draft",
       "rubricVersion": "0.1.0",
       "modules": []
@@ -170,7 +174,7 @@ textarea{width:100%;font:inherit;border:1px solid #8ca5a1;border-radius:8px;padd
         "How could you obtain missing knowledge independently?"
       ],
       "example": "Presented information + prior knowledge → inferred meaning → shared recognition → potential social connection. Recognition is one possible pathway, not a requirement for belonging.",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "status": "draft",
       "rubricVersion": "0.1.0",
       "modules": [
@@ -337,8 +341,8 @@ textarea{width:100%;font:inherit;border:1px solid #8ca5a1;border-radius:8px;padd
     {
       "id": "F04.3",
       "parentId": "F04",
-      "version": "0.1.0",
-      "title": "Explaining actions and techniques",
+      "version": "0.2.0",
+      "title": "Explaining actions, techniques and relationships",
       "purpose": "Explain an action, its mechanism, possible purpose, observed effect and causal connection.",
       "prompts": [
         [
@@ -369,7 +373,34 @@ textarea{width:100%;font:inherit;border:1px solid #8ca5a1;border-radius:8px;padd
       ],
       "model": "An invented presenter pauses before revealing a picture. The pause delays information. The presenter may intend to build anticipation (inference). Two audience members lean forwards (observation). Delaying the reveal may focus attention, but leaning forwards alone does not prove the intention or everyone’s response.",
       "activity": "Choose a context. Explain the technique without treating a possible purpose as an observed effect.",
-      "practice": "Compare: a pause intended to create suspense could instead confuse a listener. Intended and actual outcomes can differ."
+      "practice": "Compare: a pause intended to create suspense could instead confuse a listener. Intended and actual outcomes can differ.",
+      "relational": [
+        [
+          "thing-a",
+          "Characteristics of Thing A",
+          "Replace “it” with a name and specify the relevant features."
+        ],
+        [
+          "thing-b",
+          "Characteristics or requirements of Thing B",
+          "What does B have or need in this situation?"
+        ],
+        [
+          "relationship",
+          "The specific relationship",
+          "Which feature of A corresponds to which feature or requirement of B?"
+        ],
+        [
+          "why",
+          "Why the relationship works",
+          "Explain the mechanism, complementarity or condition; “they match” is not yet an explanation."
+        ],
+        [
+          "outcome",
+          "The resulting outcome",
+          "What actually follows? Distinguish an observed outcome from a prediction."
+        ]
+      ]
     },
     {
       "id": "F09.1",
@@ -558,6 +589,48 @@ textarea{width:100%;font:inherit;border:1px solid #8ca5a1;border-radius:8px;padd
       "model": "Two friends remember the invented purple-spoon picnic and laugh. A newcomer does not know the story. Explaining it may invite connection; choosing another topic may also help. The newcomer does not have to learn the joke to be accepted.",
       "activity": "Try being the insider, newcomer and explainer. Discuss the same reference from all three positions without ranking who belongs.",
       "practice": "Practice respectful clarification, an inclusive explanation and a boundary: “I do not know the reference”, “Would you like the backstory?”, or “Can we choose something we all want to discuss?” Discuss exclusion without blaming the newcomer."
+    },
+    {
+      "id": "F01.3",
+      "parentId": "F01",
+      "version": "0.1.0",
+      "title": "Responding to unexpected questions",
+      "purpose": "Work out what is being asked and choose a useful way to respond, including asking for time or clarification.",
+      "prompts": [
+        [
+          "understand",
+          "Understand the question",
+          "Repeat or paraphrase it. Which word or assumption needs clarification?"
+        ],
+        [
+          "demand",
+          "Identify the communication demand",
+          "Does the listener need a definition, description, explanation, comparison, evidence or something else?"
+        ],
+        [
+          "retrieve",
+          "Retrieve relevant knowledge",
+          "What do I know? What background knowledge is missing?"
+        ],
+        [
+          "choose",
+          "Select a framework",
+          "Choose a relevant toolkit reference; using it is legitimate support."
+        ],
+        [
+          "formulate",
+          "Formulate a response",
+          "Provide relevant information with enough context for this listener."
+        ],
+        [
+          "repair",
+          "Clarify or repair",
+          "Check what the listener needs. Clarify a vague phrase, revise an answer or acknowledge uncertainty."
+        ]
+      ],
+      "model": "Unexpected question: “Why do these two designs work differently?” Response: “Could you tell me which feature you mean? I need a moment to compare them. I know what each does, but I do not yet know how the second one works.” Use F07 to compare known features, and F04 to explain only the mechanism you can support.",
+      "activity": "Take turns asking generic, low-stakes questions. The responder may ask for thinking time, clarification or missing context. Speed is not the goal.",
+      "practice": "Try: “Can I have a moment to think?” “Do you mean…?” “I am not sure yet.” “I do not know that background—could you explain it?” “Let me say that more clearly.”"
     }
   ],
   "contexts": [
@@ -682,7 +755,7 @@ textarea{width:100%;font:inherit;border:1px solid #8ca5a1;border-radius:8px;padd
   ],
   "rubricVersion": "teach-me-0.1.0",
   "clinicalStatus": "Draft for clinician review; informal observations, not a standardised assessment.",
-  "activityVersion": "0.2.0",
+  "activityVersion": "0.3.0",
   "measurementVersion": "0.2.0",
   "questionTypes": [
     [
@@ -888,6 +961,97 @@ textarea{width:100%;font:inherit;border:1px solid #8ca5a1;border-radius:8px;padd
       "title": "Personal agency, privacy and boundaries",
       "status": "Specified; agreement and safety-trigger review queued"
     }
+  ],
+  "comparisonDimensions": [
+    "Category",
+    "Appearance",
+    "Components",
+    "Function",
+    "Mechanism",
+    "Context",
+    "Purpose",
+    "Effect",
+    "Distinctiveness"
+  ],
+  "comparisonLanguage": [
+    [
+      "Similarity",
+      "Both A and B …"
+    ],
+    [
+      "Contrast",
+      "A … whereas B …"
+    ],
+    [
+      "Concession",
+      "Although A and B share …, they differ in …"
+    ],
+    [
+      "Degree",
+      "A is more / less … than B in this context."
+    ],
+    [
+      "Qualification",
+      "A tends to …; this may differ when …"
+    ],
+    [
+      "Significance",
+      "However, this difference matters because …"
+    ]
+  ],
+  "relationalExamples": [
+    [
+      "Objects",
+      "A small screw has a thread of the required size; the receiving hole has the corresponding thread. The matching thread lets the screw engage and hold the parts together, if fitted correctly."
+    ],
+    [
+      "People",
+      "In a fictional project, one person enjoys generating ideas and another enjoys checking details. Sharing tasks by choice can support both idea generation and review; different preferences do not guarantee compatibility."
+    ],
+    [
+      "Processes",
+      "A checklist identifies required steps; a review process checks each step against evidence. The shared criteria help the reviewer locate omissions, rather than merely saying the processes “fit”."
+    ],
+    [
+      "Relationships",
+      "Two fictional friends prefer different activities but both value taking turns. A mutually chosen plan can include both preferences; neither person must suppress a boundary to make it work."
+    ],
+    [
+      "Abstract concepts",
+      "A claim says a material absorbs water; relevant evidence describes water entering that material. The evidence bears on the claim because it tests the property being asserted, rather than merely mentioning the same topic."
+    ]
+  ],
+  "humourPrompts": [
+    [
+      "expect",
+      "What might someone expect?",
+      "Identify the expectation, convention or likely next event."
+    ],
+    [
+      "surprise",
+      "What is unexpected?",
+      "Describe the change or surprising outcome. It does not have to be funny to everyone."
+    ],
+    [
+      "ambiguity",
+      "Could it have more than one meaning?",
+      "Explore wording, images or assumptions without insisting on one interpretation."
+    ],
+    [
+      "background",
+      "What background knowledge helps?",
+      "Explain the relevant experience, fact or story; unfamiliarity is acceptable."
+    ],
+    [
+      "recognition",
+      "Is there a shared reference?",
+      "Who may recognise it? Ask rather than assuming."
+    ],
+    [
+      "enjoyment",
+      "What would you like to share or enjoy?",
+      "You can explain, laugh, say it is not your humour, change the example or simply enjoy the interaction."
+    ]
   ]
 };</script><script>/* Uses an existing authenticated Supabase JS client supplied by the host app.
  * No keys, session tokens or participant data are bundled in this file.
@@ -904,6 +1068,26 @@ class ToolkitSupabaseAdapter{
 function canonical(v){if(Array.isArray(v))return '['+v.map(canonical).join(',')+']';if(v&&typeof v==='object')return '{'+Object.keys(v).sort().map(k=>JSON.stringify(k)+':'+canonical(v[k])).join(',')+'}';return JSON.stringify(v)}
 root.ToolkitSupabaseAdapter=ToolkitSupabaseAdapter;if(typeof module!=='undefined')module.exports={ToolkitSupabaseAdapter};
 })(typeof window==='undefined'?globalThis:window);
+</script><script>window.ToolkitUpdate03={matrix(n,field,C){
+ const box=n('div');box.className='classification';box.id='comparison';
+ box.append(n('h3','Choose what matters before comparing'),field('comparison-question','Comparison question','What do you need to decide or explain?'));
+ const names=n('div'),choices=n('div'),body=n('div'),notice=n('p');let count=2;const cache={};
+ function subject(i){const card=field('subject-'+i,'Subject '+(i+1),'Name a person, object, process or idea.');names.append(card)}subject(0);subject(1);
+ const add=n('button','Add comparison subject');add.type='button';add.id='addSubject';add.onclick=()=>{if(count>=6)return;subject(count++);add.disabled=count===6;if(body.childNodes.length)build()};
+ choices.append(n('p','Select relevant dimensions, then build the matrix. You may revise your selection.'));
+ C.comparisonDimensions.forEach(d=>{const label=n('label'),check=n('input');check.type='checkbox';check.value=d;check.id='dimension-'+d.toLowerCase();check.onchange=()=>{remember();body.replaceChildren();notice.textContent='Selection changed. Build the matrix to continue.'};label.append(check,document.createTextNode(' '+d));choices.append(label)});
+ const buildButton=n('button','Build comparison matrix');buildButton.id='buildMatrix';buildButton.type='button';
+ function remember(){body.querySelectorAll('[data-response]').forEach(e=>cache[e.dataset.response]=e.value)}
+ function build(){box.dispatchEvent(new Event('input',{bubbles:true}));remember();body.replaceChildren();const dims=[...choices.querySelectorAll('input:checked')].map(e=>e.value);if(!dims.length){notice.textContent='Choose at least one relevant dimension first.';return}notice.textContent='Use the same dimensions for every subject. Blank cells can mean evidence is missing.';
+ const selected=n('input');selected.type='hidden';selected.dataset.response='comparison-dimensions';selected.value=dims.join(', ');body.append(selected,field('dimension-relevance','Why these dimensions?','Explain how these dimensions answer your comparison question.'));
+ const wrap=n('div');wrap.className='table-wrap';const table=n('table'),head=n('tr');head.append(n('th','Dimension'));for(let i=0;i<count;i++){const th=n('th');th.scope='col';th.textContent='Subject '+(i+1)+' (named above)';head.append(th)}table.append(head);
+ dims.forEach(d=>{const row=n('tr'),th=n('th',d);th.scope='row';row.append(th);for(let i=0;i<count;i++){const td=n('td');for(const [key,title] of [['attribute','Attribute'],['example','Example'],['evidence','Evidence / uncertainty']])td.append(field('compare-'+d.toLowerCase()+'-'+i+'-'+key,d+' · subject '+(i+1)+' · '+title,'Be specific; distinguish evidence from inference.'));row.append(td)}table.append(row)});wrap.append(table);body.append(wrap);
+ const language=n('details');language.open=true;language.append(n('summary','Language for comparison'));C.comparisonLanguage.forEach(([type,text])=>language.append(n('p',type+': '+text)));body.append(language);
+ for(const p of [['similarity','Similarities','Which relevant features do the subjects share?'],['contrast','Differences and degree','How and how much do the subjects differ? Qualify where evidence is limited.'],['significance','Why the comparison matters','Explain the significance for your question and context.'],['comparative-output','My comparative explanation','Give an oral explanation (record a transcript or observation) or a written response.']])body.append(field(...p));
+ const l=n('label','Comparative output format'),s=n('select');s.id='comparisonFormat';s.dataset.response='comparison-format';l.htmlFor=s.id;for(const v of ['written','oral']){const o=n('option',v);o.value=v;s.append(o)}body.append(l,s);
+ body.querySelectorAll('[data-response]').forEach(e=>{if(e.dataset.response in cache)e.value=cache[e.dataset.response]});selected.value=dims.join(', ');
+ }buildButton.onclick=build;box.append(names,add,n('p','Two to six subjects per comparison; start another comparison for a larger set.'),choices,buildButton,notice,body);return box;
+}};
 </script><script>/* Generic UI; participant data comes only from the selected repository adapter. */
 (function(){
 'use strict';
@@ -922,7 +1106,7 @@ function persistDemo(){if(!S.cloud){try{sessionStorage.setItem(demoKey,JSON.stri
 function restoreDemo(){try{const v=JSON.parse(sessionStorage.getItem(demoKey)||'{}');S.assignments=Array.isArray(v.assignments)?v.assignments.filter(a=>a.participant_id?.startsWith('demo-')):[];S.attempts=Array.isArray(v.attempts)?v.attempts.filter(a=>a.synthetic===true):[]}catch{S.assignments=[];S.attempts=[]}}
 function confirmLeave(){return !S.dirty&&!S.pending&&!S.wonderDirty||confirm('There is an unsaved response. Discard it and change selection?')}
 function clearDraft(){S.wonderDirty=false;$('wonderQuestion').value='';S.wonderId=null;S.continuationId=null;S.stage=0;S.dirty=false;S.pending=null;S.knowledgeRevealed=false;S.modelViewed=false;$('observation').reset();$('sessionDate').value=new Intl.DateTimeFormat('en-CA',{timeZone:'Australia/Perth'}).format(new Date());$('responseForm').replaceChildren();$('retry').hidden=true;$('save').disabled=false;setBusy(false)}
-function setBusy(b){S.busy=b;document.querySelectorAll('[data-lock]').forEach(e=>e.disabled=b);document.querySelectorAll('#responseForm input,#responseForm textarea,#responseForm select,#observation input,#observation select,#observation textarea,#wonderQuestion').forEach(e=>e.disabled=b||!!S.pending);$('save').disabled=b||!assignment()||!!S.pending;$('retry').disabled=b;$('assign').disabled=b||!!assignment();}
+function setBusy(b){S.busy=b;document.querySelectorAll('[data-lock]').forEach(e=>e.disabled=b);document.querySelectorAll('#responseForm button,#responseForm input,#responseForm textarea,#responseForm select,#observation input,#observation select,#observation textarea,#wonderQuestion').forEach(e=>e.disabled=b||!!S.pending);$('save').disabled=b||!assignment()||!!S.pending;$('retry').disabled=b;$('assign').disabled=b||!!assignment();}
 function supportSummary(d){const a=d.support;return d.performance+'; visual '+a.visual+'; verbal '+a.verbal+'; specific '+a.specific+'; models '+a.modelling}
 function measureSummary(d){const m=d.measures;if(!m)return 'Operational measure not recorded';const title=C.targets.find(t=>t[0]===m.target)?.[1]||'Not assessed';return title+' · '+(m.accuracy?m.accuracy.successful+'/'+m.accuracy.applicable+' opportunities':'accuracy not assessed')+' · '+m.complexity+' · '+m.familiarity;}
 function render(){const f=framework(),m=mod();$('title').textContent=m.title;$('ref').textContent=m.id+' · v'+m.version+' · '+f.id+' '+f.title;$('purpose').textContent=m.purpose;
@@ -939,7 +1123,7 @@ function field(id,label,help){const box=n('div');box.className='organiser-card';
 function renderActivity(){const m=mod(),c=context();$('stimulus').textContent=c.presented;$('source').textContent=c.source;$('background').textContent=c.knowledge;$('background').hidden=true;$('meaning').textContent=c.meaning;$('meaning').hidden=true;
  $('modeHelp').textContent=S.mode==='teach-me'?'Teach Me: you are the expert. Choose something the listener does not know. Establish what they know, explain the missing context and connection, then invite them to tell you what they understood. You may type or explain aloud; the clinician records only the relevant response.':'Use the panels to organise your thinking, then explain it to a listener.';
  $('modeHelp').textContent+=' '+(m.activity||'');
- const fields=(S.mode==='investigate'?C.investigate.map(([id,title,help,refs])=>field(id,title,help+' Frameworks: '+refs)):m.prompts.map(p=>field(...p)));
+ let fields=(S.mode==='investigate'?C.investigate.map(([id,title,help,refs])=>field(id,title,help+' Frameworks: '+refs)):m.prompts.map(p=>field(...p)));
  if(S.mode==='investigate'||S.mode==='teach-me')fields.unshift(field('topic','My chosen topic or interest','Choose something you want to explore or explain. The generic context is optional; use your own topic here.'));
  if(S.mode==='investigate'){
   $('modeHelp').textContent='Investigate: follow your own curiosity. Use any of these frameworks together; you do not need to complete every panel in one session. Save your response and return to it later.';
@@ -956,11 +1140,16 @@ function renderActivity(){const m=mod(),c=context();$('stimulus').textContent=c.
  if(m.id==='F04.3'&&S.mode!=='investigate')for(const kind of ['purpose','effect']){const box=fields.find(x=>x.querySelector('[data-response="'+kind+'"]'));const l=n('label',kind==='purpose'?'Evidence for intention':'Evidence for effect');l.htmlFor='r-'+kind+'-basis';const s=n('select');s.id=l.htmlFor;s.dataset.response=kind+'-basis';s.append(option('unknown','Unknown / not established'),option('observed','Observed'),option('reported','Reported by the person / source'),option('inferred','Inferred / possible'));box.append(l,s);}
  if(m.cards&&S.mode!=='investigate'){const box=n('div');box.className='classification';box.append(n('h3','Apply the working definition'),n('p','A triangle is a closed, flat shape with exactly three straight sides. Decide before revealing feedback.'));
  m.cards.forEach(([text,answer,why],i)=>{const card=field('card-'+i+'-why',text,'Explain which defining characteristic supports your decision.');const l=n('label','Classification');l.htmlFor='r-card-'+i;const select=n('select');select.id=l.htmlFor;select.dataset.response='card-'+i;select.append(option('','Choose…'),option('example','Example'),option('non-example','Non-example'),option('borderline','Borderline / insufficient information'));card.prepend(l,select);const b=n('button','Reveal feedback');b.type='button';b.className='secondary';const feedback=n('p');b.onclick=()=>{feedback.textContent=answer+': '+why;S.modelViewed=true;S.dirty=true};card.append(b,feedback);box.append(card)});fields.push(box);}
+ if(S.framework==='F07'&&S.mode==='organiser')fields=[window.ToolkitUpdate03.matrix(n,field,C)];
+ if(m.relational&&S.mode!=='investigate'){const box=n('details');box.className='classification';box.id='relational';box.append(n('summary','Explain why things fit, match or work together'));C.relationalExamples.forEach(([kind,text])=>box.append(n('p',kind+': '+text)));m.relational.forEach(([id,title,help])=>box.append(field('relational-'+id,title,help)));fields.push(box);}
+ if(S.framework==='F09'){const box=n('details');box.className='classification';box.id='humour';box.append(n('summary','Explore humour and shared knowledge'));C.humourPrompts.forEach(([id,title,help])=>box.append(field('humour-'+id,title,help)));fields.push(box);}
+ const enjoyment=S.mode==='enjoy';$('capture').hidden=enjoyment;$('review').hidden=enjoyment;$('wonders').hidden=enjoyment;
+ if(enjoyment){$('modeHelp').textContent='Enjoy and share: choose your own example, explore a surprise or simply enjoy the interaction. No scores or responses are saved in this mode. You can decline, change the topic or ask for context. Shared knowledge is one pathway to connection, never a requirement for acceptance.';fields=[field('topic','Something I would like to share','A joke, reference, surprising event or everyday moment. These notes are temporary and are not saved.'),...C.humourPrompts.map(([id,title,help])=>field('humour-'+id,title,help))];}
  fields.push(field('clarification','Uncertainty and respectful clarification','Try: '+c.clarify+' You may ask, check an appropriate source, choose another topic, or leave uncertainty unresolved.'));
  $('responseForm').replaceChildren(...fields);$('responseForm').className='organiser';
  $('ratings').replaceChildren(...C.rubric.map(r=>{const box=n('div');const l=n('label',r.title);l.htmlFor='rating-'+r.id;const select=n('select');select.id=l.htmlFor;select.dataset.rating=r.id;select.append(option('','Not observed / not applicable'),...r.anchors.map((a,i)=>option(String(i),i+' — '+a)));box.append(l,select);return box}));
 }
-function collect(){const m=mod(),a=assignment();if(!a)throw Error('Assign this version first.');const support={visual:$('visual').value,verbal:Number($('verbal').value),specific:Number($('specific').value),modelling:Number($('modelling').value)};
+function collect(){if(S.mode==='enjoy')throw Error('Enjoy and share does not save or score responses.');if(S.framework==='F07'&&S.mode==='organiser'&&!document.querySelector('[data-response="comparison-dimensions"]'))throw Error('Select dimensions and build the comparison matrix first.');const m=mod(),a=assignment();if(!a)throw Error('Assign this version first.');const support={visual:$('visual').value,verbal:Number($('verbal').value),specific:Number($('specific').value),modelling:Number($('modelling').value)};
  const performance=$('performance').value;if(!performance)throw Error('Record whether this response was independent, supported or not observed.');
  for(const key of ['verbal','specific','modelling'])if(!Number.isInteger(support[key])||support[key]<0||support[key]>100)throw Error('Support counts must be whole numbers from 0 to 100.');
  if(performance==='independent'&&(support.verbal+support.specific+support.modelling>0||support.visual==='prompted'))throw Error('Record this as supported: a clinician prompt or model was given during the response.');
