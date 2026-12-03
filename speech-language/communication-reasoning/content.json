@@ -740,7 +740,7 @@
   ],
   "rubricVersion": "teach-me-0.1.0",
   "clinicalStatus": "Draft for clinician review; informal observations, not a standardised assessment.",
-  "activityVersion": "0.3.0",
+  "activityVersion": "0.4.0",
   "measurementVersion": "0.2.0",
   "questionTypes": [
     [

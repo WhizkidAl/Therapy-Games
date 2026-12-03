@@ -1,0 +1,492 @@
+{
+  "schemaVersion": "1.0.0",
+  "modules": [
+    {
+      "id": "F02",
+      "contentVersion": "1.0.0-draft.1",
+      "reviewStatus": "draft",
+      "title": "Organise my ideas",
+      "purpose": "Group ideas so you can see where examples belong and explain how they are related.",
+      "organiser": "semantic-hierarchy",
+      "lookFor": "Names a sorting rule and uses it to place and explain an example.",
+      "language": [
+        "My topic is …",
+        "These examples belong together because …",
+        "This is an attribute of …",
+        "Within this category, I could make a smaller group for …"
+      ],
+      "lessons": {
+        "learn": "The topic names the whole subject. A category is a group. A subcategory is a smaller group within it. An attribute is a feature, such as number of wheels. An example is a specific member, such as a bus.",
+        "model": "Transport is the topic. Land, Water and Air are ways of grouping it. Ferry belongs under Water because that is where it normally travels.",
+        "practice": "Two branches have their examples. Add ferry and boat to the Water branch. Explain the sorting rule. Could a seaplane fit more than one branch if the rule includes where it takes off?",
+        "apply": "Pick a topic. Name a sorting rule, add categories and examples, and explain one placement aloud or in writing.",
+        "transfer": "Choose another topic, such as substances in science, characters in a novel or music. Use a fresh rule and explain where a difficult example could go."
+      },
+      "examples": [
+        {
+          "id": "transport",
+          "topic": "Transport",
+          "rule": "Group by where each type usually travels.",
+          "nodes": [
+            {
+              "id": "land",
+              "label": "Land",
+              "kind": "category",
+              "parent": null
+            },
+            {
+              "id": "water",
+              "label": "Water",
+              "kind": "category",
+              "parent": null
+            },
+            {
+              "id": "air",
+              "label": "Air",
+              "kind": "category",
+              "parent": null
+            },
+            {
+              "id": "bus",
+              "label": "Bus",
+              "kind": "example",
+              "parent": "land"
+            },
+            {
+              "id": "train",
+              "label": "Train",
+              "kind": "example",
+              "parent": "land"
+            },
+            {
+              "id": "ferry",
+              "label": "Ferry",
+              "kind": "example",
+              "parent": "water"
+            },
+            {
+              "id": "boat",
+              "label": "Boat",
+              "kind": "example",
+              "parent": "water"
+            },
+            {
+              "id": "plane",
+              "label": "Plane",
+              "kind": "example",
+              "parent": "air"
+            },
+            {
+              "id": "helicopter",
+              "label": "Helicopter",
+              "kind": "example",
+              "parent": "air"
+            }
+          ],
+          "practiceOmit": [
+            "ferry",
+            "boat"
+          ],
+          "feedback": "Ferry and boat fit Water because that is where they usually travel. Number of wheels is an attribute. A bus is an example."
+        },
+        {
+          "id": "periodic-table",
+          "topic": "Elements on the periodic table",
+          "rule": "Group by the column number.",
+          "nodes": [
+            {
+              "id": "group-one",
+              "label": "Group 1",
+              "kind": "category",
+              "parent": null
+            },
+            {
+              "id": "group-eighteen",
+              "label": "Group 18",
+              "kind": "category",
+              "parent": null
+            },
+            {
+              "id": "li",
+              "label": "Lithium (Li)",
+              "kind": "example",
+              "parent": "group-one"
+            },
+            {
+              "id": "na",
+              "label": "Sodium (Na)",
+              "kind": "example",
+              "parent": "group-one"
+            },
+            {
+              "id": "he",
+              "label": "Helium (He)",
+              "kind": "example",
+              "parent": "group-eighteen"
+            },
+            {
+              "id": "ne",
+              "label": "Neon (Ne)",
+              "kind": "example",
+              "parent": "group-eighteen"
+            }
+          ],
+          "practiceOmit": [
+            "ne"
+          ],
+          "feedback": "Neon goes in Group 18 along with helium. Check the column label rather than the atomic number.",
+          "model": "Helium and neon are different elements, but both sit in Group 18. In this tree the group number is the sorting rule. A symbol or an atomic number describes the element but does not name its branch."
+        },
+        {
+          "id": "forces",
+          "topic": "Forces",
+          "rule": "Group by whether objects need to touch for the force to act.",
+          "nodes": [
+            {
+              "id": "contact",
+              "label": "Contact forces",
+              "kind": "category",
+              "parent": null
+            },
+            {
+              "id": "distance",
+              "label": "Non-contact forces",
+              "kind": "category",
+              "parent": null
+            },
+            {
+              "id": "push",
+              "label": "A push by hand",
+              "kind": "example",
+              "parent": "contact"
+            },
+            {
+              "id": "friction",
+              "label": "Friction",
+              "kind": "example",
+              "parent": "contact"
+            },
+            {
+              "id": "gravity",
+              "label": "Gravity",
+              "kind": "example",
+              "parent": "distance"
+            },
+            {
+              "id": "magnet",
+              "label": "Magnetic force",
+              "kind": "example",
+              "parent": "distance"
+            }
+          ],
+          "practiceOmit": [
+            "magnet"
+          ],
+          "feedback": "A magnet can attract an object from a distance, so magnetic force belongs under Non-contact forces.",
+          "model": "Gravity goes under Non-contact forces because objects can attract while apart. A push by hand goes under Contact forces because the hand touches the object."
+        }
+      ]
+    },
+    {
+      "id": "F02.2",
+      "contentVersion": "1.0.0-draft.1",
+      "reviewStatus": "draft",
+      "title": "Decide what belongs",
+      "purpose": "Use a definition to decide what belongs in a category and explain your decision.",
+      "organiser": "classification-board",
+      "lookFor": "Links a membership decision or uncertainty to a defining characteristic.",
+      "language": [
+        "It counts because …",
+        "It does not count because …",
+        "I cannot decide until I know …"
+      ],
+      "lessons": {
+        "learn": "A defining characteristic has to be present. An associated characteristic may be common, but it does not decide membership.",
+        "model": "A long, narrow shape still counts as a triangle if it is flat, closed and has exactly three straight sides. The size and its orientation are associated features.",
+        "practice": "Use the definition to group the items. Highlight the characteristic that decides each placement.",
+        "apply": "Classify the new examples yourself. If information is missing, say what you would check.",
+        "transfer": "Open a word from My Words and Meanings. Identify what has to be true, then invent one example, one non-example and one hard-to-decide case."
+      },
+      "definition": "A triangle is a flat, closed shape with exactly three straight sides.",
+      "characteristics": [
+        "Flat",
+        "Closed",
+        "Exactly three straight sides"
+      ],
+      "items": [
+        {
+          "id": "narrow",
+          "text": "A long, narrow closed shape with three straight sides",
+          "answer": "examples",
+          "reason": "It is flat and closed, with three straight sides.",
+          "set": "model"
+        },
+        {
+          "id": "open",
+          "text": "Three straight lines with one corner left open",
+          "answer": "non-examples",
+          "reason": "It is not closed.",
+          "set": "model"
+        },
+        {
+          "id": "covered",
+          "text": "A shape with two straight sides visible and the rest behind paper",
+          "answer": "uncertain",
+          "reason": "The paper hides the total number of sides and whether the shape is closed.",
+          "set": "model"
+        },
+        {
+          "id": "sideways",
+          "text": "A flat, closed shape with three straight sides, turned on its side",
+          "answer": "examples",
+          "reason": "Turning the shape does not change its defining characteristics.",
+          "set": "practice"
+        },
+        {
+          "id": "curved",
+          "text": "A flat, closed shape with two straight edges and one curved edge",
+          "answer": "non-examples",
+          "reason": "All three sides have to be straight.",
+          "set": "practice"
+        },
+        {
+          "id": "small",
+          "text": "A very small flat, closed shape with three straight sides",
+          "answer": "examples",
+          "reason": "Size does not affect membership.",
+          "set": "apply"
+        },
+        {
+          "id": "blurry",
+          "text": "A blurred image that looks like three sides, with one corner unclear",
+          "answer": "uncertain",
+          "reason": "Check if the shape is closed and each side is straight.",
+          "set": "apply"
+        }
+      ]
+    },
+    {
+      "id": "F03",
+      "contentVersion": "1.0.0-draft.1",
+      "reviewStatus": "draft",
+      "title": "Describe it",
+      "purpose": "Choose useful attributes so someone else can picture, identify or understand what you mean.",
+      "organiser": "attribute-web",
+      "lookFor": "Chooses relevant, specific attributes and connects them to a coherent description.",
+      "language": [
+        "It is a type of …",
+        "You would usually find it …",
+        "It is used to …",
+        "A detail that sets it apart is …"
+      ],
+      "lessons": {
+        "learn": "The thing you describe goes in the centre. Each spoke names a type of information about it. Pick attributes that help your listener.",
+        "model": "A watering can is gardening equipment. It holds water, and its long spout helps you direct water at plants. That explains what it is and how to recognise it.",
+        "practice": "Complete the blank attributes. Then choose three that would help someone pick out the right item.",
+        "apply": "Choose a new target that fits the selected variation. Build your own web and describe it to a listener.",
+        "transfer": "Use a different variation. If the listener already knows the category, choose details that will help them distinguish this target."
+      },
+      "variations": [
+        {
+          "id": "object",
+          "name": "Object",
+          "target": "Watering can",
+          "attributes": [
+            [
+              "Category",
+              "Gardening equipment"
+            ],
+            [
+              "Location",
+              "Gardens, sheds and greenhouses"
+            ],
+            [
+              "Appearance",
+              "Container with a long spout"
+            ],
+            [
+              "Parts",
+              "Handle, body, spout and sometimes a rose"
+            ],
+            [
+              "Material",
+              "Plastic or metal"
+            ],
+            [
+              "Function",
+              "Holds and distributes water"
+            ],
+            [
+              "Properties",
+              "Portable and refillable"
+            ],
+            [
+              "Distinctiveness",
+              "Allows water to be directed towards plants"
+            ]
+          ]
+        },
+        {
+          "id": "people",
+          "name": "People",
+          "target": "A fictional stage manager",
+          "attributes": [
+            [
+              "Role",
+              "Coordinates backstage work"
+            ],
+            [
+              "Setting",
+              "Theatre or school hall"
+            ],
+            [
+              "Observable appearance",
+              "Often wears a headset"
+            ],
+            [
+              "Responsibilities",
+              "Tracks cues and checks readiness"
+            ],
+            [
+              "Tools",
+              "Prompt book and headset"
+            ],
+            [
+              "Typical actions",
+              "Gives the signal for a scene to begin"
+            ],
+            [
+              "Skills",
+              "Keeps track of several tasks at once"
+            ],
+            [
+              "Distinctiveness",
+              "Coordinates the timing of the whole show"
+            ]
+          ],
+          "model": "A stage manager coordinates what happens backstage. They use a headset and a prompt book to keep track of cues and tell people when a scene is ready to begin."
+        },
+        {
+          "id": "places",
+          "name": "Places",
+          "target": "A school library",
+          "attributes": [
+            [
+              "Category",
+              "Learning space"
+            ],
+            [
+              "Location",
+              "On school grounds"
+            ],
+            [
+              "Appearance",
+              "Shelves, tables and signs"
+            ],
+            [
+              "Areas",
+              "Borrowing desk, shelves and reading area"
+            ],
+            [
+              "Surroundings",
+              "Often near shared student spaces"
+            ],
+            [
+              "Function",
+              "Provides books and space to learn"
+            ],
+            [
+              "Atmosphere",
+              "May have quiet and collaborative areas"
+            ],
+            [
+              "Distinctiveness",
+              "Students can borrow resources"
+            ]
+          ],
+          "model": "The school library has shelves, a borrowing desk and places to read or work. What sets it apart from an ordinary classroom is that students can borrow resources from it."
+        },
+        {
+          "id": "events",
+          "name": "Events",
+          "target": "A school science fair",
+          "attributes": [
+            [
+              "Type",
+              "Exhibition"
+            ],
+            [
+              "Time and place",
+              "Usually a scheduled school event"
+            ],
+            [
+              "Participants",
+              "Students and visitors"
+            ],
+            [
+              "Parts",
+              "Displays, demonstrations and explanations"
+            ],
+            [
+              "Materials",
+              "Posters, models and equipment"
+            ],
+            [
+              "Purpose",
+              "Share and discuss investigations"
+            ],
+            [
+              "Atmosphere",
+              "Often busy, with visitors moving between displays"
+            ],
+            [
+              "Distinctiveness",
+              "Students present their own findings"
+            ]
+          ],
+          "model": "At a school science fair, students share what they investigated. They use displays or demonstrations to explain their findings to visitors."
+        },
+        {
+          "id": "concepts",
+          "name": "Abstract ideas",
+          "target": "Fairness",
+          "attributes": [
+            [
+              "Category",
+              "A principle for making decisions"
+            ],
+            [
+              "Context",
+              "Rules, games and shared responsibilities"
+            ],
+            [
+              "Recognisable signs",
+              "Reasons for a decision can be explained"
+            ],
+            [
+              "Components",
+              "Relevant needs, rules and consequences"
+            ],
+            [
+              "Related ideas",
+              "Equality and equity"
+            ],
+            [
+              "Function",
+              "Helps people decide how to treat others"
+            ],
+            [
+              "Properties",
+              "Depends on the situation and its purpose"
+            ],
+            [
+              "Distinctiveness",
+              "Fair treatment can involve different support for different needs"
+            ]
+          ],
+          "model": "Fairness is a principle for making decisions about how people are treated. It can mean giving people different support when their needs differ. The purpose of the decision helps explain what is fair in that situation."
+        }
+      ]
+    }
+  ]
+}

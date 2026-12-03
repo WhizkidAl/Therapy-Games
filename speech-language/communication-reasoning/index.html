@@ -3,17 +3,209 @@
 
 #comparison{min-width:0}#comparison .table-wrap{max-width:100%;overflow-x:auto}#comparison table{min-width:680px}#comparison td{min-width:220px}#comparison input[type=checkbox]{width:auto;margin-right:8px}
 
-textarea{width:100%;font:inherit;border:1px solid #8ca5a1;border-radius:8px;padding:12px;resize:vertical}.organiser{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.organiser-card{border:1px solid #d7e2dc;border-radius:12px;padding:16px;background:#f7faf7}.classification{grid-column:1/-1}.classification .organiser-card{margin:12px 0}.flow{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}.flow span{background:#e6f0ee;border-radius:8px;padding:10px}.flow b{align-self:center}.trend{border-left:3px solid #86a978;padding:10px 16px;margin:12px 0;overflow-wrap:anywhere}.trend strong{font-size:.8rem}dialog{max-width:min(90vw,850px);border:1px solid #176b67;border-radius:12px}pre{white-space:pre-wrap;overflow-wrap:anywhere}main{min-width:0}#savedText{max-height:65vh;overflow:auto}#history button{white-space:nowrap}#status{padding:12px;background:#eef5ef;position:static}.organiser-card label{margin-top:0}select{font-size:.9rem}.help{margin:8px 0}#stages button{font-size:.8rem}@media(max-width:800px){.organiser{grid-template-columns:1fr}}@media print{#activity,#capture,#review,#status,dialog{display:none!important}#example{display:block!important}.no-print{display:none!important}body{background:white}}
-</style></head><body><header><div class="eyebrow">Whiz Kids · Communication and Reasoning Toolkit</div><h1>Understand the reference.<br>Share the meaning.</h1><p>Pick a communication tool. Try a ready-made example or bring a story, clip or question you already use.</p></header><div id="notice" class="notice">Demo workspace. You can discuss familiar material in your session. Use fictional names and sample responses in anything you enter here. Samples stay in this browser tab.</div><div class="layout"><aside><h2>Your toolkit</h2><div><label for="participant">Participant workspace</label><select id="participant" data-lock><option value="demo-01">Demo learner 01</option><option value="demo-02">Demo learner 02</option></select></div><button id="cloud" class="secondary" data-lock>Open authorised records</button><button id="leaveCloud" hidden data-lock>Close participant records</button><p class="help">Cloud activation remains pending. The sample selector is not an access-control test.</p><nav id="library" class="library" aria-label="Framework library"></nav></aside><main><section id="tool"><span id="ref" class="tag"></span><h2 id="title"></h2><p id="purpose"></p><div class="no-print"><div><label for="module">Teaching module</label><select id="module" data-lock></select></div><p id="assignment"></p><button id="assign" class="secondary" data-lock>Assign this module version</button><div id="stages" class="stages"></div><p id="stageHelp"></p></div><div id="flow" class="flow"><span>Presented information</span><b>+</b><span>Prior knowledge</span><b>→</b><span>Inferred meaning</span><b>→</b><span>Shared recognition</span><b>→</b><span>Potential connection</span></div><p id="belonging" class="example">Shared knowledge can help people connect, but it is not a requirement for acceptance. Not recognising a reference may reflect different experiences or access. You can ask, learn more, change the topic or choose not to join.</p><h3>Reference organiser</h3><ol id="steps"></ol><p id="practice"></p><div class="no-print"><button id="model" class="secondary" data-lock>Show worked model</button></div><p id="example" class="example" hidden></p><p class="help">Draft teaching content. Informal observations only; no diagnostic or automatic mastery judgement.</p><div class="no-print"><button id="print" class="secondary" data-lock>Print generic organiser</button><button id="canva" class="secondary" data-lock>Export generic Canva CSV</button></div></section><section id="wonders" class="no-print"><h2>Things I Wonder About</h2><p>Your questions can start an investigation. You do not need to choose a prepared topic.</p><label for="wonderQuestion">A question to revisit</label><textarea id="wonderQuestion" maxlength="2000" rows="2"></textarea><button id="saveWonder" data-lock>Save question to collection</button><p class="help">Assign a module version first. A saved question is not counted as a clinical outcome.</p><div id="wonderList"></div></section><section id="activity"><h2>Explore and explain</h2><div class="grid"><div><label for="mode">Activity mode</label><select id="mode" data-lock><option value="organiser">Visual organiser</option><option value="teach-me">Teach Me — I am the expert</option><option value="investigate">Investigate — follow my curiosity</option><option value="enjoy">Enjoy and share — no scoring or saving</option></select></div><div><label for="context">What will we work on?</label><select id="context" data-lock></select></div></div><p id="modeHelp"></p><div class="example"><strong id="exampleLabel">Ready-made example</strong><p id="stimulus"></p><small id="source"></small><div><button id="revealBackground" class="secondary" data-lock>Reveal background knowledge</button><button id="revealMeaning" class="secondary" data-lock>Show one possible interpretation</button></div><p id="background" hidden></p><p id="meaning" hidden></p></div><div id="responseForm"></div></section><section id="capture"><h2>Clinician record</h2><p>Optional clinician notes. Choose one small skill to look for, such as explaining why two things fit together. Record what you observed and what help was used.</p><form id="observation" onsubmit="return false"><details id="pilotPanel" class="example"><summary>Quick longitudinal pilot record</summary><p id="pilotAnchor"></p><p class="help">One opportunity per save. Use the same series code for comparable examples and a new item code for each new stimulus. Use generic codes such as compare-a and probe-01.</p><div class="grid"><div><label for="pilotSeries">Series code</label><input id="pilotSeries" type="text" value="" ></div><div><label for="pilotItem">Item code</label><input id="pilotItem" type="text" value="" ></div><div><label for="pilotPhase">Pilot visit phase</label><select id="pilotPhase" ><option value="">Choose…</option><option value="baseline">Baseline</option><option value="practice">Teaching or practice</option><option value="transfer">Transfer to an unpracticed item</option><option value="maintenance">Delayed follow-up</option></select></div><div><label for="pilotExposure">Item exposure</label><select id="pilotExposure" ><option value="">Choose…</option><option value="unseen">Established as unpracticed</option><option value="practised">Practiced or previously presented</option><option value="unknown">Unknown</option></select></div><div><label for="pilotResult">What did you observe?</label><select id="pilotResult" ><option value="">Choose…</option><option value="met">Saw the skill in this activity</option><option value="not-met">Tried it; skill not yet seen in this activity</option><option value="not-sampled">No opportunity to observe it</option></select></div></div><p class="help">Record performance, visual scaffold use and cues below. Keep format and complexity comparable across visits. Leave optional ratings blank unless observed.</p></details><div class="grid">
+body[data-f02-view="activity"] > header,
+body[data-f02-view="activity"] > .notice,
+body[data-f02-view="activity"] > .layout,
+body[data-f02-view="clinician"] > header,
+body[data-f02-view="clinician"] > .notice,
+body[data-f02-view="clinician"] > .layout > aside,
+body[data-f02-view="clinician"] #tool,
+body[data-f02-view="clinician"] #activity,
+body[data-f02-view="clinician"] #wonders { display: none; }
+body[data-f02-view="clinician"] > .layout { display: block; max-width: 850px; }
+#f02Workspace {max-width: 1130px; margin: 22px auto; padding: 0 18px; }
+#f02Workspace h1 {background:#153c45;color:white;padding:20px 24px;margin:0;border-radius:16px 16px 0 0;font-size:1.65rem}
+.f02-layout {display:grid;grid-template-columns:minmax(160px, 208px) minmax(0,1fr);background:#fff;border:1px solid #ccdcd8;border-radius:0 0 16px 16px}
+.f02-nav {display:flex;flex-direction:column;padding:20px;gap:8px;border-right:1px solid #ccdcd8;background:#edf4f1}
+.f02-nav button {text-align:left;margin:0}
+.f02-main {min-width:0;padding:22px clamp(14px,3vw,32px)}
+.f02-main h2 {margin-top:0}
+.f02-main select {width:auto}
+.f02-tabs {display:flex;flex-wrap:wrap;gap:4px;margin:12px 0}
+.f02-tabs button[aria-pressed=true],.f02-nav button[aria-pressed=true] {background:#176b67;color:white}
+.f02-tree {display:flex;flex-direction:column;align-items:stretch;margin:18px 0;padding:18px 8px;background:#f4f7f6;border:1px solid #cbdcd7;border-radius:12px}
+.f02-tree-root,.f02-category,.f02-leaves li {border-radius:8px;text-align:center;padding:8px;overflow-wrap:anywhere}
+.f02-tree-root {align-self:center;background:#e0eee9;border:2px solid #176b67;font-weight:bold}
+.f02-branches,.f02-leaves {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:0;margin:0;list-style:none}
+.f02-branch,.f02-leaves li {position:relative;text-align:center;padding:16px 4px 0}
+.f02-branch::before,.f02-leaves li::before {content:'';position:absolute;left:50%;top:0;height:16px;border-left:2px solid #688593}
+.f02-branch::after,.f02-leaves li:nth-child(-n+2)::after {content:'';position:absolute;left:50%;right:0;top:0;border-top:2px solid #688593}
+.f02-branch:nth-child(2)::after,.f02-leaves li:nth-child(2)::after {left:0;right:50%}
+.f02-branches {width:100%;padding-top:16px;position:relative}
+.f02-branches::before {content:'';height:16px;border-left:2px solid #688593;position:absolute;left:50%;top:0}
+.f02-category {display:block;margin:0 auto;background:#e8effd;border:1px solid #4870af}
+.f02-leaves li {font-size:.9rem}
+.f02-leaves {position:relative;padding-top:12px}
+.f02-leaves::before {content:'';position:absolute;top:0;left:50%;height:12px;border-left:2px solid #688593}
+.f02-leaves li:only-child {grid-column:1/-1}
+.f02-leaves li:only-child::after {display:none}
+.f02-leaves li:nth-child(3) {grid-column:1/-1;background:#e0eee9;padding:6px;margin-top:6px}
+.f02-leaves li:nth-child(3)::before {display:none}
+.f02-card {border:1px solid #cbdcd7;border-radius:10px;padding:14px;margin:12px 0}
+.f02-card h3 {margin-top:0}
+.f02-rule {font-weight:600}
+#f02RecordNav {margin-bottom:10px}
+@media(max-width:670px) {
+  #f02Workspace {margin:0;padding:0}
+  .f02-layout {grid-template-columns:1fr}
+  .f02-nav {display:flex;flex-direction:row;flex-wrap:wrap;padding:12px;border-right:0;border-bottom:1px solid #ccdcd8}
+  .f02-nav button {font-size:.88rem;padding:6px 9px}
+}
+@media print {#f02Workspace nav,.f02-tabs,.f02-main button{display:none}}
+
+:root {
+  --primary:#0D9488; --information:#2563EB; --interpretation:#9333EA;
+  --positive:#16A34A; --uncertainty:#D97706; --negative:#DC2626;
+  --neutral:#64748B; --heading:#173E45; --connector:#94A3B8;
+  --surface:#FFFFFF; --surface-soft:#E6F0EE; --background:#F3F6F3; --border:#D7E2DC;
+  --radius-sm:6px; --radius-md:8px; --radius-lg:12px;
+  --space-xs:4px; --space-sm:8px; --space-md:16px; --space-lg:24px; --space-xl:32px;
+  font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+body[data-f02-view="clinical-preview"] > header,
+body[data-f02-view="clinical-preview"] > .notice,
+body[data-f02-view="clinical-preview"] > .layout { display:none; }
+#clinicalWorkspace { max-width:1300px;margin:var(--space-lg) auto;padding:0 var(--space-md);color:var(--heading);font-size:16px;line-height:1.6; }
+#clinicalWorkspace h1 {font-size:30px;font-weight:600;background:var(--heading);color:white;border-radius:var(--radius-lg) var(--radius-lg) 0 0;margin:0;padding:var(--space-lg);}
+#clinicalWorkspace h2 {font-size:24px;font-weight:600;margin:var(--space-sm) 0; }
+#clinicalWorkspace h3,#clinicalWorkspace h4 {font-size:18px;font-weight:600;margin:0 0 var(--space-xs);}
+#clinicalWorkspace p {margin:0 0 var(--space-md);}
+#clinicalWorkspace button,#clinicalWorkspace input[type=text],#clinicalWorkspace input[type=date],#clinicalWorkspace input[type=file],#clinicalWorkspace select,#clinicalWorkspace summary {min-height:44px;}
+#clinicalWorkspace button {margin:0;font-weight:600;padding:8px 12px;overflow-wrap:anywhere;}
+#clinicalWorkspace summary {cursor:pointer;padding:8px 0;font-weight:600;}
+#clinicalWorkspace button:focus-visible,#clinicalWorkspace summary:focus-visible,#clinicalWorkspace select:focus-visible,#clinicalWorkspace input:focus-visible,#clinicalWorkspace textarea:focus-visible {outline:3px solid #0c746c;outline-offset:3px;}
+#clinicalWorkspace .cr-notice {font-size:13px;background:var(--surface-soft);margin:0;padding:var(--space-sm) var(--space-lg);}
+.cr-layout {display:grid;grid-template-columns:230px minmax(0,1fr);min-height:560px;border:1px solid var(--border);background:var(--surface);border-radius:0 0 var(--radius-lg) var(--radius-lg);}
+.cr-nav {padding:var(--space-md);background:#edf4f1;border-right:1px solid var(--border);}
+.cr-nav button {width:100%;display:flex;align-items:center;gap:var(--space-sm);text-align:left;margin-bottom:var(--space-xs)!important;}
+.cr-nav svg {width:22px;height:22px;flex:0 0 22px;stroke-width:1.75;}
+.cr-heading-icon {display:flex;align-items:center;gap:var(--space-sm);}
+.cr-heading-icon svg {width:22px;height:22px;flex:0 0 22px;stroke-width:1.75;}
+.cr-nav [aria-current=page],#clinicalWorkspace .cr-stages [aria-pressed=true],#clinicalWorkspace .cr-primary {background:#106862;color:#fff;border-color:#106862}
+.cr-staff {margin-top:var(--space-lg);}
+.cr-main {min-width:0;padding:var(--space-lg);max-width:1000px;}
+.cr-field {display:block;font-size:14px;font-weight:500;margin:var(--space-sm) 0;min-width:0;}
+.cr-field > :is(input,textarea,select) {display:block;margin-top:var(--space-xs);width:100%;font-size:16px;}
+.cr-main > .cr-field:first-child {max-width:420px;}
+.cr-stages,.cr-stage-actions,.cr-editor-bar {display:flex;flex-wrap:wrap;gap:var(--space-sm);margin:var(--space-md) 0;}
+.cr-editor-bar > .cr-field {flex:1 1 155px;}
+.cr-stage-actions {justify-content:space-between;}
+.cr-reference,.cr-detail,.cr-card {padding:var(--space-md);margin:var(--space-md) 0;border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--surface);}
+.cr-reference {background:var(--surface-soft);padding-top:2px;padding-bottom:2px;}
+.cr-activity {padding:var(--space-md);border-radius:var(--radius-lg);margin:var(--space-md) 0;}
+.cr-card button + button,.cr-detail button + button {margin-left:var(--space-xs)!important;}
+.cr-card img {display:block;max-width:100%;max-height:210px;object-fit:contain;margin-bottom:var(--space-sm);}
+.cr-caption {font-size:13px;}
+.cr-checkbox {display:flex;gap:var(--space-xs);min-height:44px;align-items:center;margin:0;}
+.cr-checkbox input {width:20px;height:20px;}
+.cr-meaning,.cr-tree-edit {display:flex;flex-wrap:wrap;align-items:flex-end;gap:var(--space-sm);border-bottom:1px solid var(--border);padding:var(--space-sm) 0;}
+.cr-meaning > label,.cr-tree-edit > label {flex:1 1 150px;}
+.cr-participant-quote {padding:var(--space-sm);border-left:3px solid var(--primary);background:var(--surface-soft);white-space:pre-wrap;}
+.cr-tree {margin:0 0 var(--space-md);padding:var(--space-md);background:#f4f7f6;border:1px solid var(--border);border-radius:var(--radius-lg);text-align:center;overflow-x:auto;}
+.cr-root,.cr-node {position:relative;display:inline-block;padding:var(--space-sm);border-radius:var(--radius-md);overflow-wrap:anywhere;z-index:1;}
+.cr-root {background:#e0f1ee;border:2px solid #0b796f;font-weight:600;}
+.cr-node-category {background:#e8efff;border:1px solid #2359bd;font-weight:600;}
+.cr-node-subcategory,.cr-node-example {background:#eef1f4;border:1px solid #737f91;}
+.cr-node-subcategory {font-weight:600;}
+.cr-branch-list {padding:16px 0 0;margin:0;display:flex;list-style:none;justify-content:center;position:relative;}
+.cr-branch-list::before {content:'';position:absolute;left:50%;top:0;height:16px;border-left:2px solid var(--connector);}
+.cr-branch {position:relative;display:flex;flex:1 1 0;min-width:110px;flex-direction:column;align-items:center;padding:16px 4px 0;}
+.cr-branch::before {content:'';position:absolute;left:50%;top:0;height:16px;border-left:2px solid var(--connector);}
+.cr-branch::after {content:'';position:absolute;left:0;right:0;top:0;border-top:2px solid var(--connector);}
+.cr-branch:first-child::after {left:50%;}
+.cr-branch:last-child::after {right:50%;}
+.cr-branch:only-child::after {display:none;}
+.cr-tree .cr-branch-list {min-width:max-content;}
+.cr-tree-empty {padding-top:var(--space-md);}
+.cr-rule {font-weight:600;}
+.cr-flow-card {position:relative;border:1px solid var(--border);border-radius:var(--radius-lg);padding:var(--space-md);margin-bottom:26px;background:var(--surface);}
+.cr-flow-card:not(:last-child)::after {content:'↓';position:absolute;bottom:-27px;left:calc(50% - 7px);color:#536578;font-size:19px;}
+.cr-lanes {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-sm);}
+.cr-lane,.cr-example-item {min-width:0;border:1px solid var(--border);border-radius:var(--radius-md);padding:var(--space-sm);}
+.cr-lane-examples {background:#e5f4e9;border-color:#277844;}
+.cr-lane-non-examples {background:#fbecec;border-color:#a73333;}
+.cr-lane-uncertain {background:#fff2dd;border-color:#9c6215;}
+.cr-example-item {background:var(--surface);margin:var(--space-xs) 0;}
+.cr-unplaced {margin:var(--space-sm) 0;}
+.cr-example-item p {overflow-wrap:anywhere;}
+.cr-web {position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,minmax(115px,1fr));grid-template-areas:'spoke0 spoke1 spoke2' 'spoke3 target spoke4' 'spoke5 spoke6 spoke7';align-items:center;gap:var(--space-md);margin:0;padding:var(--space-xs);}
+.cr-web .cr-root {grid-area:target;text-align:center;justify-self:center;}
+.cr-spokes {position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
+.cr-spokes line {stroke:var(--connector);stroke-width:1.5;vector-effect:non-scaling-stroke;}
+.cr-attribute {min-width:0;position:relative;background:#edf3fe;border:1px solid #698abc;border-radius:var(--radius-md);padding:var(--space-sm);overflow-wrap:anywhere;}
+#clinicalWorkspace .cr-attribute p {margin:0;}
+@media(max-width:760px) {
+  #clinicalWorkspace {margin:0;padding:0;}
+  .cr-layout {grid-template-columns:1fr;}
+  .cr-nav {border-right:0;border-bottom:1px solid var(--border);display:grid;grid-template-columns:1fr 1fr;gap:var(--space-xs);}
+  .cr-nav .cr-staff {grid-column:1/-1;margin-top:0;}
+  .cr-main {padding:var(--space-md);}
+  .cr-lanes {grid-template-columns:1fr;}
+  .cr-web {display:grid;grid-template-columns:1fr;grid-template-rows:auto;grid-template-areas:'target' 'spoke0' 'spoke1' 'spoke2' 'spoke3' 'spoke4' 'spoke5' 'spoke6' 'spoke7';gap:8px;}
+  .cr-web::before {content:'';position:absolute;left:50%;top:16px;bottom:16px;border-left:2px solid var(--connector);}
+  .cr-spokes {display:none;}
+}
+@media print {
+  .cr-nav,.cr-stages,.cr-stage-actions,#clinicalWorkspace button,.cr-notice {display:none!important;}
+  .cr-layout {display:block;}
+}
+
+textarea{width:100%;font:inherit;border:1px solid #8ca5a1;border-radius:8px;padding:12px;resize:vertical}.organiser{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.organiser-card{border:1px solid #d7e2dc;border-radius:12px;padding:16px;background:#f7faf7}.classification{grid-column:1/-1}.classification .organiser-card{margin:12px 0}.flow{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}.flow span{background:#e6f0ee;border-radius:8px;padding:10px}.flow b{align-self:center}.trend{border-left:3px solid #86a978;padding:10px 16px;margin:12px 0;overflow-wrap:anywhere}.trend strong{font-size:.8rem}dialog{max-width:min(90vw,850px);border:1px solid #176b67;border-radius:12px}pre{white-space:pre-wrap;overflow-wrap:anywhere}main{min-width:0}#savedText{max-height:65vh;overflow:auto}#history button{white-space:nowrap}#status{padding:12px;background:#eef5ef;position:static}.organiser-card label{margin-top:0}select{font-size:.9rem}.help{margin:8px 0}#stages button{font-size:.8rem}@media(max-width:800px){.organiser{grid-template-columns:1fr}}@media print{#activity,#capture,#review,#status,dialog{display:none!important}#example:not([hidden]){display:block!important}.no-print{display:none!important}body{background:white}}
+</style><!-- Locally bundled Lucide icons.
+ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+- --
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+--></head><body><header><div class="eyebrow">Whiz Kids · Communication and Reasoning Toolkit</div><h1>Understand the reference.<br>Share the meaning.</h1><p>Pick a communication tool. Try a ready-made example or bring a story, clip or question you already use.</p></header><div id="notice" class="notice">Demo workspace. You can discuss familiar material in your session. Use fictional names and sample responses in anything you enter here. Samples stay in this browser tab.</div><div id="clinicalWorkspace" hidden></div><div id="f02Workspace" hidden></div><div class="layout"><aside><button type="button" id="openF02">Open the F02 science tree</button><button type="button" id="openClinicalWorkspace">Open the teaching workspace</button><h2>Your toolkit</h2><div><label for="participant">Participant workspace</label><select id="participant" data-lock><option value="demo-01">Demo learner 01</option><option value="demo-02">Demo learner 02</option></select></div><button id="cloud" class="secondary" data-lock>Open authorised records</button><button id="leaveCloud" hidden data-lock>Close participant records</button><p class="help">Cloud activation remains pending. The sample selector is not an access-control test.</p><nav id="library" class="library" aria-label="Framework library"></nav></aside><main><section id="tool"><span id="ref" class="tag"></span><h2 id="title"></h2><p id="purpose"></p><div class="no-print"><div><label for="module">Teaching module</label><select id="module" data-lock></select></div><p id="assignment"></p><button id="assign" class="secondary" data-lock>Assign this module version</button><div><label for="context">What will we work on?</label><select id="context" data-lock></select></div><h3>Teaching stage</h3><div id="stages" class="stages" role="group" aria-label="Teaching stage"></div></div><div id="flow" class="flow"><span>Presented information</span><b>+</b><span>Prior knowledge</span><b>→</b><span>Inferred meaning</span><b>→</b><span>Shared recognition</span><b>→</b><span>Potential connection</span></div><p id="belonging" class="example">Shared knowledge can help people connect, but it is not a requirement for acceptance. Not recognising a reference may reflect different experiences or access. You can ask, learn more, change the topic or choose not to join.</p><div id="stagePanel" class="example"><h3 id="stageTitle"></h3><p id="stageFocus"></p><p id="stageHelp"></p><h4>Prompts for this stage</h4><ol id="stageSteps"></ol></div><details id="frameworkReference"><summary>Full framework reference</summary><ol id="steps"></ol><p id="practice"></p></details><div class="no-print"><button id="model" class="secondary" data-lock>Show worked model</button></div><p id="example" class="example" hidden></p><p class="help">Draft teaching content. Informal observations only; no diagnostic or automatic mastery judgement.</p><div class="no-print"><button id="print" class="secondary" data-lock>Print generic organiser</button><button id="canva" class="secondary" data-lock>Export generic Canva CSV</button></div></section><section id="wonders" class="no-print"><h2>Things I Wonder About</h2><p>Your questions can start an investigation. You do not need to choose a prepared topic.</p><label for="wonderQuestion">A question to revisit</label><textarea id="wonderQuestion" maxlength="2000" rows="2"></textarea><button id="saveWonder" data-lock>Save question to collection</button><p class="help">Assign a module version first. A saved question is not counted as a clinical outcome.</p><div id="wonderList"></div></section><section id="activity"><h2>Explore and explain</h2><div class="grid"><div><label for="mode">Activity mode</label><select id="mode" data-lock><option value="organiser">Visual organiser</option><option value="teach-me">Teach Me — I am the expert</option><option value="investigate">Investigate — follow my curiosity</option><option value="enjoy">Enjoy and share — no scoring or saving</option></select></div></div><p id="modeHelp"></p><div class="example"><strong id="exampleLabel">Ready-made example</strong><p id="stimulus"></p><small id="source"></small> <a id="exampleSource" target="_blank" rel="noopener noreferrer" hidden></a><div><button id="revealBackground" class="secondary" data-lock>Reveal background knowledge</button><button id="revealMeaning" class="secondary" data-lock>Show one possible interpretation</button></div><p id="background" hidden></p><p id="meaning" hidden></p></div><div id="responseForm"></div></section><section id="capture"><div id="f02RecordNav" hidden><button type="button" id="backF02">Back to the tree</button><button type="button" id="assignF02">Assign F02 for recording</button><p id="f02RecordSkill"></p></div><h2>Clinician record</h2><p>Write down the skill you were listening for, what the learner said or did, and the help they used.</p><p id="captureStage" class="help"></p><form id="observation" onsubmit="return false"><details id="pilotPanel" class="example"><summary>Record one observation</summary><p id="pilotAnchor"></p><p class="help">One opportunity per save. Use the same series code for comparable examples and a new item code for each new stimulus. Use generic codes such as compare-a and probe-01.</p><div class="grid"><div><label for="pilotSeries">Series code</label><input id="pilotSeries" type="text" value="" ></div><div><label for="pilotItem">Item code</label><input id="pilotItem" type="text" value="" ></div><div><label for="pilotPhase">Pilot visit phase</label><select id="pilotPhase" ><option value="">Choose…</option><option value="baseline">Baseline</option><option value="practice">Teaching or practice</option><option value="transfer">Transfer to an unpracticed item</option><option value="maintenance">Delayed follow-up</option></select></div><div><label for="pilotExposure">Item exposure</label><select id="pilotExposure" ><option value="">Choose…</option><option value="unseen">Established as unpracticed</option><option value="practised">Practiced or previously presented</option><option value="unknown">Unknown</option></select></div><div><label for="pilotResult">What did you observe?</label><select id="pilotResult" ><option value="">Choose…</option><option value="met">Saw the skill in this activity</option><option value="not-met">Tried it; skill not yet seen in this activity</option><option value="not-sampled">No opportunity to observe it</option></select></div></div><p class="help">Record performance, visual scaffold use and cues below. Keep format and complexity comparable across visits. Leave optional ratings blank unless observed.</p></details><div class="grid">
 <div><label for="sessionDate">Session date (Perth)</label><input id="sessionDate" type="date" value="" ></div>
 <div><label for="phase">Response phase</label><select id="phase" ><option value="first">First response before teaching</option><option value="teaching">Teaching / supported response</option><option value="transfer">Transfer / generalisation</option></select></div>
 <div><label for="firstResponse">Link to saved first response</label><select id="firstResponse" ></select></div>
-<div><label for="performance">Performance conditions</label><select id="performance" ><option value="">Choose…</option><option value="independent">Independent during this response</option><option value="supported">Clinician-supported</option><option value="not-observed">Not observed</option></select></div>
+<div><label for="performance">How much help did they use?</label><select id="performance" ><option value="">Choose…</option><option value="independent">Independent during this response</option><option value="supported">Clinician-supported</option><option value="not-observed">Not observed</option></select></div>
 <div><label for="visual">Visual scaffold use</label><select id="visual" ><option value="not-observed">Not observed</option><option value="none">Not used</option><option value="independent">Used independently</option><option value="prompted">Clinician prompted its use</option></select></div>
 <div><label for="verbal">General verbal prompts</label><input id="verbal" type="number" value="0" min="0" max="100" step="1"></div><div><label for="specific">Specific cues</label><input id="specific" type="number" value="0" min="0" max="100" step="1"></div><div><label for="modelling">Clinician models / shared constructions</label><input id="modelling" type="number" value="0" min="0" max="100" step="1"></div>
 <div><label for="selection">Framework selection</label><select id="selection" ><option value="not-observed">Not observed</option><option value="independent">Independent selection</option><option value="prompted">Prompted selection</option><option value="clinician">Chosen by clinician</option></select></div>
 <div><label for="engagement">Observed participation</label><select id="engagement" ><option value="not-observed">Not observed</option><option value="attempted">Attempted task</option><option value="requested-support">Requested support</option><option value="chose-break">Chose a break</option><option value="declined">Declined task</option></select></div>
-</div><h3>Optional counts and notes</h3><p>If you are tracking a goal over time, count the attempts where you saw the skill and the total attempts you observed.</p><div class="grid"><div><label for="target">Target measured</label><select id="target" ></select></div><div><label for="complexity">Task complexity</label><select id="complexity" ><option value="not-recorded">Not recorded</option><option value="concrete">Concrete / one relationship</option><option value="multiple">Multiple concepts or relationships</option><option value="abstract">Abstract / competing interpretations</option></select></div><div><label for="accuracy">Attempts where you saw the skill (optional)</label><input id="accuracy" type="number" value="" min="0" max="100" step="1"></div><div><label for="opportunities">Total observed attempts (optional)</label><input id="opportunities" type="number" value="" min="0" max="100" step="1"></div><div><label for="familiarity">Content familiarity</label><select id="familiarity" ><option value="unknown">Not established</option><option value="familiar">Familiar</option><option value="unfamiliar">Unfamiliar to this participant</option></select></div><div><label for="presentation">Presentation format</label><select id="presentation" ><option value="visual">Visual organiser</option><option value="oral">Oral presentation (clinician records response)</option><option value="written">Written response</option></select></div></div><label for="qualityNotes">Qualitative observations and context</label><textarea id="qualityNotes" maxlength="2000" rows="3" placeholder="What did you see or hear? What helped?"></textarea><h3>Teach Me / explanation rubric</h3><p class="help">0 = not yet demonstrated in this opportunity; 1 = partial; 2 = sufficient for the listener and task. Leave unobserved or inapplicable dimensions unscored. Support is recorded separately.</p><div id="ratings" class="grid"></div></form><button id="save">Save response and observations</button><button id="retry" hidden>Retry the same response</button><button id="newResponse" class="secondary" data-lock>Start another response</button></section><p id="status" role="status" aria-live="polite"></p><section id="review"><h2>Responses over time</h2><p id="summary"></p><p class="help">Compare like conditions: module/content/rubric version, context, mode, phase and support. Each row is one response, not a standardised trial.</p><div class="table-wrap"><table><thead><tr><th>Date</th><th>Version</th><th>Mode</th><th>Context</th><th>Phase</th><th>Support</th><th>Ratings</th><th>Response</th></tr></thead><tbody id="history"></tbody></table></div><div id="trend"></div><div id="pilotHistory" hidden><h3>Pilot observations by date</h3><p class="help">Compare matching series, versions, format, complexity, familiarity and support. Verbal prompts, specific cues and models are shown in that order.</p><div id="pilotRows"></div></div><div id="demoControls"><button id="exportPilot" class="secondary" data-lock>Export synthetic pilot CSV</button><button id="export" class="secondary" data-lock>Export synthetic responses</button><button id="reset" class="secondary" data-lock>Reset all samples in this tab</button></div></section></main></div><dialog id="savedDialog"><h2>Saved response</h2><pre id="savedText"></pre><button id="closeSaved">Close</button></dialog><script>window.TOOLKIT_CONTENT={
+</div><h3>Optional counts and notes</h3><p>If you are tracking a goal over time, count the attempts where you saw the skill and the total attempts you observed.</p><div class="grid"><div><label for="target">Skill you were looking for</label><select id="target" ></select></div><div><label for="complexity">Task complexity</label><select id="complexity" ><option value="not-recorded">Not recorded</option><option value="concrete">Concrete / one relationship</option><option value="multiple">Multiple concepts or relationships</option><option value="abstract">Abstract / competing interpretations</option></select></div><div><label for="accuracy">Attempts where you saw the skill (optional)</label><input id="accuracy" type="number" value="" min="0" max="100" step="1"></div><div><label for="opportunities">Total observed attempts (optional)</label><input id="opportunities" type="number" value="" min="0" max="100" step="1"></div><div><label for="familiarity">Content familiarity</label><select id="familiarity" ><option value="unknown">Not established</option><option value="familiar">Familiar</option><option value="unfamiliar">Unfamiliar to this participant</option></select></div><div><label for="presentation">Presentation format</label><select id="presentation" ><option value="visual">Visual organiser</option><option value="oral">Oral presentation (clinician records response)</option><option value="written">Written response</option></select></div></div><label for="qualityNotes">What you saw or heard</label><textarea id="qualityNotes" maxlength="2000" rows="3" placeholder="What did you see or hear? What helped?"></textarea><h3>Teach Me / explanation rubric</h3><p class="help">Rate any part of the explanation you observed.</p><div id="ratings" class="grid"></div></form><button id="save">Save response and observations</button><button id="retry" hidden>Retry the same response</button><button id="newResponse" class="secondary" data-lock>Start another response</button></section><p id="status" role="status" aria-live="polite"></p><section id="review"><h2>Responses over time</h2><p id="summary"></p><p class="help">Compare like conditions: module/content/rubric version, context, mode, phase and support. Each row is one response, not a standardised trial.</p><div class="table-wrap"><table><thead><tr><th>Date</th><th>Version</th><th>Mode</th><th>Context</th><th>Phase</th><th>Support</th><th>Ratings</th><th>Response</th></tr></thead><tbody id="history"></tbody></table></div><div id="trend"></div><div id="pilotHistory" hidden><h3>Pilot observations by date</h3><p class="help">Compare matching series, versions, format, complexity, familiarity and support. Verbal prompts, specific cues and models are shown in that order.</p><div id="pilotRows"></div></div><div id="demoControls"><button id="exportPilot" class="secondary" data-lock>Export synthetic pilot CSV</button><button id="export" class="secondary" data-lock>Export synthetic responses</button><button id="reset" class="secondary" data-lock>Reset all samples in this tab</button></div></section></main></div><dialog id="savedDialog"><h2>Saved response</h2><pre id="savedText"></pre><button id="closeSaved">Close</button></dialog><script>window.TOOLKIT_CONTENT={
   "schemaVersion": 2,
   "frameworks": [
     {
@@ -755,7 +947,7 @@ textarea{width:100%;font:inherit;border:1px solid #8ca5a1;border-radius:8px;padd
   ],
   "rubricVersion": "teach-me-0.1.0",
   "clinicalStatus": "Draft for clinician review; informal observations, not a standardised assessment.",
-  "activityVersion": "0.3.0",
+  "activityVersion": "0.4.0",
   "measurementVersion": "0.2.0",
   "questionTypes": [
     [
@@ -1068,14 +1260,14 @@ class ToolkitSupabaseAdapter{
 function canonical(v){if(Array.isArray(v))return '['+v.map(canonical).join(',')+']';if(v&&typeof v==='object')return '{'+Object.keys(v).sort().map(k=>JSON.stringify(k)+':'+canonical(v[k])).join(',')+'}';return JSON.stringify(v)}
 root.ToolkitSupabaseAdapter=ToolkitSupabaseAdapter;if(typeof module!=='undefined')module.exports={ToolkitSupabaseAdapter};
 })(typeof window==='undefined'?globalThis:window);
-</script><script>window.ToolkitUpdate03={matrix(n,field,C){
+</script><script>window.ToolkitUpdate03={matrix(n,field,C,extraDimensions=[]){
  const box=n('div');box.className='classification';box.id='comparison';
  box.append(n('h3','Choose what matters before comparing'),field('comparison-question','Comparison question','What do you need to decide or explain?'));
  const names=n('div'),choices=n('div'),body=n('div'),notice=n('p');let count=2;const cache={};
  function subject(i){const card=field('subject-'+i,'Subject '+(i+1),'Name a person, object, process or idea.');names.append(card)}subject(0);subject(1);
  const add=n('button','Add comparison subject');add.type='button';add.id='addSubject';add.onclick=()=>{if(count>=6)return;subject(count++);add.disabled=count===6;if(body.childNodes.length)build()};
  choices.append(n('p','Select relevant dimensions, then build the matrix. You may revise your selection.'));
- C.comparisonDimensions.forEach(d=>{const label=n('label'),check=n('input');check.type='checkbox';check.value=d;check.id='dimension-'+d.toLowerCase();check.onchange=()=>{remember();body.replaceChildren();notice.textContent='Selection changed. Build the matrix to continue.'};label.append(check,document.createTextNode(' '+d));choices.append(label)});
+ [...C.comparisonDimensions,...extraDimensions].forEach(d=>{const label=n('label'),check=n('input');check.type='checkbox';check.value=d;check.id='dimension-'+d.toLowerCase();check.onchange=()=>{remember();body.replaceChildren();notice.textContent='Selection changed. Build the matrix to continue.'};label.append(check,document.createTextNode(' '+d));choices.append(label)});
  const buildButton=n('button','Build comparison matrix');buildButton.id='buildMatrix';buildButton.type='button';
  function remember(){body.querySelectorAll('[data-response]').forEach(e=>cache[e.dataset.response]=e.value)}
  function build(){box.dispatchEvent(new Event('input',{bubbles:true}));remember();body.replaceChildren();const dims=[...choices.querySelectorAll('input:checked')].map(e=>e.value);if(!dims.length){notice.textContent='Choose at least one relevant dimension first.';return}notice.textContent='Use the same dimensions for every subject. Blank cells can mean evidence is missing.';
@@ -1172,40 +1364,1439 @@ window.ToolkitPilot = (() => {
   }
   return {reset,collect,render,csv,bind};
 })();
+</script><script>/* Public teaching material and short original examples. */
+window.ToolkitTeaching = (() => {
+  const stages = [
+    ['Recognise', 'Work out what the question is asking', 'Read or watch the moment together. Give the learner the question and time to decide what kind of answer would help.', ['What are we being asked?', 'Which detail matters?', 'What will my listener need to know?']],
+    ['Watch a model', 'Hear someone think it through', 'The clinician gives a brief think-aloud. The learner points out the move that made the answer clearer.', ['Notice where the answer starts.', 'Listen for the link between ideas.', 'Name one move you could borrow.']],
+    ['Try together', 'Build one response together', 'The learner starts. Offer one small cue, pause, and build a response together if needed.', ['Start with one useful detail.', 'Add the link together.', 'Say or show the whole idea.']],
+    ['Present', 'Teach it to a listener', 'The learner explains to a real listener, or the clinician takes the role. The listener checks what they understood.', ['What does the listener already know?', 'What do I need to explain?', 'What might they ask next?']],
+    ['Use independently', 'Try a fresh example', 'Offer a comparable example and the usual access supports. Give the learner time before offering a teaching cue.', ['Read or watch the new example.', 'Choose a tool or reference if useful.', 'Give your own response.']],
+    ['Transfer and reflect', 'Use the idea somewhere else', 'Change the topic, setting or audience. Afterwards, ask what the learner carried over and what they needed to adapt.', ['Where else might this help?', 'What stayed useful?', 'What did I adapt for this new setting?']]
+  ];
+  const englishRoot = 'https://k10outline.scsa.wa.edu.au/home/wa-curriculum/learning-areas/english/curriculum-content/year-8-english-syllabus/';
+  const packs = [
+    {
+      module:'F04.3', id:'fawkes-relationship', domain:'Film', title:'Why did Fawkes help Harry?',
+      presented:'Fawkes swoops down at the Basilisk and blinds it. Harry is still in the Chamber with the snake.',
+      source:'Chamber of Secrets, Fawkes and the Basilisk.',
+      link:['Film clip', 'https://www.youtube.com/watch?v=UjVNQW_cDpA'],
+      clarify:'“What was dangerous about the Basilisk before Fawkes arrived?”',
+      focus:'Explain how one action changes a danger faced by another character.',
+      model:'“Fawkes took away the Basilisk’s sight. Its direct gaze could kill, so losing its sight took away that danger for Harry. Its bite was still dangerous.”',
+      prompts:[
+        ['What did Fawkes do?', 'Are we being asked what happened, or why it helped?', 'Which danger should we explain?'],
+        ['Listen for the action, the danger and the effect.', 'What fact did the listener need from earlier in the story?'],
+        ['Start with what Fawkes changed.', 'Why did the Basilisk’s eyes matter?', 'Finish: “This helped Harry because …”'],
+        ['Tell the story to someone who has seen only this moment.', 'What would they need to know before your explanation makes sense?'],
+        ['Try the later moment involving Fawkes’s tears, if it is suitable and has not been taught.', 'What happened, what mattered about the tears, and how did they help?'],
+        ['Choose another story, game or film where an action removes one danger.', 'Explain the link to someone who does not know the scene. Which detail did you need to add?']
+      ]
+    },
+    {
+      module:'F04.3', id:'group-project-roles', domain:'Everyday', title:'Why did dividing up the work help?',
+      presented:'A group’s slides are finished, but the claims have no sources. Lee likes checking sources. Dani is good at editing slides. They choose to work in parallel.',
+      source:'Original example about a secondary school group project.',
+      clarify:'“Do we know which part was holding the project up?”',
+      focus:'Explain how specific contributions fit the task. Separate a predicted effect from what was observed.',
+      model:'“Lee checks the sources while Dani makes the slides easier to follow. Working in parallel can help because the two jobs meet different needs and need not wait for one another. The group would still need to check that both jobs got done.”',
+      prompts:[
+        ['What still needs to be done?', 'Which contribution could fit each need?', 'What are we predicting rather than seeing?'],
+        ['Listen for the link between a person’s action and a task need.', 'Which sentence identifies something the group would still need to check?'],
+        ['Pick one job and match it to a need.', 'Say why that match helps.', 'Name one thing that could change the outcome.'],
+        ['Explain the plan to a student joining the group late.', 'Check whether they can tell what each job contributes.'],
+        ['A rehearsal needs someone to cue entrances and someone to move props. Explain how dividing the jobs might help.'],
+        ['Choose a club, group game or class task with two jobs to do. Explain how the roles support the task and when the plan might need changing.']
+      ]
+    },
+    {
+      module:'F04.3', id:'science-friction', domain:'WA Year 7 Science', title:'Why does the block stop sooner?',
+      presented:'In a classroom demonstration, the same block slides off a short ramp onto two flat surfaces. It stops sooner on the rough mat than on the smooth board.',
+      source:'Original task. Supports WA7SSUP1: explaining how friction can change motion.',
+      link:['SCSA Science curriculum', 'https://k10outline.scsa.wa.edu.au/home/wa-curriculum/learning-areas/science/p-10-science-curriculum/pre-primary-to-year-10-science-syllabus'],
+      clarify:'“Was it the same block starting at the same height both times?”',
+      focus:'Connect an observed change in motion to an unbalanced force.',
+      model:'“The block stopped in a shorter distance on the mat. Friction acted against its motion, slowing it down. In this setup, more friction on the mat is a plausible explanation if the other conditions were kept the same.”',
+      prompts:[
+        ['What changed between the two runs?', 'What did you observe about the motion?', 'Are we describing the result or explaining it?'],
+        ['Listen for the observation, the force and the link.', 'What does keeping the starting height the same help us check?'],
+        ['Start with the observed distance.', 'Which way did friction act relative to movement?', 'Explain how that changes the motion.'],
+        ['Explain the result to a classmate who missed the demonstration.', 'Make it clear which part is an observation and which part is your explanation.'],
+        ['Consider the same eraser sliding across a desk and a sheet of felt. Explain what could make it stop sooner on one surface.'],
+        ['Pick a familiar activity where grip or sliding matters. Explain when changing friction helps and how you might check your explanation.']
+      ]
+    },
+    {
+      module:'F07', id:'english-audience', domain:'WA Year 8 English', title:'Same event, different audiences',
+      presented:'Two original notices announce a lunchtime games club. Notice A: “Bring a friend and try a quick game. No experience needed.” Notice B: “The lunchtime games club runs on Thursdays. Staff can send students to Room 12.”',
+      source:'Original texts. Supports WA8ELYA1: analysing language choices for audience and purpose.',
+      link:['SCSA WA8ELYA1', englishRoot+'y8-strand-literacy/analysing%2C-interpreting%2C-and-evaluating/wa8elya1'],
+      clarify:'“Are we choosing which notice is more inviting or which gives clearer directions?”',
+      focus:'Choose a comparison dimension that helps explain how language fits its audience.',
+      model:'“Both notices announce the same club. A addresses students directly and reassures beginners, whereas B gives staff a day and room. Audience and language are useful dimensions because the question asks who each notice is written for.”',
+      prompts:[
+        ['What comparison question are we answering?', 'Which dimension would help: audience, language, or something else?', 'What is different from just listing features?'],
+        ['Listen for the dimension chosen before the comparison.', 'Which words are used as evidence from each notice?'],
+        ['Choose one relevant dimension in the matrix.', 'Add one detail from each notice.', 'Make one sentence using “both” or “whereas”.'],
+        ['Tell a student which notice is written for them and why.', 'Use a detail from each notice so the listener can follow the comparison.'],
+        ['Compare a student invitation to a school concert with a short logistical notice to staff. Choose one useful dimension and justify it.'],
+        ['Find two messages about the same event in another setting. Explain how their audience changes the language, using evidence from each.']
+      ]
+    },
+    {
+      module:'F09.2', id:'english-imagery', domain:'WA Year 8 English', title:'How does the writer make the room feel tense?',
+      presented:'Original sentence: “The classroom clock hammered each second into the silence.” The class is waiting for an announcement.',
+      source:'Original text. Supports WA8ELIEX2: analysing how imagery shapes meaning and effect.',
+      link:['SCSA WA8ELIEX2', englishRoot+'y8-strand-literature/examining-literature/wa8eliex2'],
+      clarify:'“Does ‘hammered’ describe a real object here, or the way the clock sounds to someone waiting?”',
+      focus:'Use a word from the text and the situation to support a plausible inference.',
+      model:'“Hammered makes the ticking sound heavy and intrusive. Because the class is silently waiting, each second seems hard to ignore. That makes the moment feel tense.”',
+      prompts:[
+        ['Which word stands out?', 'What does the text tell us about the situation?', 'Does the question ask what happened or what effect the wording creates?'],
+        ['Listen for the word, the context and the inferred effect.', 'Which part is visible in the text and which part is an interpretation?'],
+        ['Choose a word as a clue.', 'Link it to what the class is doing.', 'Suggest an effect and say what supports your idea.'],
+        ['Explain your reading to someone who heard the sentence differently.', 'What clue supports your reading? What might support theirs?'],
+        ['New sentence: “The silence settled over the room like a heavy blanket.” The group has just received unexpected news. Explain one effect using the wording and context.'],
+        ['Choose a line from a book, lyric or film you can refer to. Explain to a new listener how a word or image shapes the feeling.']
+      ]
+    }
+  ];
+  return {stages,packs};
+})();
+</script><script>/* F02 visual reference activity. Uses fictional workspace data only. */
+window.mountF02Science = function ({ root, participant, openClinician, openToolkit }) {
+  const phases = ['Learn', 'Model', 'Practice', 'Apply'];
+  const topics = {
+    periodic: {
+      title: 'Elements on the periodic table',
+      rule: 'Sort by the column number, called a group.',
+      groups: [['Group 1', [['Lithium (Li)', '3'], ['Sodium (Na)', '11'], ['Potassium (K)', '19']]],
+               ['Group 18', [['Helium (He)', '2'], ['Neon (Ne)', '10'], ['Argon (Ar)', '18']]]],
+      word: 'Group', definition: 'A vertical column in the periodic table.',
+      question: 'Why are helium and neon in the same column if they’re different elements?',
+      known: 'Helium and neon have different symbols and atomic numbers. Both are in Group 18.',
+      next: 'Use the class table or textbook to check what elements in Group 18 have in common.',
+      model: 'I check the column first. Lithium and sodium have different symbols, but both are in Group 1. Helium and neon go together under Group 18. The group number tells me where they belong in this tree.',
+      source: ['Open the IUPAC periodic table', 'https://iupac.org/what-we-do/periodic-table-of-elements/']
+    },
+    forces: {
+      title: 'Forces',
+      rule: 'Sort by whether the objects need to touch for the force to act.',
+      groups: [['Contact forces', [['Friction', 'Surfaces touch'], ['A push by hand', 'Hand touches object'], ['Tension in a rope', 'Rope pulls where attached']]],
+               ['Non-contact forces', [['Gravity', 'Objects can be apart'], ['Magnetic force', 'A magnet can pull at a distance'], ['Electrostatic force', 'Charges can act at a distance']]]],
+      word: 'Friction', definition: 'A contact force that resists sliding or attempted sliding between surfaces.',
+      question: 'Why does the same block stop sooner on a mat than on a smooth board?',
+      known: 'The block touched both surfaces. In this example it stopped sooner on the mat.',
+      next: 'Find out whether the starting conditions were the same and how friction affected the block.',
+      model: 'Friction goes under contact forces because the surfaces touch. Gravity goes under non-contact forces because objects can attract each other while apart.',
+      source: ['Open the WA Science syllabus', 'https://k10outline.scsa.wa.edu.au/home/wa-curriculum/learning-areas/science/p-10-science-curriculum/pre-primary-to-year-10-science-syllabus']
+    }
+  };
+  const key = () => 'wk-f02-science-v1-' + participant();
+  function read() {
+    try {
+      const data = JSON.parse(sessionStorage.getItem(key()) || '{}');
+      return {words: data.words || [], questions: data.questions || []};
+    } catch {
+      return {words: [], questions: []};
+    }
+  }
+  const persist = data => { try {sessionStorage.setItem(key(), JSON.stringify(data)); return true;} catch {return false;} };
+  let data = read(), topicId = 'periodic', phase = 0, view = 'toolkit';
+  let feedback = '', revealed = false, modelSeen = false;
+  let placement = '', usedHelp = false;
+
+  function node(tag, text, className) {
+    const child = document.createElement(tag);
+    if (text) child.textContent = text;
+    if (className) child.className = className;
+    return child;
+  }
+  function button(label, callback, active) {
+    const el = node('button', label, 'secondary');
+    el.type = 'button';
+    if (active !== undefined) el.setAttribute('aria-pressed', String(active));
+    el.addEventListener('click', callback);
+    return el;
+  }
+  function changeView(next) { view = next; render(); }
+  function addField(form, label, value, name) {
+    const input = node('input');
+    input.id = 'f02-' + name;
+    input.value = value;
+    input.maxLength = 220;
+    const labelNode = node('label', label);
+    labelNode.htmlFor = input.id;
+    form.append(labelNode, input);
+    return input;
+  }
+  function tree(topic, leaves) {
+    const figure = node('figure', '', 'f02-tree');
+    const title = node('figcaption', topic.title, 'f02-tree-root');
+    const list = node('ul', '', 'f02-branches');
+    topic.groups.forEach(([group, examples], index) => {
+      const branch = node('li', '', 'f02-branch');
+      const heading = node('strong', group, 'f02-category');
+      const items = node('ul', '', 'f02-leaves');
+      for (const [name] of examples.slice(0, leaves ? 2 : 0)) items.append(node('li', name));
+      if (phase === 2 && placement === String(index)) items.append(node('li', topic.groups[1][1][2][0]));
+      if (!leaves) items.append(node('li', 'Examples of this group'));
+      branch.append(heading, items);
+      list.append(branch);
+    });
+    figure.append(title, list);
+    return figure;
+  }
+  function saveQuestion(topic, panel) {
+    const form = node('form', '', 'f02-card');
+    form.append(node('h3', 'Find the gap'),node('p','Edit these starters to show what you already know and what you want to find out.'));
+    const question = addField(form, 'My question', topic.question, 'question');
+    const known = addField(form, 'What I already know', topic.known, 'known');
+    const next = addField(form, 'Where I could look next', topic.next, 'next');
+    const save = node('button', 'Save to My questions');
+    const result = node('p');
+    result.setAttribute('role','status');
+    question.required = true;
+    form.append(save, result);
+    form.onsubmit = event => {
+      event.preventDefault();
+      if (!question.value.trim()) return;
+      data.questions.push({topicId, text:question.value.trim(), known:known.value.trim(), next:next.value.trim()});
+      const stored = persist(data);
+      changeView('questions');
+      if (!stored) root.querySelector('.f02-main').prepend(node('p','Saved for this visit. Browser storage is unavailable.'));
+    };
+    panel.append(form);
+  }
+  function render() {
+    const topic = topics[topicId];
+    const layout = node('div', '', 'f02-layout');
+    const nav = node('nav', '', 'f02-nav');
+    nav.setAttribute('aria-label', 'F02 workspace');
+    nav.append(button('My toolkit', () => changeView('toolkit'), view==='toolkit'),
+      button('My words', () => changeView('words'), view==='words'),
+      button('My questions', () => changeView('questions'), view==='questions'),
+      button('Clinician record', () => openClinician({topicId, phase, modelSeen, usedHelp})),
+      button('All frameworks', openToolkit));
+    const panel = node('div', '', 'f02-main');
+    layout.append(nav,panel);
+    if (view==='words') {
+      panel.append(node('h2','My words'),node('p','Keep a meaning you can use when you sort ideas or explain them.'));
+      const form = node('form','', 'f02-card');
+      const term=addField(form,'Word',topic.word,'word'), meaning=addField(form,'In my own words',topic.definition,'meaning');
+      term.required=true;meaning.required=true;
+      const save=node('button','Save word');
+      form.append(save);
+      form.onsubmit=event=>{
+        event.preventDefault();
+        if(!term.value.trim()||!meaning.value.trim())return;
+        data.words.push({topicId,term:term.value.trim(),meaning:meaning.value.trim()});
+        persist(data);render();
+      };
+      panel.append(form);
+      for (const word of data.words) {
+        const card=node('div','','f02-card');
+        card.append(node('strong',word.term),node('p',word.meaning),
+          button('Use in this tree',()=>{topicId=word.topicId;phase=0;placement='';changeView('toolkit')}));
+        panel.append(card);
+      }
+    } else if (view==='questions') {
+      panel.append(node('h2','My questions'),node('p','Keep what you know beside what you want to find out.'));
+      if (!data.questions.length) panel.append(node('p','Your questions appear here after you save one in Apply.'));
+      for (const q of data.questions) {
+        const card=node('div','','f02-card');
+        card.append(node('h3',q.text),node('p',q.known?'I know: '+q.known:''),
+          node('p',q.next?'Next step: '+q.next:''),
+          button('Open the linked tree',()=>{topicId=q.topicId;phase=0;placement='';changeView('toolkit')}));
+        panel.append(card);
+      }
+      panel.append(button('Write a question',()=>{phase=3;changeView('toolkit')}));
+    } else {
+      panel.append(node('h2','F02 · Organise my ideas'));
+      const chooser=node('select');chooser.id='f02-topic';
+      const label=node('label','What are we studying?');label.htmlFor=chooser.id;
+      for (const [id, t] of Object.entries(topics)) {
+        const option=node('option',t.title);option.value=id;chooser.append(option);
+      }
+      chooser.value=topicId;chooser.onchange=()=>{topicId=chooser.value;feedback='';placement='';revealed=false;render()};
+      const tabs=node('div','','f02-tabs');tabs.setAttribute('role','group');tabs.setAttribute('aria-label','Teaching stage');
+      phases.forEach((name,index)=>tabs.append(button(name,()=>{phase=index;if(index===1)modelSeen=true;render()},phase===index)));
+      panel.append(label,chooser,tabs);
+      panel.append(node('p', [
+        'Start with the topic. Branches group ideas by one rule. Each example belongs under a branch.',
+        topic.model,
+        'Choose a branch and check it against the sorting rule.',
+        'Use the tree to say what you know. Then write one thing the tree helps you ask about.'
+      ][phase]));
+      panel.append(tree(topic, phase!==0));
+      panel.append(node('p',topic.rule,'f02-rule'));
+      const linkedWords=data.words.filter(word=>word.topicId===topicId);
+      if(linkedWords.length) {
+        const saved=node('details','','f02-card');
+        saved.append(node('summary','Words linked to this tree'));
+        for(const word of linkedWords) saved.append(node('p',word.term+' — '+word.meaning));
+        panel.append(saved);
+      }
+      if (phase===0) panel.append(button('Add a word to My words',()=>changeView('words')));
+      if (phase===2) {
+        const card=node('div','','f02-card');
+        const item=topic.groups[1][1][2][0];
+        const status=node('p',feedback);status.setAttribute('role','status');
+        card.append(node('h3','Where would '+item+' go?'));
+        topic.groups.forEach(([name],i)=>card.append(button(name,()=>{
+          placement=String(i);
+          feedback=i===1?'It belongs here. Tell your listener what you checked.':'Check the sorting rule, then try the other branch if it fits.';
+          render();
+          root.querySelectorAll('.f02-card button')[i]?.focus();
+        })));
+        card.append(button('Show a clue',()=>{revealed=true;usedHelp=true;render()}));
+        if (revealed) card.append(node('p',topicId==='periodic'?'Look for Ar in column 18. Its atomic number is 18 as well, but the column is what decides the branch.':'The objects can be apart when this force acts.'));
+        card.append(status);panel.append(card);
+      }
+      if (phase===3) saveQuestion(topic,panel);
+      const link=node('a',topic.source[0]);link.href=topic.source[1];link.target='_blank';link.rel='noopener noreferrer';
+      panel.append(link);
+    }
+    root.replaceChildren(node('h1','Communication Toolkit'),layout);
+  }
+  return {render, reset(){data=read();phase=0;view='toolkit';feedback='';placement='';revealed=false;usedHelp=false;modelSeen=false;}};
+};
+</script><script>window.TOOLKIT_CLINICAL_CONTENT={
+  "schemaVersion": "1.0.0",
+  "modules": [
+    {
+      "id": "F02",
+      "contentVersion": "1.0.0-draft.1",
+      "reviewStatus": "draft",
+      "title": "Organise my ideas",
+      "purpose": "Group ideas so you can see where examples belong and explain how they are related.",
+      "organiser": "semantic-hierarchy",
+      "lookFor": "Names a sorting rule and uses it to place and explain an example.",
+      "language": [
+        "My topic is …",
+        "These examples belong together because …",
+        "This is an attribute of …",
+        "Within this category, I could make a smaller group for …"
+      ],
+      "lessons": {
+        "learn": "The topic names the whole subject. A category is a group. A subcategory is a smaller group within it. An attribute is a feature, such as number of wheels. An example is a specific member, such as a bus.",
+        "model": "Transport is the topic. Land, Water and Air are ways of grouping it. Ferry belongs under Water because that is where it normally travels.",
+        "practice": "Two branches have their examples. Add ferry and boat to the Water branch. Explain the sorting rule. Could a seaplane fit more than one branch if the rule includes where it takes off?",
+        "apply": "Pick a topic. Name a sorting rule, add categories and examples, and explain one placement aloud or in writing.",
+        "transfer": "Choose another topic, such as substances in science, characters in a novel or music. Use a fresh rule and explain where a difficult example could go."
+      },
+      "examples": [
+        {
+          "id": "transport",
+          "topic": "Transport",
+          "rule": "Group by where each type usually travels.",
+          "nodes": [
+            {
+              "id": "land",
+              "label": "Land",
+              "kind": "category",
+              "parent": null
+            },
+            {
+              "id": "water",
+              "label": "Water",
+              "kind": "category",
+              "parent": null
+            },
+            {
+              "id": "air",
+              "label": "Air",
+              "kind": "category",
+              "parent": null
+            },
+            {
+              "id": "bus",
+              "label": "Bus",
+              "kind": "example",
+              "parent": "land"
+            },
+            {
+              "id": "train",
+              "label": "Train",
+              "kind": "example",
+              "parent": "land"
+            },
+            {
+              "id": "ferry",
+              "label": "Ferry",
+              "kind": "example",
+              "parent": "water"
+            },
+            {
+              "id": "boat",
+              "label": "Boat",
+              "kind": "example",
+              "parent": "water"
+            },
+            {
+              "id": "plane",
+              "label": "Plane",
+              "kind": "example",
+              "parent": "air"
+            },
+            {
+              "id": "helicopter",
+              "label": "Helicopter",
+              "kind": "example",
+              "parent": "air"
+            }
+          ],
+          "practiceOmit": [
+            "ferry",
+            "boat"
+          ],
+          "feedback": "Ferry and boat fit Water because that is where they usually travel. Number of wheels is an attribute. A bus is an example."
+        },
+        {
+          "id": "periodic-table",
+          "topic": "Elements on the periodic table",
+          "rule": "Group by the column number.",
+          "nodes": [
+            {
+              "id": "group-one",
+              "label": "Group 1",
+              "kind": "category",
+              "parent": null
+            },
+            {
+              "id": "group-eighteen",
+              "label": "Group 18",
+              "kind": "category",
+              "parent": null
+            },
+            {
+              "id": "li",
+              "label": "Lithium (Li)",
+              "kind": "example",
+              "parent": "group-one"
+            },
+            {
+              "id": "na",
+              "label": "Sodium (Na)",
+              "kind": "example",
+              "parent": "group-one"
+            },
+            {
+              "id": "he",
+              "label": "Helium (He)",
+              "kind": "example",
+              "parent": "group-eighteen"
+            },
+            {
+              "id": "ne",
+              "label": "Neon (Ne)",
+              "kind": "example",
+              "parent": "group-eighteen"
+            }
+          ],
+          "practiceOmit": [
+            "ne"
+          ],
+          "feedback": "Neon goes in Group 18 along with helium. Check the column label rather than the atomic number.",
+          "model": "Helium and neon are different elements, but both sit in Group 18. In this tree the group number is the sorting rule. A symbol or an atomic number describes the element but does not name its branch."
+        },
+        {
+          "id": "forces",
+          "topic": "Forces",
+          "rule": "Group by whether objects need to touch for the force to act.",
+          "nodes": [
+            {
+              "id": "contact",
+              "label": "Contact forces",
+              "kind": "category",
+              "parent": null
+            },
+            {
+              "id": "distance",
+              "label": "Non-contact forces",
+              "kind": "category",
+              "parent": null
+            },
+            {
+              "id": "push",
+              "label": "A push by hand",
+              "kind": "example",
+              "parent": "contact"
+            },
+            {
+              "id": "friction",
+              "label": "Friction",
+              "kind": "example",
+              "parent": "contact"
+            },
+            {
+              "id": "gravity",
+              "label": "Gravity",
+              "kind": "example",
+              "parent": "distance"
+            },
+            {
+              "id": "magnet",
+              "label": "Magnetic force",
+              "kind": "example",
+              "parent": "distance"
+            }
+          ],
+          "practiceOmit": [
+            "magnet"
+          ],
+          "feedback": "A magnet can attract an object from a distance, so magnetic force belongs under Non-contact forces.",
+          "model": "Gravity goes under Non-contact forces because objects can attract while apart. A push by hand goes under Contact forces because the hand touches the object."
+        }
+      ]
+    },
+    {
+      "id": "F02.2",
+      "contentVersion": "1.0.0-draft.1",
+      "reviewStatus": "draft",
+      "title": "Decide what belongs",
+      "purpose": "Use a definition to decide what belongs in a category and explain your decision.",
+      "organiser": "classification-board",
+      "lookFor": "Links a membership decision or uncertainty to a defining characteristic.",
+      "language": [
+        "It counts because …",
+        "It does not count because …",
+        "I cannot decide until I know …"
+      ],
+      "lessons": {
+        "learn": "A defining characteristic has to be present. An associated characteristic may be common, but it does not decide membership.",
+        "model": "A long, narrow shape still counts as a triangle if it is flat, closed and has exactly three straight sides. The size and its orientation are associated features.",
+        "practice": "Use the definition to group the items. Highlight the characteristic that decides each placement.",
+        "apply": "Classify the new examples yourself. If information is missing, say what you would check.",
+        "transfer": "Open a word from My Words and Meanings. Identify what has to be true, then invent one example, one non-example and one hard-to-decide case."
+      },
+      "definition": "A triangle is a flat, closed shape with exactly three straight sides.",
+      "characteristics": [
+        "Flat",
+        "Closed",
+        "Exactly three straight sides"
+      ],
+      "items": [
+        {
+          "id": "narrow",
+          "text": "A long, narrow closed shape with three straight sides",
+          "answer": "examples",
+          "reason": "It is flat and closed, with three straight sides.",
+          "set": "model"
+        },
+        {
+          "id": "open",
+          "text": "Three straight lines with one corner left open",
+          "answer": "non-examples",
+          "reason": "It is not closed.",
+          "set": "model"
+        },
+        {
+          "id": "covered",
+          "text": "A shape with two straight sides visible and the rest behind paper",
+          "answer": "uncertain",
+          "reason": "The paper hides the total number of sides and whether the shape is closed.",
+          "set": "model"
+        },
+        {
+          "id": "sideways",
+          "text": "A flat, closed shape with three straight sides, turned on its side",
+          "answer": "examples",
+          "reason": "Turning the shape does not change its defining characteristics.",
+          "set": "practice"
+        },
+        {
+          "id": "curved",
+          "text": "A flat, closed shape with two straight edges and one curved edge",
+          "answer": "non-examples",
+          "reason": "All three sides have to be straight.",
+          "set": "practice"
+        },
+        {
+          "id": "small",
+          "text": "A very small flat, closed shape with three straight sides",
+          "answer": "examples",
+          "reason": "Size does not affect membership.",
+          "set": "apply"
+        },
+        {
+          "id": "blurry",
+          "text": "A blurred image that looks like three sides, with one corner unclear",
+          "answer": "uncertain",
+          "reason": "Check if the shape is closed and each side is straight.",
+          "set": "apply"
+        }
+      ]
+    },
+    {
+      "id": "F03",
+      "contentVersion": "1.0.0-draft.1",
+      "reviewStatus": "draft",
+      "title": "Describe it",
+      "purpose": "Choose useful attributes so someone else can picture, identify or understand what you mean.",
+      "organiser": "attribute-web",
+      "lookFor": "Chooses relevant, specific attributes and connects them to a coherent description.",
+      "language": [
+        "It is a type of …",
+        "You would usually find it …",
+        "It is used to …",
+        "A detail that sets it apart is …"
+      ],
+      "lessons": {
+        "learn": "The thing you describe goes in the centre. Each spoke names a type of information about it. Pick attributes that help your listener.",
+        "model": "A watering can is gardening equipment. It holds water, and its long spout helps you direct water at plants. That explains what it is and how to recognise it.",
+        "practice": "Complete the blank attributes. Then choose three that would help someone pick out the right item.",
+        "apply": "Choose a new target that fits the selected variation. Build your own web and describe it to a listener.",
+        "transfer": "Use a different variation. If the listener already knows the category, choose details that will help them distinguish this target."
+      },
+      "variations": [
+        {
+          "id": "object",
+          "name": "Object",
+          "target": "Watering can",
+          "attributes": [
+            [
+              "Category",
+              "Gardening equipment"
+            ],
+            [
+              "Location",
+              "Gardens, sheds and greenhouses"
+            ],
+            [
+              "Appearance",
+              "Container with a long spout"
+            ],
+            [
+              "Parts",
+              "Handle, body, spout and sometimes a rose"
+            ],
+            [
+              "Material",
+              "Plastic or metal"
+            ],
+            [
+              "Function",
+              "Holds and distributes water"
+            ],
+            [
+              "Properties",
+              "Portable and refillable"
+            ],
+            [
+              "Distinctiveness",
+              "Allows water to be directed towards plants"
+            ]
+          ]
+        },
+        {
+          "id": "people",
+          "name": "People",
+          "target": "A fictional stage manager",
+          "attributes": [
+            [
+              "Role",
+              "Coordinates backstage work"
+            ],
+            [
+              "Setting",
+              "Theatre or school hall"
+            ],
+            [
+              "Observable appearance",
+              "Often wears a headset"
+            ],
+            [
+              "Responsibilities",
+              "Tracks cues and checks readiness"
+            ],
+            [
+              "Tools",
+              "Prompt book and headset"
+            ],
+            [
+              "Typical actions",
+              "Gives the signal for a scene to begin"
+            ],
+            [
+              "Skills",
+              "Keeps track of several tasks at once"
+            ],
+            [
+              "Distinctiveness",
+              "Coordinates the timing of the whole show"
+            ]
+          ],
+          "model": "A stage manager coordinates what happens backstage. They use a headset and a prompt book to keep track of cues and tell people when a scene is ready to begin."
+        },
+        {
+          "id": "places",
+          "name": "Places",
+          "target": "A school library",
+          "attributes": [
+            [
+              "Category",
+              "Learning space"
+            ],
+            [
+              "Location",
+              "On school grounds"
+            ],
+            [
+              "Appearance",
+              "Shelves, tables and signs"
+            ],
+            [
+              "Areas",
+              "Borrowing desk, shelves and reading area"
+            ],
+            [
+              "Surroundings",
+              "Often near shared student spaces"
+            ],
+            [
+              "Function",
+              "Provides books and space to learn"
+            ],
+            [
+              "Atmosphere",
+              "May have quiet and collaborative areas"
+            ],
+            [
+              "Distinctiveness",
+              "Students can borrow resources"
+            ]
+          ],
+          "model": "The school library has shelves, a borrowing desk and places to read or work. What sets it apart from an ordinary classroom is that students can borrow resources from it."
+        },
+        {
+          "id": "events",
+          "name": "Events",
+          "target": "A school science fair",
+          "attributes": [
+            [
+              "Type",
+              "Exhibition"
+            ],
+            [
+              "Time and place",
+              "Usually a scheduled school event"
+            ],
+            [
+              "Participants",
+              "Students and visitors"
+            ],
+            [
+              "Parts",
+              "Displays, demonstrations and explanations"
+            ],
+            [
+              "Materials",
+              "Posters, models and equipment"
+            ],
+            [
+              "Purpose",
+              "Share and discuss investigations"
+            ],
+            [
+              "Atmosphere",
+              "Often busy, with visitors moving between displays"
+            ],
+            [
+              "Distinctiveness",
+              "Students present their own findings"
+            ]
+          ],
+          "model": "At a school science fair, students share what they investigated. They use displays or demonstrations to explain their findings to visitors."
+        },
+        {
+          "id": "concepts",
+          "name": "Abstract ideas",
+          "target": "Fairness",
+          "attributes": [
+            [
+              "Category",
+              "A principle for making decisions"
+            ],
+            [
+              "Context",
+              "Rules, games and shared responsibilities"
+            ],
+            [
+              "Recognisable signs",
+              "Reasons for a decision can be explained"
+            ],
+            [
+              "Components",
+              "Relevant needs, rules and consequences"
+            ],
+            [
+              "Related ideas",
+              "Equality and equity"
+            ],
+            [
+              "Function",
+              "Helps people decide how to treat others"
+            ],
+            [
+              "Properties",
+              "Depends on the situation and its purpose"
+            ],
+            [
+              "Distinctiveness",
+              "Fair treatment can involve different support for different needs"
+            ]
+          ],
+          "model": "Fairness is a principle for making decisions about how people are treated. It can mean giving people different support when their needs differ. The purpose of the decision helps explain what is fair in that situation."
+        }
+      ]
+    }
+  ]
+}
+;window.TOOLKIT_LUCIDE={"book-open":"\u003csvg\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  \u003cpath d=\"M12 5v16\" />\n  \u003cpath d=\"M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z\" />\n\u003c/svg>\n","network":"\u003csvg\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  \u003crect x=\"16\" y=\"16\" width=\"6\" height=\"6\" rx=\"1\" />\n  \u003crect x=\"2\" y=\"16\" width=\"6\" height=\"6\" rx=\"1\" />\n  \u003crect x=\"9\" y=\"2\" width=\"6\" height=\"6\" rx=\"1\" />\n  \u003cpath d=\"M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3\" />\n  \u003cpath d=\"M12 12V8\" />\n\u003c/svg>\n","scan-eye":"\u003csvg\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  \u003cpath d=\"M3 7V5a2 2 0 0 1 2-2h2\" />\n  \u003cpath d=\"M17 3h2a2 2 0 0 1 2 2v2\" />\n  \u003cpath d=\"M21 17v2a2 2 0 0 1-2 2h-2\" />\n  \u003cpath d=\"M7 21H5a2 2 0 0 1-2-2v-2\" />\n  \u003ccircle cx=\"12\" cy=\"12\" r=\"1\" />\n  \u003cpath d=\"M18.944 12.33a1 1 0 0 0 0-.66 7.5 7.5 0 0 0-13.888 0 1 1 0 0 0 0 .66 7.5 7.5 0 0 0 13.888 0\" />\n\u003c/svg>\n","settings":"\u003csvg\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  \u003cpath d=\"M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915\" />\n  \u003ccircle cx=\"12\" cy=\"12\" r=\"3\" />\n\u003c/svg>\n","target":"\u003csvg\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  \u003ccircle cx=\"12\" cy=\"12\" r=\"10\" />\n  \u003ccircle cx=\"12\" cy=\"12\" r=\"6\" />\n  \u003ccircle cx=\"12\" cy=\"12\" r=\"2\" />\n\u003c/svg>\n","heart":"\u003csvg\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  \u003cpath d=\"M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5\" />\n\u003c/svg>\n","link":"\u003csvg\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  \u003cpath d=\"m11 6 1.5-1.5a5 5 0 0 1 8.415 3.51A5 5 0 0 1 19.5 11.5L18 13\" />\n  \u003cpath d=\"m13 18-1.5 1.5a5 5 0 0 1-8.415-3.51A5 5 0 0 1 4.5 12.5L6 11\" />\n  \u003cpath d=\"m9 15 6-6\" />\n\u003c/svg>\n","scale":"\u003csvg\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  \u003cpath d=\"M12 3v18\" />\n  \u003cpath d=\"m19 8 3 8a5 5 0 0 1-6 0zV7\" />\n  \u003cpath d=\"M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1\" />\n  \u003cpath d=\"m5 8 3 8a5 5 0 0 1-6 0zV7\" />\n  \u003cpath d=\"M7 21h10\" />\n\u003c/svg>\n","git-branch":"\u003csvg\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  \u003cpath d=\"M15 6a9 9 0 0 0-9 9V3\" />\n  \u003ccircle cx=\"18\" cy=\"6\" r=\"3\" />\n  \u003ccircle cx=\"6\" cy=\"18\" r=\"3\" />\n\u003c/svg>\n","list-ordered":"\u003csvg\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  \u003cpath d=\"M11 5h10\" />\n  \u003cpath d=\"M11 12h10\" />\n  \u003cpath d=\"M11 19h10\" />\n  \u003cpath d=\"M4 4h1v5\" />\n  \u003cpath d=\"M4 9h2\" />\n  \u003cpath d=\"M6.5 20H3.4c0-1 2.6-1.925 2.6-3.5a1.5 1.5 0 0 0-2.6-1.02\" />\n\u003c/svg>\n","message-circle":"\u003csvg\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  \u003cpath d=\"M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719\" />\n\u003c/svg>\n","users":"\u003csvg\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  \u003cpath d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\" />\n  \u003cpath d=\"M16 3.128a4 4 0 0 1 0 7.744\" />\n  \u003cpath d=\"M22 21v-2a4 4 0 0 0-3-3.87\" />\n  \u003ccircle cx=\"9\" cy=\"7\" r=\"4\" />\n\u003c/svg>\n","compass":"\u003csvg\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  \u003ccircle cx=\"12\" cy=\"12\" r=\"10\" />\n  \u003cpath d=\"m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z\" />\n\u003c/svg>\n","shield-check":"\u003csvg\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  \u003cpath d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\" />\n  \u003cpath d=\"m9 12 2 2 4-4\" />\n\u003c/svg>\n","lightbulb":"\u003csvg\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  \u003cpath d=\"M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5\" />\n  \u003cpath d=\"M9 18h6\" />\n  \u003cpath d=\"M10 22h4\" />\n\u003c/svg>\n","circle-x":"\u003csvg\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  \u003ccircle cx=\"12\" cy=\"12\" r=\"10\" />\n  \u003cpath d=\"m15 9-6 6\" />\n  \u003cpath d=\"m9 9 6 6\" />\n\u003c/svg>\n","arrow-down":"\u003csvg\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  \u003cpath d=\"M12 5v14\" />\n  \u003cpath d=\"m19 12-7 7-7-7\" />\n\u003c/svg>\n","pencil":"\u003csvg\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  \u003cpath d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\" />\n  \u003cpath d=\"m15 5 4 4\" />\n\u003c/svg>\n","bookmark":"\u003csvg\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  \u003cpath d=\"M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z\" />\n\u003c/svg>\n","fingerprint":"\u003csvg\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  \u003cpath d=\"M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4\" />\n  \u003cpath d=\"M14 13.12c0 2.38 0 6.38-1 8.88\" />\n  \u003cpath d=\"M17.29 21.02c.12-.6.43-2.3.5-3.02\" />\n  \u003cpath d=\"M2 12a10 10 0 0 1 18-6\" />\n  \u003cpath d=\"M2 16h.01\" />\n  \u003cpath d=\"M21.8 16c.2-2 .131-5.354 0-6\" />\n  \u003cpath d=\"M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2\" />\n  \u003cpath d=\"M8.65 22c.21-.66.45-1.32.57-2\" />\n  \u003cpath d=\"M9 6.8a6 6 0 0 1 9 5.2v2\" />\n\u003c/svg>\n","circle-help":"\u003csvg\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  \u003ccircle cx=\"12\" cy=\"12\" r=\"10\" />\n  \u003cpath d=\"M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5\" />\n  \u003cpath d=\"M12 17h.01\" />\n\u003c/svg>\n","check-circle":"\u003csvg\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  \u003ccircle cx=\"12\" cy=\"12\" r=\"10\" />\n  \u003cpath d=\"m16 9-5.5 5.5L8 12\" />\n\u003c/svg>\n"};</script><script>/* Reusable visual organisers. All clinical copy comes from the module package. */
+window.ToolkitOrganisers = (() => {
+  const el = (tag, text, className) => {
+    const node = document.createElement(tag);
+    if (text !== undefined) node.textContent = text;
+    if (className) node.className = className;
+    return node;
+  };
+  function action(text, callback, className='secondary') {
+    const button = el('button',text,className);
+    button.type='button';
+    button.onclick=callback;
+    return button;
+  }
+  function input(label, value, change, {multiline=false,type='text',options}={}) {
+    const wrap=el('label',label,'cr-field');
+    const control=el(options?'select':multiline?'textarea':'input');
+    control.setAttribute('aria-label',label);
+    if (options) {
+      for (const [key,name] of options) {
+        const option=el('option',name);
+        option.value=key;
+        control.append(option);
+      }
+      control.value=value;
+      control.onchange=()=>change(control.value);
+    } else {
+      if(multiline) control.rows=2; else control.type=type;
+      control.maxLength=800;
+      control.value=value||'';
+      control.oninput=()=>change(control.value);
+    }
+    wrap.append(control);
+    return wrap;
+  }
+  const clone = value => JSON.parse(JSON.stringify(value));
+  const boardLabels={examples:'Examples','non-examples':'Non-examples',uncertain:'Borderline or unsure'};
+  function icon(name) {
+    const value=window.TOOLKIT_LUCIDE[name];
+    if(!value)return el('span');
+    const svg=new DOMParser().parseFromString(value,'image/svg+xml').documentElement;
+    svg.setAttribute('aria-hidden','true');svg.setAttribute('focusable','false');
+    return document.importNode(svg,true);
+  }
+
+  function tree(example, stage, draft, persist, redraw) {
+    const full = stage==='learn'||stage==='model';
+    const partial = stage==='practice';
+    const initial = full ? clone(example.nodes) : partial ? clone(example.nodes.filter(n=>!example.practiceOmit.includes(n.id))) : [];
+    const state=full?{topic:example.topic,rule:example.rule,nodes:initial}:draft({topic:partial?example.topic:'',rule:partial?example.rule:'',nodes:initial});
+    const panel=el('div');
+    const drawTree=el('figure',undefined,'cr-tree');
+    const title=el('figcaption',state.topic||'Topic','cr-root');
+    const descendants=(parent) => {
+      const children=state.nodes.filter(node=>node.parent===parent);
+      if(!children.length)return null;
+      const list=el('ul',undefined,'cr-branch-list');
+      for(const child of children) {
+        const branch=el('li',undefined,'cr-branch');
+        const wording=child.label||('New '+child.kind);
+        const label=el('span',wording,'cr-node cr-node-'+child.kind);
+        label.dataset.node=child.id;
+        branch.append(label);
+        const underneath=descendants(child.id);
+        if(underneath)branch.append(underneath);
+        list.append(branch);
+      }
+      return list;
+    };
+    drawTree.append(title);
+    const branches=descendants(null);
+    if(branches) drawTree.append(branches); else drawTree.append(el('p','Add categories to start your tree.','cr-tree-empty'));
+    panel.append(drawTree);
+    if(state.rule)panel.append(el('p','Sorting rule: '+state.rule,'cr-rule'));
+    if(full)return panel;
+    if(!partial) panel.append(input('Topic',state.topic,v=>{state.topic=v;title.textContent=v||'Topic';persist()}),
+      input('Sorting rule',state.rule,v=>{state.rule=v;persist()}));
+    if(partial) {
+      const missing=example.nodes.filter(n=>example.practiceOmit.includes(n.id)&&!state.nodes.some(current=>current.id===n.id));
+      if(missing.length)panel.append(el('p','Examples to place: '+missing.map(n=>n.label).join(', ')));
+    }
+    const editor=el('details',undefined,'cr-detail');
+    const editorKey=JSON.stringify(state.nodes.map(n=>n.id));
+    editor.open=!state.nodes.length||!!state.editOpen;
+    editor.ontoggle=()=>{if(editorKey===JSON.stringify(state.nodes.map(n=>n.id)))state.editOpen=editor.open};
+    editor.append(el('summary','Edit or move branches'));
+    function changeStructure(update){update();state.editOpen=true;persist();redraw()}
+    for(const item of state.nodes) {
+      const detail=el('div',undefined,'cr-tree-edit');
+      const below=id=>state.nodes.filter(n=>n.parent===id).flatMap(n=>[n.id,...below(n.id)]);
+      const subtree=below(item.id), descendantsOfItem=new Set(subtree);
+      const choices=state.nodes.filter(n=>n.id!==item.id&&!descendantsOfItem.has(n.id)&&n.kind!=='example');
+      function move(parent) {
+        changeStructure(()=>{item.parent=parent||null;item.kind=parent?(item.kind==='category'?'subcategory':item.kind):'category'});
+      }
+      detail.append(
+        input('Node name',item.label,v=>{item.label=v;persist();const label=[...drawTree.querySelectorAll('.cr-node')].find(node=>node.dataset.node===item.id);if(label)label.textContent=v||('New '+item.kind)}),
+        input('Move under',item.parent||'',move,{options:[['','Topic'],...choices.map(n=>[n.id,n.label||n.kind])]}));
+      if(item.parent) detail.append(input('Kind of node',item.kind,value=>changeStructure(()=>{item.kind=value}),{options:[['subcategory','Subcategory'],...(subtree.length?[]:[['example','Example']])]}));
+      detail.append(action('Remove '+(item.label||'node')+(subtree.length?' and its branch':''),()=>changeStructure(()=>{
+        state.nodes=state.nodes.filter(n=>n.id!==item.id&&!descendantsOfItem.has(n.id));
+      })));
+      editor.append(detail);
+    }
+    const groups=state.nodes.filter(n=>n.kind!=='example');
+    editor.append(action('Add category',()=>changeStructure(()=>state.nodes.push({id:crypto.randomUUID(),kind:'category',label:'',parent:null}))));
+    if(groups.length) {
+      const add=el('div',undefined,'cr-tree-edit');
+      let parent=groups[0].id;
+      add.append(input('Add a child to',parent,value=>{parent=value},{options:groups.map(n=>[n.id,n.label||n.kind])}));
+      for(const kind of ['example','subcategory'])add.append(action('Add '+kind,()=>changeStructure(()=>state.nodes.push({
+        id:crypto.randomUUID(),kind,label:'',parent
+      }))));
+      if(partial) for(const item of example.nodes.filter(n=>example.practiceOmit.includes(n.id)&&!state.nodes.some(current=>current.id===n.id))) {
+        add.append(action('Place '+item.label,()=>changeStructure(()=>state.nodes.push({...item,parent}))));
+      }
+      editor.append(add);
+    }
+    panel.append(editor);
+    return panel;
+  }
+
+  function board(module, stage, draft, persist, redraw, reveal) {
+    const full=stage==='learn'||stage==='model', practice=stage==='practice', custom=stage==='transfer';
+    const items=module.items.filter(item=>item.set===(full?'model':practice?'practice':'apply'));
+    const state=full?{entries:{}}:draft({entries:{},definition:module.definition,criteria:module.characteristics.join(', '),newItems:[]});
+    const activeItems=custom?state.newItems:items;
+    const panel=el('div',undefined,'cr-board');
+    const definition=el('div',undefined,'cr-flow-card');
+    definition.append(el('h3','Definition'));
+    if(custom) definition.append(input('Define the category',state.definition,v=>{state.definition=v;persist()}));
+    else definition.append(el('p',module.definition));
+    const characteristics=el('div',undefined,'cr-flow-card');
+    characteristics.append(el('h3','Defining characteristics'));
+    if(custom) characteristics.append(input('What has to be true?',state.criteria,v=>{state.criteria=v;persist()}));
+    else characteristics.append(el('p',module.characteristics.join(' · ')));
+    panel.append(definition,characteristics);
+    const step=el('div',undefined,'cr-flow-card');
+    step.append(el('h3','Classification'));
+    const lanes=el('div',undefined,'cr-lanes');
+    const buckets=Object.fromEntries(Object.entries(boardLabels).map(([key,label])=>{
+      const lane=el('div',undefined,'cr-lane cr-lane-'+key);
+      const heading=el('h4',label,'cr-heading-icon');
+      heading.prepend(icon({examples:'check-circle','non-examples':'circle-x',uncertain:'circle-help'}[key]));
+      lane.append(heading);lanes.append(lane);
+      return [key,lane];
+    }));
+    const toPlace=el('div',undefined,'cr-unplaced');
+    for (const item of activeItems) {
+      const answer=full?{choice:item.answer,reason:item.reason}:(state.entries[item.id]??={choice:'',reason:''});
+      const card=el('div',undefined,'cr-example-item');
+      card.append(el('p',item.text));
+      if(full)card.append(el('small',item.reason));
+      else {
+        card.append(input('Place in',answer.choice,value=>{answer.choice=value;persist();redraw()},{options:[['','Choose a column'],...Object.entries(boardLabels)]}));
+        card.append(input('Which defining feature matters?',answer.reason,value=>{answer.reason=value;persist()},{multiline:true}));
+      }
+      (buckets[answer.choice]||toPlace).append(card);
+    }
+    if(custom) {
+      let name='';
+      const add=el('div',undefined,'cr-editor-bar');
+      add.append(input('New example to classify','',value=>name=value),action('Add item',()=>{
+        if(!name.trim())return;
+        state.newItems.push({id:crypto.randomUUID(),text:name.trim()});persist();redraw();
+      }));
+      step.append(add);
+    }
+    if(toPlace.childElementCount) step.append(toPlace);
+    step.append(lanes);
+    const justification=el('div',undefined,'cr-flow-card');
+    justification.append(el('h3','Justification'),el('p',full?'Point to the feature that supports each placement.':'Explain your placement using a defining feature. For an uncertain choice, say what is missing.'));
+    if(!full&&!custom) {
+      const feedback=el('div',undefined,'cr-feedback');
+      feedback.setAttribute('role','status');
+      justification.append(action('Check my choices',()=>{
+        const completed=activeItems.filter(item=>state.entries[item.id]?.choice);
+        if(completed.length)reveal?.();
+        feedback.replaceChildren(...(completed.length?completed.map(item=>{
+          const correct=state.entries[item.id].choice===item.answer;
+          return el('p',item.text+' — '+(correct?'This placement fits. ':'Check the definition. ')+item.reason);
+        }):[el('p','Place an item first.')]));
+      }),feedback);
+    }
+    panel.append(step,justification);
+    return panel;
+  }
+
+  function attributeWeb(variation, stage, draft, persist) {
+    const full=stage==='learn'||stage==='model',partial=stage==='practice';
+    const initial=variation.attributes.map(([,value],i)=>full||(partial&&i%3!==2)?value:'');
+    const state=full?{target:variation.target,values:initial}:draft({target:partial?variation.target:'',values:initial});
+    const figure=el('figure',undefined,'cr-web');
+    const title=el('figcaption',state.target||'Your target','cr-root');
+    figure.append(title);
+    const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+    svg.setAttribute('viewBox','0 0 300 300');svg.setAttribute('preserveAspectRatio','none');
+    svg.setAttribute('aria-hidden','true');svg.classList.add('cr-spokes');
+    const positions=[[50,50],[150,50],[250,50],[50,150],[250,150],[50,250],[150,250],[250,250]];
+    for(const [x,y] of positions) {
+      const line=document.createElementNS(svg.namespaceURI,'line');
+      Object.entries({x1:150,y1:150,x2:x,y2:y}).forEach(([key,value])=>line.setAttribute(key,value));
+      svg.append(line);
+    }
+    figure.append(svg);
+    for(const [index,[label]] of variation.attributes.entries()) {
+      const card=el('div',undefined,'cr-attribute');
+      card.style.gridArea='spoke'+index;
+      if(full)card.append(el('h3',label),el('p',state.values[index]));
+      else card.append(input(label,state.values[index],value=>{state.values[index]=value;persist()},{multiline:true}));
+      figure.append(card);
+    }
+    const panel=el('div');
+    if(!full&&!partial) panel.append(input('What are you describing?',state.target,v=>{state.target=v;title.textContent=v||'Your target';persist()}));
+    panel.append(figure);
+    return panel;
+  }
+  return {el,input,action,tree,board,attributeWeb,clone,icon};
+})();
+</script><script>window.ToolkitWords = (() => {
+  const {el,input,action,clone}=window.ToolkitOrganisers;
+  const lexicalFields=[
+    ['term','Word, phrase or expression'],
+    ['reference','Reference definition'],['source','Reference source'],
+    ['wordClass','Grammatical word class'],['concept','Semantic concept classification'],
+    ['category','Custom category'],['subcategory','Custom subcategory'],
+    ['collections','Collections (comma separated)'],['defining','Defining characteristics'],
+    ['associated','Associated characteristics'],['examples','Examples'],['nonexamples','Non-examples'],
+    ['related','Related words (comma separated)'],['synonyms','Synonyms'],['antonyms','Antonyms'],
+    ['sentences','My example sentences'],['visualNotes','Visual description or sketch notes'],
+    ['notes','Personal notes'],['questions','My questions about this word']
+  ];
+  const stages=['New','Exploring','Can explain','Can use in a new context'];
+  const entries=values=>[...new Set(String(values||'').split(',').map(value=>value.trim()).filter(Boolean))];
+  function newWord(term='') {
+    return {id:crypto.randomUUID(),term,initial:'',own:'',supported:'',meanings:[],modules:[],status:'New',reviewDate:''};
+  }
+  function render(shell,panel,{clinician=false}={}) {
+    const state=shell.state,ui=shell.ui;
+    panel.append(el('h2',clinician?'Clinician vocabulary support':'My Words and Meanings'));
+    if(ui.wordDraft) return edit(shell,panel,ui.wordDraft,clinician);
+    panel.append(action('Add a word or phrase',()=>{
+      ui.wordDraft=newWord();shell.render();
+    }));
+    const filters=el('div',undefined,'cr-editor-bar');
+    const result=el('div',undefined,'cr-cards');
+    filters.append(input('Search words and meanings',ui.wordQuery||'',value=>{ui.wordQuery=value;showEntries()}),
+      input('Collection',ui.collection||'',value=>{ui.collection=value;showEntries()},{options:[['','All collections'],...entries(state.words.flatMap(word=>entries(word.collections)).join(',')).map(name=>[name,name])]}),
+      input('Learning status',ui.wordStatus||'',value=>{ui.wordStatus=value;showEntries()},{options:[['','All statuses'],...stages.map(status=>[status,status])]}));
+    panel.append(filters,result);
+    function showEntries(){
+      result.replaceChildren();
+      const words=state.words.filter(word=>{
+        const comparable={...word};delete comparable.image;
+        return JSON.stringify(comparable).toLocaleLowerCase().includes((ui.wordQuery||'').toLocaleLowerCase())&&
+          (!ui.collection||entries(word.collections).includes(ui.collection))&&(!ui.wordStatus||word.status===ui.wordStatus);
+      });
+      for(const word of words) {
+        const card=el('article',undefined,'cr-card');
+        card.append(el('h3',word.term),el('p',word.own||word.initial||word.reference||'Meaning to explore'),
+          el('p',word.status+(word.reviewDate?' · Review '+word.reviewDate:''),'cr-caption'),
+          action(clinician?'Open clinician support':'Open word',()=>{ui.wordDraft=clone(word);shell.render()}));
+        result.append(card);
+      }
+      if(!words.length) result.append(el('p','No words match this view.'));
+    }
+    showEntries();
+  }
+  function edit(shell,panel,word,clinician) {
+    const ui=shell.ui,state=shell.state;
+    panel.append(action('Back to the word library',()=>{ui.wordDraft=null;shell.render()}));
+    const card=el('div',undefined,'cr-card');
+    const field=(key,label,extra={})=>input(label,word[key],value=>{word[key]=value},extra);
+    card.append(field('term','Word, phrase or expression'));
+    if(word.initial)card.append(el('h3','First independent explanation'),el('p',word.initial,'cr-participant-quote'));
+    else if(!clinician)card.append(field('initial','First independent explanation',{multiline:true}));
+    if(!clinician)card.append(field('own','My current explanation',{multiline:true}));
+    if(clinician)card.append(field('supported','Clinician-supported definition',{multiline:true}));
+    else if(word.supported)card.append(el('h3','Clinician-supported definition'),el('p',word.supported));
+    card.append(field('reference','Reference definition',{multiline:true}),field('source','Reference source'));
+    panel.append(card);
+    const definitions=el('div',undefined,'cr-card');
+    definitions.append(el('h3','Different meanings and contexts'));
+    for(const meaning of word.meanings) {
+      const row=el('div',undefined,'cr-meaning');
+      row.append(input('Meaning',meaning.definition,value=>meaning.definition=value),
+        input('Example context',meaning.context,value=>meaning.context=value));
+      definitions.append(row);
+    }
+    definitions.append(action('Add another meaning',()=>{word.meanings.push({definition:'',context:''});shell.render()}));
+    panel.append(definitions);
+    const detail=el('details',undefined,'cr-card');detail.open=true;
+    detail.append(el('summary','Classify, connect and review this word'));
+    for (const [key,label] of lexicalFields.slice(3)) {
+      detail.append(field(key,label,{multiline:['defining','associated','examples','nonexamples','sentences','visualNotes','notes','questions'].includes(key)}));
+    }
+    detail.append(field('status','Learning status',{options:stages.map(value=>[value,value])}),field('reviewDate','Review date',{type:'date'}));
+    const links=el('fieldset');
+    links.append(el('legend','Link to frameworks'));
+    for(const module of shell.modules) {
+      const label=el('label',module.id+' · '+module.title,'cr-checkbox'), control=el('input');
+      control.type='checkbox';control.checked=word.modules.includes(module.id);
+      control.onchange=()=>{word.modules=control.checked?[...word.modules,module.id]:word.modules.filter(id=>id!==module.id)};
+      label.prepend(control);links.append(label);
+      if(control.checked)links.append(action('Open '+module.id,()=>shell.openModule(module.id)));
+    }
+    detail.append(links);
+    for(const term of entries(word.related)) {
+      const related=state.words.find(other=>other.term.toLocaleLowerCase()===term.toLocaleLowerCase()&&word.id!==other.id);
+      if(related)detail.append(action('Open related word: '+related.term,()=>{ui.wordDraft=clone(related);shell.render()}));
+    }
+    panel.append(detail);
+    const illustration=el('div',undefined,'cr-card');
+    illustration.append(el('h3','Illustration'));
+    if(word.image) {
+      const image=el('img');image.src=word.image;image.alt=word.visualNotes||('Illustration for '+word.term);
+      illustration.append(image,action('Remove illustration',()=>{delete word.image;shell.render()}));
+    }
+    const upload=el('input');upload.type='file';upload.accept='image/png,image/jpeg,image/webp';
+    const label=el('label','Add a sample illustration','cr-field');label.append(upload);
+    const status=el('p');status.setAttribute('role','status');
+    upload.onchange=()=>{
+      const file=upload.files[0];if(!file)return;
+      if(!['image/png','image/jpeg','image/webp'].includes(file.type)||file.size>180000){status.textContent='Use a PNG, JPEG or WebP smaller than 180 KB.';return;}
+      const reader=new FileReader();reader.onload=()=>{word.image=reader.result;shell.render()};reader.readAsDataURL(file);
+    };
+    illustration.append(label,status);
+    panel.append(illustration);
+    panel.append(action('Save word',()=>{
+      if(!word.term.trim()){status.textContent='Enter a word, phrase or expression.';return;}
+      const prior=state.words.find(existing=>existing.id===word.id);
+      word.initial=prior?.initial||word.initial;
+      const next=clone(word);
+      const index=state.words.findIndex(entry=>entry.id===word.id);
+      if(index<0)state.words.push(next);else state.words[index]=next;
+      shell.persist();ui.wordDraft=null;shell.render();
+    },'cr-primary'));
+    const activity=el('div',undefined,'cr-card');
+    activity.append(el('h3','Use this word'),el('p','Explain it in your own words, compare your meaning with the reference, or use it in a new sentence.'),
+      action('Sort and connect ideas',()=>shell.openModule('F02')),
+      action('Test examples and non-examples',()=>shell.useWord(word)),
+      action('Match meanings to contexts',()=>{
+        const ready=word.meanings.filter(item=>item.definition.trim()&&item.context.trim());
+        if(ready.length<2){ui.wordActivity=false;shell.render();const note=document.getElementById('cr-word-activity');if(note)note.textContent='Add two meanings with contexts to try matching.';return;}
+        ui.wordActivity=!ui.wordActivity;shell.render();
+      }));
+    const activityStatus=el('p');activityStatus.id='cr-word-activity';activityStatus.setAttribute('role','status');activity.append(activityStatus);
+    if(ui.wordActivity) {
+      const choices=word.meanings.filter(item=>item.definition.trim()&&item.context.trim());
+      for(const meaning of choices) {
+        activity.append(input('Which context fits “'+meaning.definition+'”?','',value=>{
+          activityStatus.textContent=value===meaning.context?'This context fits.':'Check the meaning against that context.';
+        },{options:[['','Choose a context'],...choices.map(choice=>[choice.context,choice.context]).reverse()]}));
+      }
+    }
+    panel.append(activity);
+  }
+  return {render,newWord};
+})();
+</script><script>/* Participant-facing preview. The existing clinician adapter remains separate. */
+window.mountClinicalWorkspace = function ({root,participant,openClinician,openToolkit}) {
+  const {el,input,action,tree,board,attributeWeb,clone,icon}=window.ToolkitOrganisers;
+  const content=window.TOOLKIT_CLINICAL_CONTENT;
+  const modules=content.modules;
+  const stages=[['learn','Learn'],['model','Watch a Model'],['practice','Practise Together'],
+    ['apply','Apply Independently'],['transfer','Transfer and Reflect']];
+  const navigation=[
+    ['toolkit','My Toolkit','network'],['words','My Words and Meanings','book-open'],
+    ['questions','Things I Wonder About','lightbulb'],['teach','Teach Me','message-circle'],
+    ['investigate','Investigate','compass'],['saved','My Saved Work','bookmark'],['progress','My Progress','arrow-down']
+  ];
+  const key=()=> 'wk-clinical-preview-v1-'+participant();
+  const initial=()=>({words:[],questions:[],work:[],drafts:{}});
+  function retrieve(){
+    try{return {...initial(),...JSON.parse(sessionStorage.getItem(key())||'{}')}}
+    catch{return initial()}
+  }
+  let state=retrieve(),ui={view:'toolkit',module:'F02',stage:0,examples:{},wordDraft:null};
+  let storedParticipant=participant(),storageIssue=false;
+  function persist(){
+    try{sessionStorage.setItem(key(),JSON.stringify(state));storageIssue=false;return true}
+    catch{storageIssue=true;return false}
+  }
+  function show(view){
+    ui.view=view;
+    if(view==='words'||view==='words-clinician'){ui.wordDraft=null;ui.wordActivity=false}
+    render();
+    const heading=root.querySelector('.cr-main h2');if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true})}
+  }
+  function openModule(id){
+    ui.module=id;ui.stage=0;show('toolkit');
+  }
+  function useWord(word){
+    ui.module='F02.2';ui.stage=4;ui.view='toolkit';
+    const module=modules.find(item=>item.id===ui.module);
+    const draftKey=['F02.2',module.contentVersion,'transfer','triangle',word.id].join(':'),context={wordId:word.id,term:word.term};
+    state.drafts[draftKey]??={entries:{},definition:word.own||word.initial||word.supported||word.reference||'',criteria:word.defining||'',newItems:[]};
+    ui.classificationContext=context;
+    persist();render();
+  }
+  function exampleFor(module) {
+    const items=module.examples||module.variations||[];
+    return items.find(item=>item.id===ui.examples[module.id])||items[0];
+  }
+  function mainActivity(panel) {
+    const module=modules.find(item=>item.id===ui.module);
+    const [stage,label]=stages[ui.stage];
+    const chosen=exampleFor(module);
+    const link=module.id==='F02.2'&&stage==='transfer'?ui.classificationContext:null;
+    const subject=chosen?.id||'triangle';
+    const prefix=[module.id,module.contentVersion,stage,subject,link?.wordId].filter(Boolean).join(':');
+    const flag=['model-viewed',module.id,module.contentVersion,subject].join(':');
+    const reveal=()=>{state.drafts[flag]=true;persist()};
+    if(stage==='model'||stage==='learn')reveal();
+    const draft=starter=>(state.drafts[prefix]??=clone(starter));
+    const selectOptions=modules.map(item=>[item.id,item.id+' · '+item.title]);
+    panel.append(input('Framework',module.id,openModule,{options:selectOptions}));
+    panel.append(el('h2',module.id+' · '+module.title),el('p',module.purpose));
+    if(chosen) {
+      const choices=(module.examples||module.variations).map(item=>[item.id,item.name||item.topic]);
+      panel.append(input(module.examples?'Teaching example':'What are you describing?',chosen.id,value=>{
+        ui.examples[module.id]=value;render();
+      },{options:choices}));
+    }
+    const stageNav=el('div',undefined,'cr-stages');stageNav.setAttribute('role','group');stageNav.setAttribute('aria-label','Teaching stages');
+    for(const [index,[,name]] of stages.entries()) {
+      const tab=action(name,()=>{ui.stage=index;render();root.querySelectorAll('.cr-stages button')[index]?.focus()});
+      tab.setAttribute('aria-pressed',String(index===ui.stage));stageNav.append(tab);
+    }
+    panel.append(stageNav);
+    const reference=el('details',undefined,'cr-reference');
+    reference.append(el('summary','Open the visual reference'),el('p',module.lessons.learn));
+    reference.ontoggle=()=>{
+      if(!reference.open){reference.querySelector('.cr-reference-figure')?.remove();return;}
+      const figure=el('div',undefined,'cr-reference-figure');
+      figure.append(organiser('learn'));reference.append(figure);
+      reveal();
+    };
+    panel.append(reference);
+    const activity=el('section',undefined,'cr-activity');
+    activity.append(el('h3',label),el('p',link?'Build a classification board for “'+link.term+'”.':stage==='model'&&chosen?.model?chosen.model:module.lessons[stage]));
+    if(module.id==='F02'&&stage==='practice'&&chosen.id!=='transport')activity.querySelector('p').textContent='Add the missing example to its branch. Explain which rule you used.';
+    activity.append(organiser(stage));
+    function organiser(selectedStage){
+      if(module.organiser==='semantic-hierarchy')return tree(chosen,selectedStage,draft,persist,render);
+      if(module.organiser==='classification-board')return board(module,selectedStage,draft,persist,render,reveal);
+      return attributeWeb(chosen,selectedStage,draft,persist);
+    }
+    const language=el('details',undefined,'cr-detail');
+    language.append(el('summary','Words you can use'));
+    const phrases=el('ul');for(const phrase of module.language)phrases.append(el('li',phrase));language.append(phrases);
+    activity.append(language);
+    if(stage==='practice'&&module.organiser!=='classification-board') {
+      const feedback=el('details',undefined,'cr-detail');
+      feedback.append(el('summary','Check a possible answer'),
+        el('p',chosen?.feedback||'Choose details that help your listener identify the subject. Compare your choices with the worked example.'));
+      feedback.ontoggle=()=>{if(feedback.open)reveal()};
+      activity.append(feedback);
+    }
+    if((stage==='apply'||stage==='transfer')&&module.id==='F02.2')activity.append(action('Use a word from my library',()=>show('words')));
+    if(stage==='apply'||stage==='transfer') {
+      const response=draft({});
+      const present=el('div',undefined,'cr-card');
+      const status=el('p');status.setAttribute('role','status');
+      present.append(el('h3','Share what you worked out'),
+        input('How will you share it?',response.format||'oral',value=>{response.format=value;persist()},{options:[['oral','Say it aloud'],['written','Write it down']]}),
+        input('My wording or notes for speaking',response.explanation,value=>{response.explanation=value;persist()},{multiline:true}),
+        action('Save to My Saved Work',()=>{
+          state.work.push({id:crypto.randomUUID(),moduleId:module.id,contentVersion:module.contentVersion,stage,title:module.title,
+            example:subject,draft:clone(response),date:new Date().toISOString()});
+          status.textContent=persist()?'Saved to My Saved Work.':'Saved for this visit. This browser is out of storage.';
+        },'cr-primary'),status);
+      activity.append(present);
+    }
+    panel.append(activity);
+    const actions=el('div',undefined,'cr-stage-actions');
+    const previous=action('Previous',()=>{ui.stage--;render();root.querySelector('.cr-activity h3')?.scrollIntoView({block:'nearest'})});
+    const next=action('Next',()=>{ui.stage++;render();root.querySelector('.cr-activity h3')?.scrollIntoView({block:'nearest'})},'cr-primary');
+    previous.disabled=ui.stage===0;next.disabled=ui.stage===stages.length-1;
+    actions.append(previous,next);panel.append(actions);
+  }
+  function questions(panel) {
+    panel.append(el('h2','Things I Wonder About'),el('p','Start with a question and keep it beside what you already know.'));
+    const entry={text:'',known:'',next:'',moduleId:ui.module};
+    panel.append(input('My question','',value=>entry.text=value),input('What I know so far','',value=>entry.known=value),
+      input('What I could check next','',value=>entry.next=value),
+      action('Save question',()=>{if(!entry.text.trim())return;state.questions.push({id:crypto.randomUUID(),...entry});persist();render()},'cr-primary'));
+    for(const question of state.questions) {
+      const card=el('div',undefined,'cr-card');
+      card.append(el('h3',question.text),el('p',question.known),el('p',question.next),
+        action('Investigate this',()=>{ui.question=question.id;show('investigate')}),
+        action('Open its framework',()=>openModule(question.moduleId)));
+      panel.append(card);
+    }
+  }
+  function activity(panel,role) {
+    const teach=role==='teach', item=state.questions.find(entry=>entry.id===ui.question);
+    const activityKey=['workspace',role,item?.id||'new'].join(':');
+    const response=state.drafts[activityKey]??={};
+    panel.append(el('h2',teach?'Teach Me':'Investigate'),
+      el('p',teach?'Explain something you know to a listener. Start with what they need to know.':'Choose a question. Use a framework to organise what you find.'));
+    const fields=teach?[['topic','What I want to teach'],['listener','What my listener needs to know'],['explanation','My explanation'],['repair','What I could make clearer']]
+      :[['topic','Question'],['known','What I already know'],['check','What I could check'],['explanation','What I found'],['repair','What is still uncertain']];
+    if(item&&!teach){response.topic??=item.text;response.known??=item.known;response.check??=item.next;}
+    for(const [key,label] of fields)panel.append(input(label,response[key],value=>{response[key]=value;persist()},{multiline:key!=='topic'}));
+    const status=el('p');status.setAttribute('role','status');
+    panel.append(action('Open the framework',()=>openModule(item?.moduleId||ui.module)),
+      action('Save to My Saved Work',()=>{
+        if(!response.topic?.trim()){status.textContent='Write a topic or question first.';return;}
+        const selected=modules.find(module=>module.id===(item?.moduleId||ui.module));
+        state.work.push({id:crypto.randomUUID(),moduleId:selected.id,contentVersion:selected.contentVersion,stage:role,title:response.topic,draft:clone(response),date:new Date().toISOString()});
+        status.textContent=persist()?'Saved to My Saved Work.':'Saved for this visit. This browser is out of storage.';
+      },'cr-primary'),status);
+  }
+  function saved(panel) {
+    panel.append(el('h2','My Saved Work'));
+    if(!state.work.length)panel.append(el('p','Saved activities and presentations appear here.'));
+    for(const work of [...state.work].reverse()) {
+      const card=el('details',undefined,'cr-card');
+      card.append(el('summary',work.moduleId+' · '+work.title),el('p',work.contentVersion+' · '+work.stage,'cr-caption'));
+      if(work.draft.topic)card.append(el('p',work.draft.topic));
+      if(work.draft.rule)card.append(el('p','Sorting rule: '+work.draft.rule));
+      if(work.draft.nodes) {
+        const example={topic:work.draft.topic,rule:work.draft.rule,nodes:work.draft.nodes};
+        card.append(tree(example,'model'));
+      }
+      if(work.draft.definition)card.append(el('p','Definition: '+work.draft.definition));
+      if(work.draft.target)card.append(el('p','Description of '+work.draft.target));
+      if(work.draft.entries) {
+        const current=modules.find(module=>module.id===work.moduleId);
+        const items=[...(work.draft.newItems||[]),...(current?.items||[])];
+        for(const [id,result] of Object.entries(work.draft.entries)){
+          const label=items.find(item=>item.id===id)?.text||id;
+          if(result.choice||result.reason)card.append(el('p',[label,result.choice,result.reason].filter(Boolean).join(' · ')));
+        }
+      }
+      if(work.draft.values) {
+        const current=modules.find(module=>module.id===work.moduleId);
+        const variation=current?.variations?.find(item=>item.id===work.example);
+        if(current?.contentVersion===work.contentVersion&&variation) {
+          const copy={...clone(variation),target:work.draft.target,
+            attributes:variation.attributes.map(([label],index)=>[label,work.draft.values[index]||''])};
+          card.append(attributeWeb(copy,'model'));
+        } else for(const value of work.draft.values)if(value)card.append(el('p',value));
+      }
+      if(work.draft.explanation)card.append(el('p',work.draft.explanation));
+      card.append(action('Open the framework',()=>openModule(work.moduleId)));panel.append(card);
+    }
+  }
+  function render(){
+    if(storedParticipant!==participant()){
+      storedParticipant=participant();state=retrieve();ui={view:'toolkit',module:'F02',stage:0,examples:{},wordDraft:null};storageIssue=false;
+    }
+    const shell={state,ui,modules,render,persist,openModule,useWord};
+    const title=el('h1','Communication and Reasoning Toolkit');
+    const layout=el('div',undefined,'cr-layout');
+    const sidebar=el('nav',undefined,'cr-nav');sidebar.setAttribute('aria-label','Toolkit navigation');
+    const panel=el('div',undefined,'cr-main');panel.setAttribute('role','main');
+    for(const [view,label,name] of navigation) {
+      const button=action(label,()=>show(view));button.prepend(icon(name));
+      button.setAttribute('aria-current',ui.view===view?'page':'false');sidebar.append(button);
+    }
+    const record=el('details',undefined,'cr-staff');
+    record.append(el('summary','Clinician workspace'),action('Vocabulary support',()=>show('words-clinician')),
+      action('Observations and assignments',()=>{
+        const module=modules.find(item=>item.id===ui.module);
+        const example=exampleFor(module)?.id||'triangle';
+        openClinician({source:'clinical-preview',moduleId:module.id,topicId:example,phase:[0,1,2,4,5][ui.stage],
+          modelSeen:!!state.drafts[['model-viewed',module.id,module.contentVersion,example].join(':')],lookFor:module.lookFor,
+          version:module.contentVersion});
+      }),action('Open full framework library',openToolkit));
+    sidebar.append(record);
+    if(ui.view==='toolkit')mainActivity(panel);
+    if(ui.view==='words'||ui.view==='words-clinician')window.ToolkitWords.render(shell,panel,{clinician:ui.view==='words-clinician'});
+    if(ui.view==='questions')questions(panel);
+    if(ui.view==='teach'||ui.view==='investigate')activity(panel,ui.view);
+    if(ui.view==='saved')saved(panel);
+    if(ui.view==='progress'){
+      panel.append(el('h2','My Progress'),el('p','Words saved: '+state.words.length),el('p','Questions saved: '+state.questions.length),el('p','Activities saved: '+state.work.length));
+    }
+    if(storageIssue)panel.prepend(el('p','Browser storage is full or unavailable. Recent changes are available while this page stays open.','cr-caption'));
+    layout.append(sidebar,panel);
+    root.replaceChildren(title,el('p','Review preview · use sample entries only. Work saves in this browser tab.','cr-notice'),layout);
+  }
+  return {render,reset(){state=retrieve();ui={view:'toolkit',module:'F02',stage:0,examples:{},wordDraft:null};}};
+};
 </script><script>/* Generic UI; participant data comes only from the selected repository adapter. */
 (function(){
 'use strict';
 const C=window.TOOLKIT_CONTENT, $=id=>document.getElementById(id);
-const stages=['Recognise','Watch a model','Try together','Present','Use independently','Transfer and reflect'];
+const teaching=window.ToolkitTeaching;
+const stages=teaching.stages.map(stage=>stage[0]);
 const S={framework:'F02',module:'F02.2',participant:'demo-01',mode:'organiser',stage:0,assignments:[],attempts:[],pending:null,dirty:false,cloud:false,adapter:null,generation:0,busy:false,knowledgeRevealed:false,modelViewed:false};
 const demoKey='wk-toolkit-synthetic-v2';
+let f02Science, f02Observation, clinicalWorkspace;
 function n(tag,text){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;return e}
 function option(value,text){const e=n('option',text);e.value=value;return e}
 function msg(text){$('status').textContent=text}
 function framework(){return C.frameworks.find(f=>f.id===S.framework)}
 function mod(){return C.modules.find(m=>m.id===S.module)||{id:S.framework,parentId:S.framework,version:framework().version,title:framework().title,purpose:framework().purpose,prompts:framework().steps.map((s,i)=>['step-'+i,s,'Use a specific example and explain your thinking.']),model:framework().example,practice:'Use a new example. Explain it to someone who does not know the topic.'}}
 const ownContext={id:'own-example',presented:'Use a story, clip, question or activity you already work with. Discuss it aloud or refer to it outside this page.',source:'Your material provides the example. The toolkit provides the prompts.',clarify:'“What background would help me understand this?”'};
-function context(){return $('context').value===ownContext.id?ownContext:C.contexts.find(c=>c.id===$('context').value)||C.contexts[0]}
+function contexts(){return [ownContext,...teaching.packs.filter(pack=>pack.module===mod().id),...C.contexts];}
+function context(){return contexts().find(c=>c.id===$('context').value)||C.contexts[0];}
+function setContexts(preferred=$('context').value||C.contexts[0].id){
+ const options=contexts();
+ $('context').replaceChildren(...options.map(c=>option(c.id,c===ownContext?'Use my own material':c.domain+' · '+c.title)));
+ $('context').value=options.some(c=>c.id===preferred)?preferred:C.contexts[0].id;
+ S.lastContext=$('context').value;
+}
+function syncStage(){
+ const [name,title,action,prompts]=teaching.stages[S.stage];
+ const c=context(),m=mod();
+ $('stageTitle').textContent=title;
+ $('stageFocus').textContent=c.focus||m.purpose;
+ $('stageHelp').textContent=action;
+ $('stageSteps').replaceChildren(...(c.prompts?.[S.stage]||prompts).map(prompt=>n('li',prompt)));
+ $('example').textContent=c.model||m.model;
+ const visible=!!S.showModel||S.stage===1;
+ $('example').hidden=!visible;
+ if(visible)S.modelViewed=true;
+ $('captureStage').textContent='Current teaching stage: '+name+'.';
+ $('stages').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',S.stage===i));
+}
+
 function assignment(){return S.assignments.find(a=>a.participant_id===S.participant&&a.module_id===mod().id&&a.content_version===mod().version)}
 function persistDemo(){if(!S.cloud){try{sessionStorage.setItem(demoKey,JSON.stringify({assignments:S.assignments,attempts:S.attempts}));return true}catch{msg('Browser storage is unavailable. Sample entries remain in this tab only.');return false}}}
 function restoreDemo(){try{const v=JSON.parse(sessionStorage.getItem(demoKey)||'{}');S.assignments=Array.isArray(v.assignments)?v.assignments.filter(a=>a.participant_id?.startsWith('demo-')):[];S.attempts=Array.isArray(v.attempts)?v.attempts.filter(a=>a.synthetic===true):[]}catch{S.assignments=[];S.attempts=[]}}
 function confirmLeave(){return !S.dirty&&!S.pending&&!S.wonderDirty||confirm('There is an unsaved response. Discard it and change selection?')}
-function clearDraft(){S.wonderDirty=false;$('wonderQuestion').value='';S.wonderId=null;S.continuationId=null;S.stage=0;S.dirty=false;S.pending=null;S.knowledgeRevealed=false;S.modelViewed=false;$('observation').reset();$('sessionDate').value=new Intl.DateTimeFormat('en-CA',{timeZone:'Australia/Perth'}).format(new Date());$('responseForm').replaceChildren();$('retry').hidden=true;$('save').disabled=false;setBusy(false)}
+function clearDraft(){S.wonderDirty=false;$('wonderQuestion').value='';S.wonderId=null;S.continuationId=null;S.stage=0;S.dirty=false;S.pending=null;S.knowledgeRevealed=false;S.modelViewed=false;S.showModel=false;$('observation').reset();$('sessionDate').value=new Intl.DateTimeFormat('en-CA',{timeZone:'Australia/Perth'}).format(new Date());$('responseForm').replaceChildren();$('retry').hidden=true;$('save').disabled=false;setBusy(false)}
 function setBusy(b){S.busy=b;document.querySelectorAll('[data-lock]').forEach(e=>e.disabled=b);document.querySelectorAll('#responseForm button,#responseForm input,#responseForm textarea,#responseForm select,#observation input,#observation select,#observation textarea,#wonderQuestion').forEach(e=>e.disabled=b||!!S.pending);$('save').disabled=b||!assignment()||!!S.pending;$('retry').disabled=b;$('assign').disabled=b||S.mode==='enjoy'||!!assignment();}
 function supportSummary(d){const a=d.support;return d.performance+'; visual '+a.visual+'; verbal '+a.verbal+'; specific '+a.specific+'; models '+a.modelling}
-function measureSummary(d){const m=d.measures;if(!m)return 'Operational measure not recorded';const title=C.targets.find(t=>t[0]===m.target)?.[1]||'Not assessed';return title+' · '+(m.accuracy?m.accuracy.successful+'/'+m.accuracy.applicable+' opportunities':'accuracy not assessed')+' · '+m.complexity+' · '+m.familiarity;}
-function render(){const f=framework(),m=mod();$('title').textContent=m.title;$('ref').textContent=m.id+' · v'+m.version+' · '+f.id+' '+f.title;$('purpose').textContent=m.purpose;
+function measureSummary(d){const m=d.measures;if(!m)return 'No skill observation recorded';const title=C.targets.find(t=>t[0]===m.target)?.[1]||'Not assessed';return title+' · '+(m.accuracy?m.accuracy.successful+'/'+m.accuracy.applicable+' opportunities':'accuracy not assessed')+' · '+m.complexity+' · '+m.familiarity;}
+function render(preferredContext){const f=framework(),m=mod();setContexts(preferredContext);$('title').textContent=m.title;$('ref').textContent=m.id+' · v'+m.version+' · '+f.id+' '+f.title;$('purpose').textContent=m.purpose;
  $('library').replaceChildren(...C.frameworks.map(x=>{const b=n('button',x.id+' · '+x.title);b.type='button';b.dataset.lock='';b.setAttribute('aria-pressed',x.id===f.id);b.onclick=()=>{if(S.busy||!confirmLeave())return;clearDraft();S.framework=x.id;S.module=x.modules[0]||x.id;render()};return b}));
  $('module').replaceChildren(option(f.id,'Core reference'),...C.modules.filter(x=>x.parentId===f.id).map(x=>option(x.id,x.id+' · '+x.title)));$('module').value=S.module;
- $('steps').replaceChildren(...m.prompts.map(p=>n('li',p[1])));$('practice').textContent=m.practice;$('example').textContent=m.model;$('example').hidden=true;
- $('model').textContent='Show worked model (changes task conditions)';
- $('stages').replaceChildren(...stages.map((t,i)=>{const b=n('button',t);b.type='button';b.className='secondary';b.setAttribute('aria-pressed',S.stage===i);b.onclick=()=>{if(S.busy)return;S.stage=i;if(i===1){S.modelViewed=true;$('example').hidden=false}document.querySelectorAll('#stages button').forEach((x,j)=>x.setAttribute('aria-pressed',j===i));$('stageHelp').textContent=stageHelp(i);S.dirty=true};return b}));$('stageHelp').textContent=stageHelp(S.stage);
+ $('steps').replaceChildren(...m.prompts.map(p=>n('li',p[1])));$('practice').textContent=m.practice;
+ $('model').textContent='Show a sample answer';
+ $('stages').replaceChildren(...stages.map((title,i)=>{const b=n('button',title);b.type='button';b.className='secondary';b.dataset.lock='';b.onclick=()=>{if(S.busy||S.pending)return;S.stage=i;S.showModel=false;syncStage();if(i===1)S.dirty=true};return b}));
  $('assignment').textContent=assignment()?'Assigned version: '+m.id+' v'+m.version:'Assign this module version before recording.';$('assign').disabled=!!assignment();$('save').disabled=!assignment();
  $('belonging').hidden=!S.framework.startsWith('F09');$('flow').hidden=S.framework!=='F09';renderActivity();renderHistory();
 }
-function stageHelp(i){return ['Recognise what the situation asks you to understand or explain.','Observe a think-aloud model; this is teaching, not an uncued probe.','Build an answer together; record the support actually given.','Present the answer to another person, not just to the organiser.','Try a different example; record independent reference use separately.','Try a new setting and consider what helped.'][i]}
+
 function field(id,label,help){const box=n('div');box.className='organiser-card';const l=n('label',label);l.htmlFor='r-'+id;const t=n('textarea');t.id='r-'+id;t.rows=3;t.maxLength=2000;t.dataset.response=id;t.setAttribute('aria-describedby','help-'+id);const h=n('p',help);h.id='help-'+id;h.className='help';box.append(l,h,t);return box}
-function renderActivity(){const m=mod(),c=context();const own=c===ownContext;$('exampleLabel').textContent=own?'Your own example':'Ready-made example';$('revealBackground').hidden=own;$('revealMeaning').hidden=own;$('stimulus').textContent=c.presented;$('source').textContent=c.source;$('background').textContent=c.knowledge||'';$('background').hidden=true;$('meaning').textContent=c.meaning||'';$('meaning').hidden=true;
+function renderActivity(){const m=mod(),c=context();const own=c===ownContext;$('exampleLabel').textContent=own?'Your own example':c.title||'Ready-made example';$('revealBackground').hidden=!c.knowledge;$('revealMeaning').hidden=!c.meaning;const link=$('exampleSource');link.hidden=!c.link;if(c.link){link.textContent=c.link[0];link.href=c.link[1]}else{link.textContent='';link.removeAttribute('href')}syncStage();$('stimulus').textContent=c.presented;$('source').textContent=c.source;$('background').textContent=c.knowledge||'';$('background').hidden=true;$('meaning').textContent=c.meaning||'';$('meaning').hidden=true;
  $('modeHelp').textContent=S.mode==='teach-me'?'Teach Me: you are the expert. Choose something the listener does not know. Establish what they know, explain the missing context and connection, then invite them to tell you what they understood. You may type or explain aloud; the clinician records only the relevant response.':'Use the panels to organise your thinking, then explain it to a listener.';
  $('modeHelp').textContent+=' '+(m.activity||'');
  let fields=(S.mode==='investigate'?C.investigate.map(([id,title,help,refs])=>field(id,title,help+' Frameworks: '+refs)):m.prompts.map(p=>field(...p)));
@@ -1225,12 +2816,12 @@ function renderActivity(){const m=mod(),c=context();const own=c===ownContext;$('
  if(m.id==='F04.3'&&S.mode!=='investigate')for(const kind of ['purpose','effect']){const box=fields.find(x=>x.querySelector('[data-response="'+kind+'"]'));const l=n('label',kind==='purpose'?'Evidence for intention':'Evidence for effect');l.htmlFor='r-'+kind+'-basis';const s=n('select');s.id=l.htmlFor;s.dataset.response=kind+'-basis';s.append(option('unknown','Unknown / not established'),option('observed','Observed'),option('reported','Reported by the person / source'),option('inferred','Inferred / possible'));box.append(l,s);}
  if(m.cards&&S.mode!=='investigate'){const box=n('div');box.className='classification';box.append(n('h3','Apply the working definition'),n('p','A triangle is a closed, flat shape with exactly three straight sides. Decide before revealing feedback.'));
  m.cards.forEach(([text,answer,why],i)=>{const card=field('card-'+i+'-why',text,'Explain which defining characteristic supports your decision.');const l=n('label','Classification');l.htmlFor='r-card-'+i;const select=n('select');select.id=l.htmlFor;select.dataset.response='card-'+i;select.append(option('','Choose…'),option('example','Example'),option('non-example','Non-example'),option('borderline','Borderline / insufficient information'));card.prepend(l,select);const b=n('button','Reveal feedback');b.type='button';b.className='secondary';const feedback=n('p');b.onclick=()=>{feedback.textContent=answer+': '+why;S.modelViewed=true;S.dirty=true};card.append(b,feedback);box.append(card)});fields.push(box);}
- if(S.framework==='F07'&&S.mode==='organiser')fields=[window.ToolkitUpdate03.matrix(n,field,C)];
+ if(S.framework==='F07'&&S.mode==='organiser')fields=[window.ToolkitUpdate03.matrix(n,field,C,c.id==='english-audience'?['Audience','Language']:[])];
  if(m.relational&&S.mode!=='investigate'){const box=n('details');box.className='classification';box.id='relational';box.append(n('summary','Explain why things fit, match or work together'));const examples=n('details');examples.append(n('summary','Show worked examples (changes task conditions)'));examples.querySelector('summary').onclick=()=>{if(!examples.open){S.modelViewed=true;S.dirty=true}};C.relationalExamples.forEach(([kind,text])=>examples.append(n('p',kind+': '+text)));box.append(examples);m.relational.forEach(([id,title,help])=>box.append(field('relational-'+id,title,help)));fields.push(box);}
  if(S.framework==='F09'){const box=n('details');box.className='classification';box.id='humour';box.append(n('summary','Explore humour and shared knowledge'));C.humourPrompts.forEach(([id,title,help])=>box.append(field('humour-'+id,title,help)));fields.push(box);}
  const enjoyment=S.mode==='enjoy';$('assign').disabled=enjoyment||!!assignment();$('assignment').textContent=enjoyment?'Enjoy and share needs no assignment.':assignment()?'Assigned version: '+m.id+' v'+m.version:'Assign this module version before recording.';window.ToolkitPilot.reset(m.id);$('capture').hidden=enjoyment;$('review').hidden=enjoyment;$('wonders').hidden=enjoyment;
  if(enjoyment){$('modeHelp').textContent='Enjoy and share: choose your own example, explore a surprise or simply enjoy the interaction. No scores or responses are saved in this mode. You can decline, change the topic or ask for context. Shared knowledge is one pathway to connection, never a requirement for acceptance.';fields=[field('topic','Something I would like to share','A joke, reference, surprising event or everyday moment. These notes are temporary and are not saved.'),...C.humourPrompts.map(([id,title,help])=>field('humour-'+id,title,help))];}
- fields.push(field('clarification','Uncertainty and respectful clarification','Try: '+c.clarify+' You may ask, check an appropriate source, choose another topic, or leave uncertainty unresolved.'));
+ const questions=n('details');questions.className='classification';questions.append(n('summary','Need a bit more information?'),field('clarification','A question I could ask','Use this if a detail is missing and it would change your answer. Try '+c.clarify));fields.push(questions);
  $('responseForm').replaceChildren(...fields);$('responseForm').className='organiser';
  $('ratings').replaceChildren(...C.rubric.map(r=>{const box=n('div');const l=n('label',r.title);l.htmlFor='rating-'+r.id;const select=n('select');select.id=l.htmlFor;select.dataset.rating=r.id;select.append(option('','Not observed / not applicable'),...r.anchors.map((a,i)=>option(String(i),i+' — '+a)));box.append(l,select);return box}));
 }
@@ -1242,7 +2833,8 @@ function collect(){if(S.mode==='enjoy')throw Error('Enjoy and share does not sav
  if($('phase').value==='first'&&(S.modelViewed||S.knowledgeRevealed||S.stage===1||S.stage===2||performance==='supported'||support.verbal+support.specific+support.modelling>0||support.visual==='prompted'))throw Error('Teaching or clinician support changes the conditions. Use a teaching or transfer response rather than an uncued first response.');
  const pilot=window.ToolkitPilot.collect(m.id,{phase:$('phase').value,performance,visual:support.visual,prompted:support.visual==='prompted'||support.verbal+support.specific+support.modelling>0,teachingRevealed:S.modelViewed||S.knowledgeRevealed||[1,2].includes(S.stage)});
  if(!pilot&&S.framework==='F07'&&S.mode==='organiser'&&!document.querySelector('[data-response="comparison-dimensions"]'))throw Error('Select dimensions and build the comparison matrix first.');
- const responses=Object.fromEntries([...document.querySelectorAll('[data-response]')].map(e=>[e.dataset.response,e.value.trim()]));if(!pilot&&!Object.entries(responses).some(([key,value])=>value&&!(key==='comparison-dimensions'||key==='comparison-format'||(key.endsWith('-basis')&&value==='unknown'))))throw Error('Record at least one response or observation before saving.');
+ const f02Note=f02Observation&&document.body.dataset.f02View==='clinician';
+ const responses=f02Note?{observation:$('qualityNotes').value.trim()}:Object.fromEntries([...document.querySelectorAll('[data-response]')].map(e=>[e.dataset.response,e.value.trim()]));if(!pilot&&!Object.entries(responses).some(([key,value])=>value&&!(key==='comparison-dimensions'||key==='comparison-format'||(key.endsWith('-basis')&&value==='unknown'))))throw Error('Record at least one response or observation before saving.');
  const ratings=Object.fromEntries([...document.querySelectorAll('[data-rating]')].map(e=>[e.dataset.rating,e.value===''?null:Number(e.value)]));
  const target=$('target').value,success=$('accuracy').value,total=$('opportunities').value;
  let accuracy=null;
@@ -1251,10 +2843,10 @@ function collect(){if(S.mode==='enjoy')throw Error('Enjoy and share does not sav
  const prior=$('firstResponse').value||null;
  if(prior&&$('phase').value==='first')throw Error('A first response cannot link to another first response.');
  if(prior&&!S.attempts.some(r=>r.id===prior&&r.assignment_id===a.id))throw Error('The linked first response must belong to this assignment.');
- return {id:crypto.randomUUID(),participant_id:S.participant,assignment_id:a.id,synthetic:!S.cloud,payload:{schemaVersion:2,entryType:'response',activityVersion:C.activityVersion,measures,...(pilot?{pilot}:{}),wonderId:S.wonderId||null,continuationOf:S.continuationId||null,frameworkId:S.framework,moduleId:m.id,contentVersion:m.version,rubricVersion:C.rubricVersion,contextId:context().id,contextVersion:'0.1.0',mode:S.mode,stage:stages[S.stage],sessionDate:$('sessionDate').value,phase:$('phase').value,firstResponseId:prior,performance,support,selection:$('selection').value,participation:$('engagement').value,backgroundRevealed:S.knowledgeRevealed,modelViewed:S.modelViewed,responses,ratings},created_at:new Date().toISOString()};
+ return {id:crypto.randomUUID(),participant_id:S.participant,assignment_id:a.id,synthetic:!S.cloud,payload:{schemaVersion:2,entryType:'response',activityVersion:C.activityVersion,measures,...(pilot?{pilot}:{}),wonderId:S.wonderId||null,continuationOf:S.continuationId||null,frameworkId:S.framework,moduleId:m.id,contentVersion:m.version,rubricVersion:C.rubricVersion,contextId:f02Note?(f02Observation.source||'f02')+'-'+f02Observation.topicId:context().id,contextVersion:f02Note?(f02Observation.version||'1.0.0'):(context().focus?'1.0.0':'0.1.0'),mode:S.mode,stage:stages[S.stage],sessionDate:$('sessionDate').value,phase:$('phase').value,firstResponseId:prior,performance,support,selection:$('selection').value,participation:$('engagement').value,backgroundRevealed:S.knowledgeRevealed,modelViewed:S.modelViewed,responses,ratings},created_at:new Date().toISOString()};
 }
 async function savePending(){if(S.busy||!S.pending)return;setBusy(true);const row=S.pending,ticket=S.generation;try{const saved=S.cloud?await S.adapter.saveAttempt(row):row;if(ticket!==S.generation)return;if(!S.attempts.some(a=>a.id===saved.id))S.attempts.push(saved);S.pending=null;S.dirty=false;if(saved.payload.entryType==='wonder'){S.wonderDirty=false;$('wonderQuestion').value='';}const stored=persistDemo();msg(S.cloud?'Saved to authorised participant record and read back.':stored?'Saved synthetic response in this browser tab session.':'Saved in memory only; browser storage is unavailable.');$('retry').hidden=true;renderHistory();}catch(e){if(ticket===S.generation){msg('Not confirmed saved. Your response remains here. '+e.message);$('retry').hidden=false;}}finally{if(ticket===S.generation)setBusy(false)}}
-function renderHistory(){renderWonders();const a=assignment();$('firstResponse').replaceChildren(option('','No linked first response'),...S.attempts.filter(r=>r.assignment_id===a?.id&&r.payload.phase==='first').map(r=>option(r.id,r.payload.sessionDate+' · '+r.payload.contextId)));
+function renderHistory(){renderWonders();if(f02Observation&&document.body.dataset.f02View==='clinician')$('assignF02').hidden=!!assignment();const a=assignment();$('firstResponse').replaceChildren(option('','No linked first response'),...S.attempts.filter(r=>r.assignment_id===a?.id&&r.payload.phase==='first').map(r=>option(r.id,r.payload.sessionDate+' · '+r.payload.contextId)));
  const rows=S.attempts.filter(r=>r.participant_id===S.participant&&r.payload.moduleId===mod().id&&r.payload.entryType!=='wonder').sort((x,y)=>x.created_at.localeCompare(y.created_at));$('summary').textContent=rows.length+' saved responses for '+mod().id+'. Versions and support conditions remain separate; no automatic mastery judgement.';
  $('history').replaceChildren(...rows.map(r=>{const tr=n('tr');const d=r.payload;[d.sessionDate,d.contentVersion,d.mode,d.contextId,d.phase,supportSummary(d),C.rubric.map(x=>x.title+': '+(d.ratings[x.id]??'not observed')).join('; ')].forEach(v=>tr.append(n('td',v)));const td=n('td'),b=n('button','View response');b.type='button';b.className='secondary';b.onclick=()=>{$('savedText').textContent=JSON.stringify(d,null,2);$('savedDialog').showModal()};td.append(b);tr.append(td);return tr}));
  $('history').querySelectorAll('tr').forEach((tr,i)=>{tr.children[6].prepend(n('p',measureSummary(rows[i].payload)));if(rows[i].payload.mode==='investigate'){const b=n('button','Continue investigation');b.onclick=()=>resumeInvestigation(rows[i]);tr.lastChild.append(b)}});
@@ -1273,32 +2865,99 @@ async function saveWonder(){if(S.busy||S.pending)return;if(S.dirty)return msg('S
  S.pending={id:crypto.randomUUID(),participant_id:S.participant,assignment_id:a.id,synthetic:!S.cloud,created_at:new Date().toISOString(),payload:{schemaVersion:2,entryType:'wonder',activityVersion:C.activityVersion,frameworkId:S.framework,moduleId:m.id,contentVersion:m.version,rubricVersion:C.rubricVersion,mode:'investigate',contextId:'own-question',contextVersion:'0.1.0',stage:'Recognise',sessionDate:new Intl.DateTimeFormat('en-CA',{timeZone:'Australia/Perth'}).format(new Date()),phase:'transfer',firstResponseId:null,performance:'not-observed',support:{visual:'not-observed',verbal:0,specific:0,modelling:0},selection:'not-observed',participation:'not-observed',backgroundRevealed:false,modelViewed:false,responses:{question},ratings:{context:null,specificity:null,structure:null,listener:null}}};
  await savePending();if(!S.pending){$('wonderQuestion').value='';S.wonderDirty=false;}
 }
-function resumeInvestigation(row){if(S.busy||!confirmLeave())return;clearDraft();const d=row.payload;S.framework=d.frameworkId;S.module=d.moduleId;S.mode='investigate';S.continuationId=row.id;S.wonderId=d.wonderId||null;$('mode').value='investigate';if(d.contextId===ownContext.id||C.contexts.some(x=>x.id===d.contextId))$('context').value=d.contextId;render();for(const e of document.querySelectorAll('[data-response]'))e.value=d.responses[e.dataset.response]||'';$('phase').value='teaching';S.dirty=true;msg('Continuing in a new response. Earlier work is unchanged; record fresh observations and support.');}
+function resumeInvestigation(row){if(S.busy||!confirmLeave())return;clearDraft();const d=row.payload;S.framework=d.frameworkId;S.module=d.moduleId;S.mode='investigate';S.continuationId=row.id;S.wonderId=d.wonderId||null;$('mode').value='investigate';render(d.contextId);for(const e of document.querySelectorAll('[data-response]'))e.value=d.responses[e.dataset.response]||'';$('phase').value='teaching';S.dirty=true;msg('Continuing in a new response. Earlier work is unchanged; record fresh observations and support.');}
 function download(text,type,name){const url=URL.createObjectURL(new Blob([text],{type}));const a=n('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
 function csvExport(){const m=mod(),q=t=>'"'+t.replaceAll('"','""')+'"';download('module_id,content_version,title,purpose,organiser,example\r\n'+[m.id,m.version,m.title,m.purpose,m.prompts.map(x=>x[1]).join(' | '),m.model].map(q).join(','),'text/csv;charset=utf-8','generic-'+m.id+'-'+m.version+'.csv')}
  $('target').replaceChildren(option('','Not assessed'),...C.targets.map(t=>option(t[0],t[1]+' — '+t[2])));
  $('saveWonder').onclick=saveWonder;$('wonderQuestion').oninput=()=>{S.wonderDirty=true};
- $('context').replaceChildren(...C.contexts.map(c=>option(c.id,c.domain+' · '+c.title)),option(ownContext.id,'Use my own material'));S.lastContext=$('context').value;
+
  $('sessionDate').value=new Intl.DateTimeFormat('en-CA',{timeZone:'Australia/Perth'}).format(new Date());
  $('module').onchange=e=>{if(S.busy||!confirmLeave()){e.target.value=S.module;return}clearDraft();S.module=e.target.value;render()};
- $('context').onchange=()=>{if(S.busy)return;if(S.dirty&&!confirmLeave()){ $('context').value=S.lastContext||'film';return;}S.lastContext=$('context').value;clearDraft();renderActivity()};
+ $('context').onchange=()=>{if(S.busy)return;if(!confirmLeave()){ $('context').value=S.lastContext||'film';return;}S.lastContext=$('context').value;clearDraft();renderActivity()};
  $('mode').onchange=e=>{if(S.busy||!confirmLeave()){e.target.value=S.mode;return}clearDraft();S.mode=e.target.value;renderActivity()};
  $('participant').onchange=async e=>{if(S.busy||!confirmLeave()){e.target.value=S.participant;return}clearDraft();S.participant=e.target.value;if(S.cloud)await loadParticipant();else render()};
  $('assign').onclick=async()=>{if(S.busy||S.mode==='enjoy'||assignment())return;setBusy(true);try{const m=mod();let a={id:crypto.randomUUID(),participant_id:S.participant,framework_id:S.framework,module_id:m.id,content_version:m.version,rubric_version:C.rubricVersion};if(S.cloud)a=await S.adapter.assign(a);S.assignments.push(a);persistDemo();$('assignment').textContent='Assigned version: '+m.id+' v'+m.version;renderHistory();msg('Module version assigned.')}catch(e){msg('Assignment not saved. '+e.message)}finally{setBusy(false)}};
  $('save').onclick=async()=>{if(S.busy||S.pending)return;try{S.pending=collect();await savePending()}catch(e){msg(e.message)}};$('retry').onclick=savePending;
  $('newResponse').onclick=()=>{if(S.busy||!confirmLeave())return;clearDraft();renderActivity();msg('New response ready. Keep first and supported responses separate.')};
- $('model').onclick=()=>{S.modelViewed=true;S.dirty=true;$('example').hidden=false};
+ $('model').onclick=()=>{if(S.pending)return;S.showModel=true;S.dirty=true;syncStage()};
  $('revealBackground').onclick=()=>{S.knowledgeRevealed=true;S.dirty=true;$('background').hidden=false};
  $('revealMeaning').onclick=()=>{S.modelViewed=true;S.dirty=true;$('meaning').hidden=false};
  $('responseForm').oninput=()=>{S.dirty=true};$('observation').oninput=()=>{S.dirty=true};
  $('canva').onclick=csvExport;$('print').onclick=()=>window.print();$('closeSaved').onclick=()=>{$('savedDialog').close();$('savedText').textContent=''};
- $('reset').onclick=()=>{if(S.cloud||S.busy||!confirm('Clear all fictional responses and assignments in this tab?'))return;sessionStorage.removeItem(demoKey);S.assignments=[];S.attempts=[];clearDraft();render();msg('Synthetic records cleared.')};
+ $('reset').onclick=()=>{if(S.cloud||S.busy||!confirm('Clear all fictional responses and assignments in this tab?'))return;sessionStorage.removeItem(demoKey);for(const id of ['demo-01','demo-02']){sessionStorage.removeItem('wk-f02-science-v1-'+id);sessionStorage.removeItem('wk-clinical-preview-v1-'+id)}S.assignments=[];S.attempts=[];clearDraft();render();msg('Synthetic records cleared.')};
  $('export').onclick=()=>{if(S.cloud)return;download(JSON.stringify({schemaVersion:2,synthetic:true,assignments:S.assignments.filter(a=>a.participant_id===S.participant),attempts:S.attempts.filter(a=>a.participant_id===S.participant)},null,2),'application/json','synthetic-toolkit-responses.json')};
  $('cloud').onclick=enterCloud;$('leaveCloud').onclick=()=>exitCloud();
  window.addEventListener('beforeunload',e=>{if(S.dirty||S.pending||S.wonderDirty){e.preventDefault();e.returnValue='Unsaved response'}});
  window.ToolkitPilot.bind();
  $('exportPilot').onclick=()=>{if(S.cloud)return;download(window.ToolkitPilot.csv(S.attempts.filter(a=>a.synthetic===true&&a.participant_id===S.participant)),'text/csv;charset=utf-8','synthetic-toolkit-pilot.csv')};
  restoreDemo();render();
+
+function showF02(){
+ if(S.cloud){msg('Close participant records before opening the demo tree.');return;}
+ if(S.busy||!confirmLeave())return;
+ if(document.body.dataset.f02View!=='clinician')f02Science.reset();
+ clearDraft();
+ $('clinicalWorkspace').hidden=true;
+ document.body.dataset.f02View='activity';
+ $('f02RecordNav').hidden=true;
+ $('f02Workspace').hidden=false;
+ f02Science.render();
+ window.scrollTo(0,0);
+}
+function showFullToolkit(){
+ if(S.busy||!confirmLeave())return;
+ clearDraft();
+ delete document.body.dataset.f02View;
+ $('clinicalWorkspace').hidden=true;
+ $('f02Workspace').hidden=true;
+ $('f02RecordNav').hidden=true;
+ f02Observation=null;
+ if(location.hash!=='#classic')history.replaceState(null,'','#classic');
+ render();
+ window.scrollTo(0,0);
+}
+function showF02Clinician(activity){
+ clearDraft();
+ f02Observation=activity;
+ S.module=activity.moduleId||'F02';
+ S.framework=S.module.split('.')[0];
+ S.mode='organiser';
+ $('mode').value=S.mode;
+ document.body.dataset.f02View='clinician';
+ $('clinicalWorkspace').hidden=true;
+ $('f02Workspace').hidden=true;
+ $('f02RecordNav').hidden=false;
+ render();
+ S.stage=activity.source==='clinical-preview'?activity.phase:[0,1,2,3][activity.phase];
+ syncStage();
+ S.modelViewed=activity.modelSeen;
+ $('phase').value='teaching';
+ $('presentation').value='oral';
+ $('backF02').textContent=activity.source==='clinical-preview'?'Back to teaching workspace':'Back to the tree';
+ $('assignF02').textContent='Assign '+S.module+' for recording';
+ $('f02RecordSkill').textContent='Skill to listen for: '+(activity.lookFor||'Uses a sorting rule to place an example and explain why it belongs.')+(activity.usedHelp?' The learner opened the practice clue.':'');
+ window.scrollTo(0,0);
+}
+f02Science=window.mountF02Science({root:$('f02Workspace'),participant:()=>S.participant,openClinician:showF02Clinician,openToolkit:showFullToolkit});
+ $('openF02').onclick=showF02;
+ $('backF02').onclick=()=>f02Observation?.source==='clinical-preview'?showClinicalWorkspace():showF02();
+ $('assignF02').onclick=()=>$('assign').click();
+ function showClinicalWorkspace(){
+   if(S.cloud){msg('Close participant records before opening the sample teaching workspace.');return;}
+   if(S.busy||!confirmLeave())return;
+   clearDraft();
+   document.body.dataset.f02View='clinical-preview';
+   $('f02Workspace').hidden=true;
+   $('f02RecordNav').hidden=true;
+   $('clinicalWorkspace').hidden=false;
+   clinicalWorkspace.render();
+   if(location.hash!=='#workspace')history.replaceState(null,'','#workspace');
+   window.scrollTo(0,0);
+ }
+ clinicalWorkspace=window.mountClinicalWorkspace({root:$('clinicalWorkspace'),participant:()=>S.participant,openClinician:showF02Clinician,openToolkit:showFullToolkit});
+ $('openClinicalWorkspace').onclick=showClinicalWorkspace;
+ if(location.hash==='#f02')showF02();
+ else if(location.hash!=='#classic')showClinicalWorkspace();
 })();
 
 </script></body></html>

@@ -1,0 +1,329 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Communication and Reasoning Toolkit clinical content, version 1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "modules"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "modules": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/module"
+      }
+    }
+  },
+  "$defs": {
+    "text": {
+      "type": "string",
+      "minLength": 1
+    },
+    "key": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$"
+    },
+    "texts": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/text"
+      }
+    },
+    "module": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "contentVersion",
+        "reviewStatus",
+        "title",
+        "purpose",
+        "organiser",
+        "lookFor",
+        "language",
+        "lessons"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^F(0[1-9]|1[0-2])(\\.[1-9][0-9]*)?$"
+        },
+        "contentVersion": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(-[a-z0-9.-]+)?$"
+        },
+        "reviewStatus": {
+          "enum": [
+            "draft",
+            "reviewed"
+          ]
+        },
+        "title": {
+          "$ref": "#/$defs/text"
+        },
+        "purpose": {
+          "$ref": "#/$defs/text"
+        },
+        "lookFor": {
+          "$ref": "#/$defs/text"
+        },
+        "organiser": {
+          "enum": [
+            "semantic-hierarchy",
+            "classification-board",
+            "attribute-web"
+          ]
+        },
+        "language": {
+          "$ref": "#/$defs/texts"
+        },
+        "lessons": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "learn",
+            "model",
+            "practice",
+            "apply",
+            "transfer"
+          ],
+          "properties": {
+            "learn": {
+              "$ref": "#/$defs/text"
+            },
+            "model": {
+              "$ref": "#/$defs/text"
+            },
+            "practice": {
+              "$ref": "#/$defs/text"
+            },
+            "apply": {
+              "$ref": "#/$defs/text"
+            },
+            "transfer": {
+              "$ref": "#/$defs/text"
+            }
+          }
+        },
+        "examples": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/tree"
+          }
+        },
+        "definition": {
+          "$ref": "#/$defs/text"
+        },
+        "characteristics": {
+          "$ref": "#/$defs/texts"
+        },
+        "items": {
+          "type": "array",
+          "minItems": 3,
+          "items": {
+            "$ref": "#/$defs/classificationItem"
+          }
+        },
+        "variations": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/variation"
+          }
+        }
+      },
+      "oneOf": [
+        {
+          "properties": {
+            "organiser": {
+              "const": "semantic-hierarchy"
+            }
+          },
+          "required": [
+            "examples"
+          ]
+        },
+        {
+          "properties": {
+            "organiser": {
+              "const": "classification-board"
+            }
+          },
+          "required": [
+            "definition",
+            "characteristics",
+            "items"
+          ]
+        },
+        {
+          "properties": {
+            "organiser": {
+              "const": "attribute-web"
+            }
+          },
+          "required": [
+            "variations"
+          ]
+        }
+      ]
+    },
+    "tree": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "topic",
+        "rule",
+        "nodes",
+        "practiceOmit",
+        "feedback"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/key"
+        },
+        "topic": {
+          "$ref": "#/$defs/text"
+        },
+        "rule": {
+          "$ref": "#/$defs/text"
+        },
+        "feedback": {
+          "$ref": "#/$defs/text"
+        },
+        "nodes": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/node"
+          }
+        },
+        "practiceOmit": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/key"
+          },
+          "uniqueItems": true
+        },
+        "model": {
+          "$ref": "#/$defs/text"
+        }
+      }
+    },
+    "node": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "label",
+        "kind",
+        "parent"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/key"
+        },
+        "label": {
+          "$ref": "#/$defs/text"
+        },
+        "kind": {
+          "enum": [
+            "category",
+            "subcategory",
+            "example"
+          ]
+        },
+        "parent": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/key"
+            }
+          ]
+        }
+      }
+    },
+    "classificationItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "text",
+        "answer",
+        "reason",
+        "set"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/key"
+        },
+        "text": {
+          "$ref": "#/$defs/text"
+        },
+        "reason": {
+          "$ref": "#/$defs/text"
+        },
+        "answer": {
+          "enum": [
+            "examples",
+            "non-examples",
+            "uncertain"
+          ]
+        },
+        "set": {
+          "enum": [
+            "model",
+            "practice",
+            "apply"
+          ]
+        }
+      }
+    },
+    "variation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "target",
+        "attributes"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/key"
+        },
+        "name": {
+          "$ref": "#/$defs/text"
+        },
+        "target": {
+          "$ref": "#/$defs/text"
+        },
+        "attributes": {
+          "type": "array",
+          "minItems": 8,
+          "maxItems": 8,
+          "items": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "$ref": "#/$defs/text"
+            }
+          }
+        },
+        "model": {
+          "$ref": "#/$defs/text"
+        }
+      }
+    }
+  }
+}

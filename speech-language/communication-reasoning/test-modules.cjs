@@ -4,7 +4,7 @@ const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
 test('expanded modules, Teach Me, saved responses, independent support and private exports',async()=>{
  const browser=await chromium.launch({headless:true,channel:'msedge'});
  try{const page=await browser.newPage();const errors=[],requests=[];page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>{if(/^https?:/.test(r.url()))requests.push(r.url())});page.on('dialog',d=>d.accept());
- await page.goto(pathToFileURL(path.join(__dirname,'index.html')).href);
+ await page.goto(pathToFileURL(path.join(__dirname,'index.html')).href+'#classic');
  assert.equal(await page.locator('#library button').count(),12);assert.equal(await page.locator('#module').inputValue(),'F02.2');
  assert.equal(await page.locator('.classification select').count(),4);
  await page.locator('#assign').click();await page.fill('#r-definition','A closed flat shape with three straight sides.');await page.selectOption('#performance','independent');await page.selectOption('#visual','independent');await page.fill('#verbal','1');await page.locator('#save').click();assert.match(await page.locator('#status').innerText(),/supported/);assert.equal(await page.locator('#history tr').count(),0);
@@ -41,14 +41,14 @@ test('authorised host simulation: uncertain save retry, reopening and sign-out c
  const run=async()=>{if(table==='toolkit_access')return {data:[{participant_id:'p-test',participants:{id:'p-test',display_name:'Synthetic authorised learner'}}]};if(insert){if(db[table].some(x=>x.id===insert.id))return {error:{code:'23505'}};db[table].push({...insert,created_at:'2026-12-01T08:00:00Z'});if(table==='toolkit_attempts'&&failOnce){failOnce=false;return {error:{code:'timeout'}}}return {data:db[table].at(-1)}}const rows=db[table].filter(x=>Object.entries(filters).every(([k,v])=>x[k]===v));return {data:single?rows[0]:rows}};
  const q={select(){return q},insert(row){insert=row;return q},eq(k,v){filters[k]=v;return q},order(){return q},range(){return q},single(){single=true;return run()},then(resolve,reject){return run().then(resolve,reject)}};return q}};
  window.ToolkitHost={client};});
- await page.goto(pathToFileURL(path.join(__dirname,'index.html')).href);await page.locator('#cloud').click();assert.equal(await page.locator('#participant').inputValue(),'p-test');await page.locator('#assign').click();await page.fill('#r-definition','PRIVATE_SYNTHETIC_MARKER');await page.selectOption('#performance','independent');await page.locator('#save').click();assert.match(await page.locator('#status').innerText(),/Not confirmed/);assert.equal(await page.locator('#r-definition').isDisabled(),true);await page.locator('#retry').click();assert.match(await page.locator('#status').innerText(),/read back/);assert.equal(await page.evaluate(()=>fixture.db.toolkit_attempts.length),1);assert.equal(await page.evaluate(()=>sessionStorage.getItem('wk-toolkit-synthetic-v2')),null);
+ await page.goto(pathToFileURL(path.join(__dirname,'index.html')).href+'#classic');await page.locator('#cloud').click();assert.equal(await page.locator('#participant').inputValue(),'p-test');await page.locator('#assign').click();await page.fill('#r-definition','PRIVATE_SYNTHETIC_MARKER');await page.selectOption('#performance','independent');await page.locator('#save').click();assert.match(await page.locator('#status').innerText(),/Not confirmed/);assert.equal(await page.locator('#r-definition').isDisabled(),true);await page.locator('#retry').click();assert.match(await page.locator('#status').innerText(),/read back/);assert.equal(await page.evaluate(()=>fixture.db.toolkit_attempts.length),1);assert.equal(await page.evaluate(()=>sessionStorage.getItem('wk-toolkit-synthetic-v2')),null);
  await page.locator('#leaveCloud').click();assert.equal(await page.locator('#history tr').count(),0);await page.locator('#cloud').click();assert.equal(await page.locator('#history tr').count(),1);await page.locator('#history button').click();assert.match(await page.locator('#savedText').innerText(),/PRIVATE_SYNTHETIC_MARKER/);
  await page.evaluate(()=>fixture.signout());await page.waitForFunction(()=>document.getElementById('participant').value==='demo-01');assert.equal(await page.locator('#savedText').innerText(),'');assert.equal(await page.locator('#history tr').count(),0);assert.equal(await page.locator('#savedDialog').isVisible(),false);
  }finally{await browser.close()}
 });
 test('Update 02: participant-led questions, Investigate continuation and separate measures',async()=>{
  const browser=await chromium.launch({headless:true,channel:'msedge'});
- try{const page=await browser.newPage();page.on('dialog',d=>d.accept());const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto(pathToFileURL(path.join(__dirname,'index.html')).href);
+ try{const page=await browser.newPage();page.on('dialog',d=>d.accept());const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto(pathToFileURL(path.join(__dirname,'index.html')).href+'#classic');
  await page.getByRole('button',{name:'F01 · Understand the question',exact:true}).click();assert.equal(await page.locator('#module').inputValue(),'F01.2');assert.equal(await page.locator('#questionType option').count(),10);await page.locator('#assign').click();
  await page.fill('#wonderQuestion','Why do some invented clubs use secret symbols?');await page.locator('#saveWonder').click();assert.equal(await page.locator('#wonderList button').count(),1);assert.equal(await page.locator('#history tr').count(),0);
  await page.reload();await page.locator('#wonderList button').click();assert.equal(await page.locator('#mode').inputValue(),'investigate');assert.match(await page.locator('#r-question').inputValue(),/secret symbols/);assert.equal(await page.locator('[data-response]').count()>=12,true);await page.fill('#r-topic','My fictional symbol club');await page.fill('#r-conclusion','Some groups use symbols to recognise shared interests; others may not.');await page.selectOption('#performance','independent');await page.selectOption('#target','question');await page.fill('#accuracy','2');await page.fill('#opportunities','1');await page.locator('#save').click();assert.match(await page.locator('#status').innerText(),/valid whole/);await page.fill('#accuracy','1');await page.selectOption('#complexity','multiple');await page.selectOption('#familiarity','unfamiliar');await page.fill('#qualityNotes','Synthetic: relevant question with a defined group; no inference about real people.');await page.locator('#save').click();assert.equal(await page.locator('#history tr').count(),1);
@@ -60,13 +60,13 @@ test('Update 02: participant-led questions, Investigate continuation and separat
 });
 test('Update 03: comparison gate, multi-subject persistence, relational explanation and unscored enjoyment',async()=>{
  const browser=await chromium.launch({headless:true,channel:'msedge'});
- try{const page=await browser.newPage();page.on('dialog',d=>d.accept());const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto(pathToFileURL(path.join(__dirname,'index.html')).href);
+ try{const page=await browser.newPage();page.on('dialog',d=>d.accept());const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto(pathToFileURL(path.join(__dirname,'index.html')).href+'#classic');
  await page.locator('#library button').filter({hasText:'F07 ·'}).click();await page.locator('#assign').click();await page.locator('#buildMatrix').click();assert.equal(await page.locator('#r-comparative-output').count(),0);await page.selectOption('#performance','independent');await page.locator('#save').click();assert.match(await page.locator('#status').innerText(),/Select dimensions/);
  await page.fill('#r-subject-0','Bicycle');await page.fill('#r-subject-1','Bus');await page.check('#dimension-function');await page.check('#dimension-mechanism');await page.locator('#buildMatrix').click();await page.fill('#r-compare-function-0-attribute','Carries a rider');await page.fill('#r-compare-function-0-evidence','Synthetic description');await page.locator('#addSubject').click();await page.fill('#r-subject-2','Train');assert.equal(await page.locator('#r-compare-function-0-attribute').inputValue(),'Carries a rider');await page.fill('#r-compare-function-2-example','Fictional commuter service');await page.fill('#r-comparative-output','Both carry passengers, whereas their mechanisms differ.');await page.selectOption('#comparisonFormat','oral');await page.locator('#save').click();assert.equal(await page.locator('#history tr').count(),1);
- let saved=await page.evaluate(()=>JSON.parse(sessionStorage.getItem('wk-toolkit-synthetic-v2')).attempts);assert.equal(saved[0].payload.responses['comparison-format'],'oral');assert.equal(saved[0].payload.responses['subject-2'],'Train');assert.equal(saved[0].payload.responses['compare-function-0-evidence'],'Synthetic description');assert.equal(saved[0].payload.activityVersion,'0.3.0');
+ let saved=await page.evaluate(()=>JSON.parse(sessionStorage.getItem('wk-toolkit-synthetic-v2')).attempts);assert.equal(saved[0].payload.responses['comparison-format'],'oral');assert.equal(saved[0].payload.responses['subject-2'],'Train');assert.equal(saved[0].payload.responses['compare-function-0-evidence'],'Synthetic description');assert.equal(saved[0].payload.activityVersion,'0.4.0');
  await page.setViewportSize({width:390,height:844});assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
  await page.locator('#library button').filter({hasText:'F04 ·'}).click();await page.locator('#relational > summary').click();assert.equal(await page.locator('[data-response^="relational-"]').count(),5);assert.equal(await page.locator('#r-purpose-basis').count(),1);assert.equal(await page.locator('#r-effect-basis').count(),1);
- await page.locator('#library button').filter({hasText:'F01 ·'}).click();await page.selectOption('#module','F01.3');assert.equal(await page.locator('#r-understand').count(),1);assert.match(await page.locator('#practice').innerText(),/moment to think/);
+ await page.locator('#library button').filter({hasText:'F01 ·'}).click();await page.selectOption('#module','F01.3');assert.equal(await page.locator('#r-understand').count(),1);assert.match(await page.locator('#practice').textContent(),/moment to think/);
  await page.locator('#library button').filter({hasText:'F09 ·'}).click();await page.selectOption('#mode','enjoy');assert.equal(await page.locator('#capture').isVisible(),false);assert.equal(await page.locator('#review').isVisible(),false);await page.fill('#r-topic','A synthetic surprising ending');assert.equal(await page.locator('[data-response^="humour-"]').count(),6);saved=await page.evaluate(()=>JSON.parse(sessionStorage.getItem('wk-toolkit-synthetic-v2')).attempts);assert.equal(saved.length,1);await page.selectOption('#mode','teach-me');assert.equal(await page.locator('#capture').isVisible(),true);assert.equal(await page.locator('#r-topic').count(),1);await page.selectOption('#mode','investigate');assert.equal(await page.locator('#r-topic').count(),1);assert.deepEqual(errors,[]);
  }finally{await browser.close()}
 });
@@ -76,7 +76,7 @@ test('pilot keeps baseline, supported practice, transfer and missing observation
   const page=await browser.newPage();
   const errors=[];
   page.on('pageerror',e=>errors.push(e.message));
-  await page.goto(pathToFileURL(path.join(__dirname,'index.html')).href);
+  await page.goto(pathToFileURL(path.join(__dirname,'index.html')).href+'#classic');
   await page.locator('#library button').filter({hasText:'F04 ·'}).click();
   await page.fill('#r-action','FICTIONAL_FREE_TEXT');
   await page.locator('#assign').click();
@@ -137,3 +137,180 @@ test('pilot keeps baseline, supported practice, transfer and missing observation
   assert.deepEqual(errors,[]);
  } finally { await browser.close(); }
 });
+
+test('teaching stages show distinct prompts and preserve response text', async()=>{
+ const browser=await chromium.launch({headless:true,channel:'msedge'});
+ try {
+  const page=await browser.newPage();
+  page.on('dialog',d=>d.accept());
+  await page.goto(pathToFileURL(path.join(__dirname,'index.html')).href+'#classic');
+  assert.equal(await page.locator('#context').count(),1);
+  await page.locator('#library button').filter({hasText:'F04 ·'}).click();
+  await page.selectOption('#context','fawkes-relationship');
+  await page.selectOption('#mode','teach-me');
+  await page.locator('#assign').click();
+  assert.match(await page.locator('#stageSteps').innerText(),/what happened, or why it helped/);
+  assert.equal(await page.locator('#example').isVisible(),false);
+  await page.fill('#r-teach-explanation','Fictional response about the gaze.');
+  const shown=[];
+  for(const name of ['Recognise','Watch a model','Try together','Present','Use independently','Transfer and reflect']){
+   await page.locator('#stages').getByRole('button',{name,exact:true}).click();
+   shown.push(await page.locator('#stageSteps').innerText());
+  }
+  assert.equal(new Set(shown).size,6);
+  assert.equal(await page.locator('#r-teach-explanation').inputValue(),'Fictional response about the gaze.');
+  assert.equal(await page.locator('#example').isVisible(),false);
+  await page.selectOption('#performance','independent');
+  await page.locator('#save').click();
+  assert.match(await page.locator('#status').innerText(),/changes the conditions/);
+  await page.selectOption('#phase','teaching');
+  await page.locator('#save').click();
+  assert.equal(await page.locator('#history tr').count(),1);
+  const [saved]=await page.evaluate(()=>JSON.parse(sessionStorage.getItem('wk-toolkit-synthetic-v2')).attempts);
+  assert.equal(saved.payload.contextId,'fawkes-relationship');
+  assert.equal(saved.payload.contextVersion,'1.0.0');
+  assert.equal(saved.payload.modelViewed,true);
+  await page.selectOption('#context','science-friction');
+  assert.match(await page.locator('#source').innerText(),/WA7SSUP1/);
+  await page.getByText('Need a bit more information?',{exact:true}).click();
+  assert.match(await page.locator('#help-clarification').innerText(),/same height/);
+  await page.locator('#library button').filter({hasText:'F07 ·'}).click();
+  await page.selectOption('#mode','organiser');
+  await page.selectOption('#context','english-audience');
+  assert.equal(await page.locator('#dimension-audience').count(),1);
+  assert.match(await page.locator('#source').innerText(),/WA8ELYA1/);
+  await page.locator('#library button').filter({hasText:'F09 ·'}).click();
+  await page.selectOption('#module','F09.2');
+  await page.selectOption('#context','english-imagery');
+  assert.match(await page.locator('#source').innerText(),/WA8ELIEX2/);
+  assert.doesNotMatch(await page.locator('#capture').innerText(),/conformity|success criteria|operational measurement/i);
+  await page.setViewportSize({width:390,height:844});
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+ } finally { await browser.close(); }
+});
+test('F02 science tree links words and questions and separates the clinician record',async()=>{
+ const browser=await chromium.launch({headless:true,channel:'msedge'});
+ try{
+  const page=await browser.newPage({viewport:{width:390,height:844}});
+  const errors=[];
+  page.on('pageerror',error=>errors.push(error.message));
+  await page.goto(pathToFileURL(path.join(__dirname,'index.html')).href+'#f02');
+  assert.equal(await page.locator('#f02Workspace').isVisible(),true);
+  assert.equal(await page.locator('#capture').isVisible(),false);
+  const workspace=page.locator('#f02Workspace');
+  await workspace.getByRole('button',{name:'Model',exact:true}).click();
+  assert.match(await workspace.locator('.f02-tree').innerText(),/Helium/);
+  await workspace.getByRole('button',{name:'Practice',exact:true}).click();
+  await workspace.getByRole('button',{name:'Group 18',exact:true}).click();
+  assert.match(await workspace.getByRole('status').innerText(),/belongs here/);
+  assert.match(await workspace.locator('.f02-tree').innerText(),/Argon/);
+  await workspace.getByRole('button',{name:'My words',exact:true}).click();
+  await workspace.getByRole('button',{name:'Save word',exact:true}).click();
+  await workspace.getByRole('button',{name:'Use in this tree',exact:true}).click();
+  await workspace.getByRole('button',{name:'Apply',exact:true}).click();
+  await workspace.getByRole('button',{name:'Save to My questions',exact:true}).click();
+  assert.match(await workspace.innerText(),/Why are helium and neon/);
+  await workspace.getByRole('button',{name:'Open the linked tree',exact:true}).click();
+  assert.equal(await workspace.locator('#f02-topic').inputValue(),'periodic');
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+  await workspace.getByRole('button',{name:'Clinician record',exact:true}).click();
+  assert.equal(await workspace.isVisible(),false);
+  assert.equal(await page.locator('#capture').isVisible(),true);
+  await page.locator('#assignF02').click();
+  await page.fill('#qualityNotes','Sample: explained that Group 18 is a column.');
+  await page.selectOption('#performance','independent');
+  await page.locator('#save').click();
+  assert.equal(await page.locator('#history tr').count(),1);
+  const data=await page.evaluate(()=>JSON.parse(sessionStorage.getItem('wk-toolkit-synthetic-v2')));
+  assert.equal(data.attempts[0].payload.contextId,'f02-periodic');
+  assert.match(data.attempts[0].payload.responses.observation,/column/);
+  await page.locator('#backF02').click();
+  assert.equal(await page.locator('#capture').isVisible(),false);
+  await workspace.locator('#f02-topic').selectOption('forces');
+  assert.match(await workspace.locator('.f02-tree').innerText(),/Non-contact forces/);
+  assert.deepEqual(errors,[]);
+ }finally{await browser.close()}
+});
+
+test('clinical workspace renders the three organisers and keeps a participant definition separate',async()=>{
+ const browser=await chromium.launch({headless:true,channel:'msedge'});
+ try {
+  const page=await browser.newPage({viewport:{width:1400,height:960}});page.setDefaultTimeout(5000);
+  const errors=[],network=[];
+  page.on('pageerror',e=>errors.push(e.message));
+  page.on('request',r=>{if(/^https?:/.test(r.url()))network.push(r.url())});
+  await page.goto(pathToFileURL(path.join(__dirname,'index.html')).href);
+  const shell=page.locator('#clinicalWorkspace');
+  await shell.getByText('F02 · Organise my ideas',{exact:true}).last().waitFor();
+  assert.equal(await shell.locator('.cr-activity .cr-node-category').count(),3);
+  assert.equal(await shell.locator('.cr-activity .cr-node-example').count(),6);
+  assert.equal(await page.locator('#capture').isVisible(),false);
+  await shell.getByRole('button',{name:'Practise Together',exact:true}).click();
+  const connected=shell.locator('.cr-activity .cr-tree');
+  assert.equal(await connected.getByText('Ferry',{exact:true}).count(),0);
+  await shell.getByText('Edit or move branches',{exact:true}).click();
+  await shell.getByLabel('Add a child to',{exact:true}).selectOption('water');
+  await shell.getByRole('button',{name:'Place Ferry',exact:true}).click();
+  assert.equal(await connected.getByText('Ferry',{exact:true}).count(),1);
+  const ferry=connected.locator('[data-node="ferry"]');
+  assert.match(await ferry.locator('xpath=../../..').innerText(),/Water/);
+  await shell.getByRole('button',{name:'Apply Independently',exact:true}).click();
+  await shell.getByLabel('Topic',{exact:true}).fill('Way to school');
+  await shell.getByRole('button',{name:'Add category',exact:true}).click();
+  await shell.getByLabel('Node name',{exact:true}).fill('By road');
+  await shell.getByText('Open the visual reference',{exact:true}).click();
+  await shell.locator('.cr-reference-figure .cr-node-category').first().waitFor();
+  assert.equal(await shell.locator('.cr-reference-figure .cr-node-category').count(),3);
+  assert.equal(await shell.getByLabel('Topic',{exact:true}).inputValue(),'Way to school');
+  await shell.getByRole('button',{name:'Save to My Saved Work',exact:true}).click();
+  await shell.getByRole('button',{name:'My Saved Work',exact:true}).click();
+  assert.match(await shell.innerText(),/F02 · Organise my ideas/);
+  await shell.getByRole('button',{name:'My Words and Meanings',exact:true}).click();
+  await shell.getByRole('button',{name:'Add a word or phrase',exact:true}).click();
+  await shell.getByLabel('Word, phrase or expression',{exact:true}).fill('Friction');
+  await shell.getByLabel('First independent explanation',{exact:true}).fill('Surfaces can slow each other down.');
+  await shell.getByLabel('Grammatical word class',{exact:true}).fill('Noun');
+  await shell.getByLabel('Semantic concept classification',{exact:true}).fill('Contact force');
+  await shell.getByLabel('Collections (comma separated)',{exact:true}).fill('Science, Forces');
+  await shell.getByRole('button',{name:'Save word',exact:true}).click();
+  await shell.getByText('Clinician workspace',{exact:true}).click();
+  await shell.getByRole('button',{name:'Vocabulary support',exact:true}).click();
+  await shell.getByRole('button',{name:'Open clinician support',exact:true}).click();
+  await shell.getByLabel('Clinician-supported definition',{exact:true}).fill('A contact force that resists sliding.');
+  await shell.getByRole('button',{name:'Save word',exact:true}).click();
+  assert.match(await shell.innerText(),/Surfaces can slow each other down/);
+  await shell.getByRole('button',{name:'My Words and Meanings',exact:true}).click();
+  await shell.getByRole('button',{name:'Open word',exact:true}).click();
+  assert.match(await shell.innerText(),/Surfaces can slow each other down/);
+  assert.match(await shell.innerText(),/A contact force that resists sliding/);
+  await shell.getByRole('button',{name:'Test examples and non-examples',exact:true}).click();
+  assert.equal(await shell.getByLabel('Define the category',{exact:true}).inputValue(),'Surfaces can slow each other down.');
+  await shell.getByRole('button',{name:'Watch a Model',exact:true}).click();
+  assert.equal(await shell.locator('.cr-activity .cr-lane').count(),3);
+  await shell.getByRole('button',{name:'Practise Together',exact:true}).click();
+  await shell.getByLabel('Place in',{exact:true}).first().selectOption('examples');
+  await shell.getByRole('button',{name:'Check my choices',exact:true}).click();
+  assert.match(await shell.getByRole('status').innerText(),/placement fits/);
+  await shell.getByLabel('Framework',{exact:true}).selectOption('F03');
+  assert.equal(await shell.locator('.cr-activity .cr-spokes line').count(),8);
+  assert.match(await shell.locator('.cr-web').innerText(),/Watering can/);
+  await shell.getByLabel('What are you describing?',{exact:true}).selectOption('concepts');
+  assert.match(await shell.locator('.cr-web').innerText(),/Fairness/);
+  await shell.getByText('Clinician workspace',{exact:true}).click();
+  await shell.getByRole('button',{name:'Observations and assignments',exact:true}).click();
+  assert.equal(await page.locator('#capture').isVisible(),true);
+  assert.equal(await shell.isVisible(),false);
+  await page.locator('#assignF02').click();
+  await page.fill('#qualityNotes','Synthetic: described the function and two relevant details.');
+  await page.selectOption('#performance','independent');
+  await page.locator('#save').click();
+  assert.equal(await page.locator('#history tr').count(),1);
+  await page.locator('#backF02').click();
+  assert.equal(await shell.isVisible(),true);
+  await page.setViewportSize({width:390,height:844});
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+  assert.deepEqual(errors,[]);
+  assert.deepEqual(network,[]);
+ }finally{await browser.close()}
+});
+

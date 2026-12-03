@@ -108,3 +108,25 @@ Eight automated test groups passed. Before using identifiable records, review sc
 - Keep communication frameworks, comprehension questions and visual organisers available alongside the video so that either viewer can refer to them during a pause or replay.
 - Integrate with **Teach Me**, where the participant can explain or replay a moment for the listener, and **Investigate**, where the pair can revisit a moment to check a clue or discuss competing interpretations.
 - Acceptance check: two separate devices can play, pause and replay together, maintain local audio controls, and recover a shared play position after a brief disconnection. Confirm both activity modes can show their teaching supports beside the video.
+
+## Teaching stage and secondary curriculum update
+
+**CRT-035 · Stage organisers.** Each framework now displays a separate guide for Recognise, Watch a model, Try together, Present, Use independently, and Transfer and reflect. The full framework steps remain available as a reference. The sample answer appears when the model stage is selected or the user asks to see it. Changing stages preserves the draft. Worked examples mark teaching exposure for clinical recording.
+
+**CRT-036 · First worked pathways.** Five activities have their own prompts for every stage. F04.3 includes the Fawkes film moment, an original group-project example and a Year 7 Science friction example (WA7SSUP1). F07 includes a Year 8 English comparison of notices for different audiences (WA8ELYA1). F09.2 includes a Year 8 English task linking imagery, context and inferred effect (WA8ELIEX2). The school tasks cite the relevant SCSA content. Continue adding pathways based on learner interests and current school texts or topics after clinician review. Examples of transfer need checking for prior exposure and comparable task demands.
+
+**CRT-037 · Clearer labels.** The teaching stage and example are chosen together. Clarification opens only when wanted and says when a question can help. The clinician record asks for the skill, observed response and help used. The dated pilot form is labelled Record one observation. New attempts save activity version 0.4.0. Curated examples have their own IDs and context version. Nine automated tests pass. Clinician review and live authorisation remain pending.
+
+## F02 branching organiser and science demo
+
+**CRT-038.** Added a focused F02 workspace with Learn, Model, Practice and Apply. A real connected tree displays the topic, classification rule, branches and example placements. It opens with the periodic table and offers Forces as an alternative. My words and My questions are linked to their source tree and use browser-tab demo storage. The separate clinician screen reuses the current assignment and observation history. Tested with ten automated groups. This is a local synthetic prototype for review. The full clinician-authored F02 module and live participant integration remain separate work.
+
+## F02, F02.2 and F03 visual implementation preview
+
+**CRT-039 · Participant shell.** Added the seven participant destinations and five teaching stages specified in the visual implementation brief. The layout uses the specified tokens, a 230px desktop navigation rail, 44px action targets and locally embedded Lucide icons. The clinician view separately reuses existing assignment, cue, observation and response-history controls. The previous full library remains available.
+
+**CRT-040 · My Words and Meanings.** Implemented editable sample entries, reference/source, independent first and current explanations, a separate clinician-supported definition, multiple meanings/contexts, separate grammatical and semantic fields, collections, searchable entries, related words, images, framework links and learning status/review date. Preview entries are stored only in the selected synthetic tab workspace. Real participant editing, sharing and permanent storage require the verified authorised host.
+
+**CRT-041 · First three organisers.** Implemented F02 branching hierarchy with Transport first and optional Periodic Table and Forces examples, F02.2 definition-to-justification classification board, and the F03 watering-can attribute web with people, places, events and abstract-concept variations. Included worked, guided and independent stages, editable diagrams, language scaffolds, feedback, saved presentations and transfer tasks. All content and visual implementations are for clinician review.
+
+**CRT-042 · Clinical authoring format.** Added version 1 JSON Schema, editable draft content, a build-time structural validator and the authoring guide. Existing framework IDs and assignment/measurement versions are preserved. Later visual work remains queued for F04's six explanation types, F06 argument and warrant maps, F07 dimension teaching, F09 shared-knowledge and inference diagrams, F10 observation/interpretation panels and F11 safety and independence. No real participant recording has been activated.

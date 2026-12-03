@@ -1,0 +1,49 @@
+body[data-f02-view="activity"] > header,
+body[data-f02-view="activity"] > .notice,
+body[data-f02-view="activity"] > .layout,
+body[data-f02-view="clinician"] > header,
+body[data-f02-view="clinician"] > .notice,
+body[data-f02-view="clinician"] > .layout > aside,
+body[data-f02-view="clinician"] #tool,
+body[data-f02-view="clinician"] #activity,
+body[data-f02-view="clinician"] #wonders { display: none; }
+body[data-f02-view="clinician"] > .layout { display: block; max-width: 850px; }
+#f02Workspace {max-width: 1130px; margin: 22px auto; padding: 0 18px; }
+#f02Workspace h1 {background:#153c45;color:white;padding:20px 24px;margin:0;border-radius:16px 16px 0 0;font-size:1.65rem}
+.f02-layout {display:grid;grid-template-columns:minmax(160px, 208px) minmax(0,1fr);background:#fff;border:1px solid #ccdcd8;border-radius:0 0 16px 16px}
+.f02-nav {display:flex;flex-direction:column;padding:20px;gap:8px;border-right:1px solid #ccdcd8;background:#edf4f1}
+.f02-nav button {text-align:left;margin:0}
+.f02-main {min-width:0;padding:22px clamp(14px,3vw,32px)}
+.f02-main h2 {margin-top:0}
+.f02-main select {width:auto}
+.f02-tabs {display:flex;flex-wrap:wrap;gap:4px;margin:12px 0}
+.f02-tabs button[aria-pressed=true],.f02-nav button[aria-pressed=true] {background:#176b67;color:white}
+.f02-tree {display:flex;flex-direction:column;align-items:stretch;margin:18px 0;padding:18px 8px;background:#f4f7f6;border:1px solid #cbdcd7;border-radius:12px}
+.f02-tree-root,.f02-category,.f02-leaves li {border-radius:8px;text-align:center;padding:8px;overflow-wrap:anywhere}
+.f02-tree-root {align-self:center;background:#e0eee9;border:2px solid #176b67;font-weight:bold}
+.f02-branches,.f02-leaves {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:0;margin:0;list-style:none}
+.f02-branch,.f02-leaves li {position:relative;text-align:center;padding:16px 4px 0}
+.f02-branch::before,.f02-leaves li::before {content:'';position:absolute;left:50%;top:0;height:16px;border-left:2px solid #688593}
+.f02-branch::after,.f02-leaves li:nth-child(-n+2)::after {content:'';position:absolute;left:50%;right:0;top:0;border-top:2px solid #688593}
+.f02-branch:nth-child(2)::after,.f02-leaves li:nth-child(2)::after {left:0;right:50%}
+.f02-branches {width:100%;padding-top:16px;position:relative}
+.f02-branches::before {content:'';height:16px;border-left:2px solid #688593;position:absolute;left:50%;top:0}
+.f02-category {display:block;margin:0 auto;background:#e8effd;border:1px solid #4870af}
+.f02-leaves li {font-size:.9rem}
+.f02-leaves {position:relative;padding-top:12px}
+.f02-leaves::before {content:'';position:absolute;top:0;left:50%;height:12px;border-left:2px solid #688593}
+.f02-leaves li:only-child {grid-column:1/-1}
+.f02-leaves li:only-child::after {display:none}
+.f02-leaves li:nth-child(3) {grid-column:1/-1;background:#e0eee9;padding:6px;margin-top:6px}
+.f02-leaves li:nth-child(3)::before {display:none}
+.f02-card {border:1px solid #cbdcd7;border-radius:10px;padding:14px;margin:12px 0}
+.f02-card h3 {margin-top:0}
+.f02-rule {font-weight:600}
+#f02RecordNav {margin-bottom:10px}
+@media(max-width:670px) {
+  #f02Workspace {margin:0;padding:0}
+  .f02-layout {grid-template-columns:1fr}
+  .f02-nav {display:flex;flex-direction:row;flex-wrap:wrap;padding:12px;border-right:0;border-bottom:1px solid #ccdcd8}
+  .f02-nav button {font-size:.88rem;padding:6px 9px}
+}
+@media print {#f02Workspace nav,.f02-tabs,.f02-main button{display:none}}
