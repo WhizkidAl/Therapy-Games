@@ -22,7 +22,7 @@ window.ToolkitWords = (() => {
     if(ui.wordDraft) return edit(shell,panel,ui.wordDraft,clinician);
     panel.append(action('Add a word or phrase',()=>{
       ui.wordDraft=newWord();shell.render();
-    }));
+    }),action('Browse classification libraries',()=>{ui.view='categories';shell.render()}));
     const filters=el('div',undefined,'cr-editor-bar');
     const result=el('div',undefined,'cr-cards');
     filters.append(input('Search words and meanings',ui.wordQuery||'',value=>{ui.wordQuery=value;showEntries()}),
@@ -91,6 +91,9 @@ window.ToolkitWords = (() => {
       if(related)detail.append(action('Open related word: '+related.term,()=>{ui.wordDraft=clone(related);shell.render()}));
     }
     panel.append(detail);
+    window.ToolkitWordCategories.classify(shell,panel,word);
+    window.ToolkitWordCategories.relations(shell,panel,word);
+    if(!clinician)window.ToolkitWordCategories.continuum(shell,panel,word);
     const illustration=el('div',undefined,'cr-card');
     illustration.append(el('h3','Illustration'));
     if(word.image) {

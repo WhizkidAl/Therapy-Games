@@ -40,15 +40,25 @@ window.mountClinicalWorkspace = function ({root,participant,openClinician,openTo
     persist();render();
   }
   function exampleFor(module) {
-    const items=module.examples||module.variations||[];
+    const items=module.examples||module.variations||module.routes||[];
     return items.find(item=>item.id===ui.examples[module.id])||items[0];
+  }
+  function openRecord(module,example,stage,work){
+    const exampleId=work?.example||example?.id||(module.id==='F02.2'?ui.concept||'triangle':'default');
+    const version=work?.contentVersion||module.contentVersion;
+    const flag=['model-viewed',module.id,version,exampleId].join(':');
+    openClinician({source:'clinical-preview',moduleId:module.id,topicId:exampleId,phase:[0,1,2,4,5][stage]??3,
+      modelSeen:work?.modelSeen??!!state.drafts[flag],lookFor:module.lookFor,version,work:work||null});
   }
   function mainActivity(panel) {
     const module=modules.find(item=>item.id===ui.module);
     const [stage,label]=stages[ui.stage];
     const chosen=exampleFor(module);
     const link=module.id==='F02.2'&&stage==='transfer'?ui.classificationContext:null;
-    const subject=chosen?.id||'triangle';
+    const baseConcept={id:'triangle',title:'Concrete · Triangle',definition:module.definition,characteristics:module.characteristics,items:module.items};
+    const concepts=module.concepts?[baseConcept,...module.concepts]:[];
+    const concept=concepts.find(value=>value.id===ui.concept)||baseConcept;
+    const subject=chosen?.id||(module.id==='F02.2'?link?'triangle':concept.id:'default');
     const prefix=[module.id,module.contentVersion,stage,subject,link?.wordId].filter(Boolean).join(':');
     const flag=['model-viewed',module.id,module.contentVersion,subject].join(':');
     const reveal=()=>{state.drafts[flag]=true;persist()};
@@ -58,11 +68,12 @@ window.mountClinicalWorkspace = function ({root,participant,openClinician,openTo
     panel.append(input('Framework',module.id,openModule,{options:selectOptions}));
     panel.append(el('h2',module.id+' · '+module.title),el('p',module.purpose));
     if(chosen) {
-      const choices=(module.examples||module.variations).map(item=>[item.id,item.name||item.topic]);
-      panel.append(input(module.examples?'Teaching example':'What are you describing?',chosen.id,value=>{
+      const choices=(module.examples||module.variations||module.routes).map(item=>[item.id,item.name||item.topic||item.title]);
+      panel.append(input(module.examples?'Teaching example':module.routes?'Choose a route':'What are you describing?',chosen.id,value=>{
         ui.examples[module.id]=value;render();
       },{options:choices}));
     }
+    if(concepts.length&&!link)panel.append(input('Concept to classify',concept.id,value=>{ui.concept=value;render()},{options:concepts.map(item=>[item.id,item.title])}));
     const stageNav=el('div',undefined,'cr-stages');stageNav.setAttribute('role','group');stageNav.setAttribute('aria-label','Teaching stages');
     for(const [index,[,name]] of stages.entries()) {
       const tab=action(name,()=>{ui.stage=index;render();root.querySelectorAll('.cr-stages button')[index]?.focus()});
@@ -74,24 +85,45 @@ window.mountClinicalWorkspace = function ({root,participant,openClinician,openTo
     reference.ontoggle=()=>{
       if(!reference.open){reference.querySelector('.cr-reference-figure')?.remove();return;}
       const figure=el('div',undefined,'cr-reference-figure');
-      figure.append(organiser('learn'));reference.append(figure);
+      figure.append(organiser(module.organiser==='attribute-web'?'blank':'learn'));reference.append(figure);
       reveal();
     };
     panel.append(reference);
     const activity=el('section',undefined,'cr-activity');
     activity.append(el('h3',label),el('p',link?'Build a classification board for “'+link.term+'”.':stage==='model'&&chosen?.model?chosen.model:module.lessons[stage]));
     if(module.id==='F02'&&stage==='practice'&&chosen.id!=='transport')activity.querySelector('p').textContent='Add the missing example to its branch. Explain which rule you used.';
+    if(module.id==='F02.2'&&concept.id!=='triangle'&&stage==='model')activity.querySelector('p').textContent='Read the definition, then follow the model placements and the reasons that support them.';
+    if(module.questionTypes){
+      const menu=el('details',undefined,'cr-detail');menu.append(el('summary','Which kind of question is this?'));
+      const demands=module.questionDemands||[];
+      const answer=el('div',undefined,'cr-card');
+      const showDemand=value=>{
+        const chosen=demands.find(item=>item.word===value);
+        if(chosen)answer.replaceChildren(el('h4',chosen.question),el('p',chosen.structure));
+      };
+      if(demands.length)menu.append(input('Instruction word',demands[0].word,showDemand,{options:demands.map(item=>[item.word,item.word])}),answer);
+      if(demands.length)showDemand(demands[0].word);
+      if(module.id==='F01')menu.append(action('Formulate a question',()=>openModule('F01.2')),action('Respond to an unexpected question',()=>openModule('F01.3')));
+      activity.append(menu);
+    }
+    if(module.exercises&&['practice','apply','transfer'].includes(stage)){
+      const exercise=module.exercises.find(item=>item.id===ui.descriptionExercise)||module.exercises[0];
+      activity.append(input('Choose a description activity',exercise.id,id=>{ui.descriptionExercise=id;render()},{options:module.exercises.map(item=>[item.id,item.title])}),
+        el('p',exercise.example?exercise.example+' '+exercise.prompt:exercise.prompt));
+    }
     activity.append(organiser(stage));
     function organiser(selectedStage){
       if(module.organiser==='semantic-hierarchy')return tree(chosen,selectedStage,draft,persist,render);
-      if(module.organiser==='classification-board')return board(module,selectedStage,draft,persist,render,reveal);
-      return attributeWeb(chosen,selectedStage,draft,persist);
+      if(module.organiser==='classification-board')return board(link?module:{...module,...concept},selectedStage,draft,persist,render,reveal);
+      if(module.organiser==='attribute-web')return attributeWeb(chosen,selectedStage,draft,persist);
+      if(module.organiser==='reasoning-map')return window.ToolkitReviewVisuals.map(chosen,selectedStage,draft,persist,reveal);
+      return window.ToolkitReviewVisuals.compare(module.comparison,selectedStage,draft,persist,render,reveal);
     }
     const language=el('details',undefined,'cr-detail');
     language.append(el('summary','Words you can use'));
     const phrases=el('ul');for(const phrase of module.language)phrases.append(el('li',phrase));language.append(phrases);
     activity.append(language);
-    if(stage==='practice'&&module.organiser!=='classification-board') {
+    if(stage==='practice'&&['semantic-hierarchy','attribute-web'].includes(module.organiser)) {
       const feedback=el('details',undefined,'cr-detail');
       feedback.append(el('summary','Check a possible answer'),
         el('p',chosen?.feedback||'Choose details that help your listener identify the subject. Compare your choices with the worked example.'));
@@ -108,7 +140,7 @@ window.mountClinicalWorkspace = function ({root,participant,openClinician,openTo
         input('My wording or notes for speaking',response.explanation,value=>{response.explanation=value;persist()},{multiline:true}),
         action('Save to My Saved Work',()=>{
           state.work.push({id:crypto.randomUUID(),moduleId:module.id,contentVersion:module.contentVersion,stage,title:module.title,
-            example:subject,draft:clone(response),date:new Date().toISOString()});
+            example:subject,organiser:module.organiser,modelSeen:!!state.drafts[flag],draft:clone(response),date:new Date().toISOString()});
           status.textContent=persist()?'Saved to My Saved Work.':'Saved for this visit. This browser is out of storage.';
         },'cr-primary'),status);
       activity.append(present);
@@ -149,7 +181,8 @@ window.mountClinicalWorkspace = function ({root,participant,openClinician,openTo
       action('Save to My Saved Work',()=>{
         if(!response.topic?.trim()){status.textContent='Write a topic or question first.';return;}
         const selected=modules.find(module=>module.id===(item?.moduleId||ui.module));
-        state.work.push({id:crypto.randomUUID(),moduleId:selected.id,contentVersion:selected.contentVersion,stage:role,title:response.topic,draft:clone(response),date:new Date().toISOString()});
+        state.work.push({id:crypto.randomUUID(),moduleId:selected.id,contentVersion:selected.contentVersion,stage:role,title:response.topic,
+          organiser:selected.organiser,example:exampleFor(selected)?.id||'default',draft:clone(response),date:new Date().toISOString()});
         status.textContent=persist()?'Saved to My Saved Work.':'Saved for this visit. This browser is out of storage.';
       },'cr-primary'),status);
   }
@@ -185,7 +218,21 @@ window.mountClinicalWorkspace = function ({root,participant,openClinician,openTo
         } else for(const value of work.draft.values)if(value)card.append(el('p',value));
       }
       if(work.draft.explanation)card.append(el('p',work.draft.explanation));
-      card.append(action('Open the framework',()=>openModule(work.moduleId)));panel.append(card);
+      const module=modules.find(item=>item.id===work.moduleId);
+      if(work.draft.mapValues&&module) {
+        const route=module.routes?.find(item=>item.id===work.example);
+        for(const [id,value] of Object.entries(work.draft.mapValues))if(value) card.append(el('p',(route?.rows.flat().find(item=>item.id===id)?.title||id)+': '+value));
+      }
+      if(work.draft.cells)for(const [dimension,row] of Object.entries(work.draft.cells)){
+        card.append(el('h4',dimension));row.forEach((cell,i)=>{if(cell)card.append(el('p',[work.draft.topics?.[i],cell.attribute,cell.example,cell.evidence].filter(Boolean).join(' · ')))});
+      }
+      card.append(action('Open the framework',()=>openModule(work.moduleId)));
+      if(module){
+        const record=el('details',undefined,'cr-detail');
+        record.append(el('summary','Clinician'),action('Open clinician record for this work',()=>openRecord(module,exampleFor(module),stages.findIndex(([id])=>id===work.stage),work)));
+        card.append(record);
+      }
+      panel.append(card);
     }
   }
   function render(){
@@ -205,19 +252,19 @@ window.mountClinicalWorkspace = function ({root,participant,openClinician,openTo
     record.append(el('summary','Clinician workspace'),action('Vocabulary support',()=>show('words-clinician')),
       action('Observations and assignments',()=>{
         const module=modules.find(item=>item.id===ui.module);
-        const example=exampleFor(module)?.id||'triangle';
-        openClinician({source:'clinical-preview',moduleId:module.id,topicId:example,phase:[0,1,2,4,5][ui.stage],
-          modelSeen:!!state.drafts[['model-viewed',module.id,module.contentVersion,example].join(':')],lookFor:module.lookFor,
-          version:module.contentVersion});
-      }),action('Open full framework library',openToolkit));
+        openRecord(module,exampleFor(module),ui.stage,null);
+      }),action('Earlier references and admin tools',openToolkit));
     sidebar.append(record);
     if(ui.view==='toolkit')mainActivity(panel);
     if(ui.view==='words'||ui.view==='words-clinician')window.ToolkitWords.render(shell,panel,{clinician:ui.view==='words-clinician'});
+    if(ui.view==='categories')window.ToolkitWordCategories.library(shell,panel);
     if(ui.view==='questions')questions(panel);
     if(ui.view==='teach'||ui.view==='investigate')activity(panel,ui.view);
     if(ui.view==='saved')saved(panel);
     if(ui.view==='progress'){
-      panel.append(el('h2','My Progress'),el('p','Words saved: '+state.words.length),el('p','Questions saved: '+state.questions.length),el('p','Activities saved: '+state.work.length));
+      panel.append(el('h2','My Progress'),el('h3','What I have saved'),
+        el('p','Words saved: '+state.words.length),el('p','Questions saved: '+state.questions.length),el('p','Activities saved: '+state.work.length),
+        el('h3','Skills we are tracking'),el('p','Open the clinician record of a saved activity to see observations of the skill and support used.'));
     }
     if(storageIssue)panel.prepend(el('p','Browser storage is full or unavailable. Recent changes are available while this page stays open.','cr-caption'));
     layout.append(sidebar,panel);

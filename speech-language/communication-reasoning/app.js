@@ -93,6 +93,7 @@ function collect(){if(S.mode==='enjoy')throw Error('Enjoy and share does not sav
  const pilot=window.ToolkitPilot.collect(m.id,{phase:$('phase').value,performance,visual:support.visual,prompted:support.visual==='prompted'||support.verbal+support.specific+support.modelling>0,teachingRevealed:S.modelViewed||S.knowledgeRevealed||[1,2].includes(S.stage)});
  if(!pilot&&S.framework==='F07'&&S.mode==='organiser'&&!document.querySelector('[data-response="comparison-dimensions"]'))throw Error('Select dimensions and build the comparison matrix first.');
  const f02Note=f02Observation&&document.body.dataset.f02View==='clinician';
+ const work=f02Note?f02Observation.work:null;
  const responses=f02Note?{observation:$('qualityNotes').value.trim()}:Object.fromEntries([...document.querySelectorAll('[data-response]')].map(e=>[e.dataset.response,e.value.trim()]));if(!pilot&&!Object.entries(responses).some(([key,value])=>value&&!(key==='comparison-dimensions'||key==='comparison-format'||(key.endsWith('-basis')&&value==='unknown'))))throw Error('Record at least one response or observation before saving.');
  const ratings=Object.fromEntries([...document.querySelectorAll('[data-rating]')].map(e=>[e.dataset.rating,e.value===''?null:Number(e.value)]));
  const target=$('target').value,success=$('accuracy').value,total=$('opportunities').value;
@@ -102,7 +103,7 @@ function collect(){if(S.mode==='enjoy')throw Error('Enjoy and share does not sav
  const prior=$('firstResponse').value||null;
  if(prior&&$('phase').value==='first')throw Error('A first response cannot link to another first response.');
  if(prior&&!S.attempts.some(r=>r.id===prior&&r.assignment_id===a.id))throw Error('The linked first response must belong to this assignment.');
- return {id:crypto.randomUUID(),participant_id:S.participant,assignment_id:a.id,synthetic:!S.cloud,payload:{schemaVersion:2,entryType:'response',activityVersion:C.activityVersion,measures,...(pilot?{pilot}:{}),wonderId:S.wonderId||null,continuationOf:S.continuationId||null,frameworkId:S.framework,moduleId:m.id,contentVersion:m.version,rubricVersion:C.rubricVersion,contextId:f02Note?(f02Observation.source||'f02')+'-'+f02Observation.topicId:context().id,contextVersion:f02Note?(f02Observation.version||'1.0.0'):(context().focus?'1.0.0':'0.1.0'),mode:S.mode,stage:stages[S.stage],sessionDate:$('sessionDate').value,phase:$('phase').value,firstResponseId:prior,performance,support,selection:$('selection').value,participation:$('engagement').value,backgroundRevealed:S.knowledgeRevealed,modelViewed:S.modelViewed,responses,ratings},created_at:new Date().toISOString()};
+ return {id:crypto.randomUUID(),participant_id:S.participant,assignment_id:a.id,synthetic:!S.cloud,payload:{schemaVersion:2,entryType:'response',activityVersion:C.activityVersion,measures,...(work?{participantWork:{id:work.id,moduleId:work.moduleId,contentVersion:work.contentVersion,organiser:work.organiser||null,example:work.example||null,stage:work.stage}}:{}),...(pilot?{pilot}:{}),wonderId:S.wonderId||null,continuationOf:S.continuationId||null,frameworkId:S.framework,moduleId:m.id,contentVersion:m.version,rubricVersion:C.rubricVersion,contextId:f02Note?(f02Observation.source||'f02')+'-'+f02Observation.topicId:context().id,contextVersion:f02Note?(f02Observation.version||'1.0.0'):(context().focus?'1.0.0':'0.1.0'),mode:S.mode,stage:stages[S.stage],sessionDate:$('sessionDate').value,phase:$('phase').value,firstResponseId:prior,performance,support,selection:$('selection').value,participation:$('engagement').value,backgroundRevealed:S.knowledgeRevealed,modelViewed:S.modelViewed,responses,ratings},created_at:new Date().toISOString()};
 }
 async function savePending(){if(S.busy||!S.pending)return;setBusy(true);const row=S.pending,ticket=S.generation;try{const saved=S.cloud?await S.adapter.saveAttempt(row):row;if(ticket!==S.generation)return;if(!S.attempts.some(a=>a.id===saved.id))S.attempts.push(saved);S.pending=null;S.dirty=false;if(saved.payload.entryType==='wonder'){S.wonderDirty=false;$('wonderQuestion').value='';}const stored=persistDemo();msg(S.cloud?'Saved to authorised participant record and read back.':stored?'Saved synthetic response in this browser tab session.':'Saved in memory only; browser storage is unavailable.');$('retry').hidden=true;renderHistory();}catch(e){if(ticket===S.generation){msg('Not confirmed saved. Your response remains here. '+e.message);$('retry').hidden=false;}}finally{if(ticket===S.generation)setBusy(false)}}
 function renderHistory(){renderWonders();if(f02Observation&&document.body.dataset.f02View==='clinician')$('assignF02').hidden=!!assignment();const a=assignment();$('firstResponse').replaceChildren(option('','No linked first response'),...S.attempts.filter(r=>r.assignment_id===a?.id&&r.payload.phase==='first').map(r=>option(r.id,r.payload.sessionDate+' · '+r.payload.contextId)));
@@ -194,6 +195,14 @@ function showF02Clinician(activity){
  $('presentation').value='oral';
  $('backF02').textContent=activity.source==='clinical-preview'?'Back to teaching workspace':'Back to the tree';
  $('assignF02').textContent='Assign '+S.module+' for recording';
+ const linked=$('linkedParticipantWork');
+ linked.replaceChildren();linked.hidden=!activity.work;
+ if(activity.work){
+  const work=activity.work;
+  linked.append(n('strong','Linked participant work'),n('p',work.title+' · '+work.stage+' · '+work.contentVersion+' · '+(work.organiser||'saved response')));
+  if(work.draft.explanation)linked.append(n('p',work.draft.explanation));
+  if(work.draft.nodes)linked.append(n('p',work.draft.nodes.map(item=>item.label).filter(Boolean).join(' · ')));
+ }
  $('f02RecordSkill').textContent='Skill to listen for: '+(activity.lookFor||'Uses a sorting rule to place an example and explain why it belongs.')+(activity.usedHelp?' The learner opened the practice clue.':'');
  window.scrollTo(0,0);
 }

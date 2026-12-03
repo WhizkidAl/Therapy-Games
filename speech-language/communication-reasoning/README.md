@@ -61,3 +61,7 @@ In the toolkit choose a framework, then choose an example under What will we wor
 ## Visual implementation preview
 
 Open index.html for the new teaching workspace. The clinician workspace opens the preserved assignment and observation interface. The full prior library is available from that workspace. Phase one includes My Words and Meanings and the three diagram types F02, F02.2 and F03. See CLINICAL-AUTHORING.md for the editable content package and schema. The package is draft for clinician review. These activities use synthetic browser-tab storage only. Eleven automated test groups pass.
+
+## Clinical Review 04 authoring package
+
+The active copy is now clinical-content-v1-1.json (schemaVersion 1.1.0) with clinical-content-v1-1.schema.json. Keep the 1.0 package as a historical reference. The preview adds authorable routes, comparison tables, classification concepts and description exercises. The builder reads the editable JSON directly. The draft source script documents how the initial Review 04 package was assembled. It is not part of the build and should not replace an edited package.

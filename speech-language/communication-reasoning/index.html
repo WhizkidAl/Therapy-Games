@@ -133,6 +133,22 @@ body[data-f02-view="clinical-preview"] > .layout { display:none; }
 .cr-spokes {position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
 .cr-spokes line {stroke:var(--connector);stroke-width:1.5;vector-effect:non-scaling-stroke;}
 .cr-attribute {min-width:0;position:relative;background:#edf3fe;border:1px solid #698abc;border-radius:var(--radius-md);padding:var(--space-sm);overflow-wrap:anywhere;}
+#clinicalWorkspace .review-map {margin:0;}
+.review-map-caption {font-weight:600;margin-bottom:var(--space-sm);}
+.review-map-body {position:relative;}
+.review-connectors {position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;}
+.review-connectors path {fill:none;stroke:var(--connector);stroke-width:2;}
+.review-map-row {display:flex;gap:var(--space-sm);position:relative;justify-content:center;}
+.review-map-lower {margin-top:28px;}
+.review-map-node {flex:0 1 520px;min-width:0;overflow-wrap:anywhere;border:1px solid #698abc;background:#edf3fe;border-radius:var(--radius-md);padding:var(--space-sm);}
+.review-map-row:first-of-type .review-map-node {background:#e6f0ee;border-color:#176b67;}
+.review-matrix table {min-width:590px;}
+.review-matrix td {min-width:170px;}
+.review-dimensions {display:flex;flex-wrap:wrap;gap:0 var(--space-md);margin:var(--space-md) 0;border:1px solid var(--border);}
+.review-word-map {text-align:center;background:#f4f7f6;padding:var(--space-md);border-radius:var(--radius-lg);}
+.review-word-links {display:flex;flex-wrap:wrap;justify-content:center;gap:var(--space-sm);list-style:none;margin:0;padding:0;}
+.review-word-links li {display:flex;flex-direction:column;align-items:center;gap:var(--space-xs);padding:16px 0 0;min-width:min(140px,100%);position:relative;}
+.review-word-links li::before {content:'';position:absolute;left:50%;top:0;height:15px;border-left:2px solid var(--connector);}
 #clinicalWorkspace .cr-attribute p {margin:0;}
 @media(max-width:760px) {
   #clinicalWorkspace {margin:0;padding:0;}
@@ -196,7 +212,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
---></head><body><header><div class="eyebrow">Whiz Kids · Communication and Reasoning Toolkit</div><h1>Understand the reference.<br>Share the meaning.</h1><p>Pick a communication tool. Try a ready-made example or bring a story, clip or question you already use.</p></header><div id="notice" class="notice">Demo workspace. You can discuss familiar material in your session. Use fictional names and sample responses in anything you enter here. Samples stay in this browser tab.</div><div id="clinicalWorkspace" hidden></div><div id="f02Workspace" hidden></div><div class="layout"><aside><button type="button" id="openF02">Open the F02 science tree</button><button type="button" id="openClinicalWorkspace">Open the teaching workspace</button><h2>Your toolkit</h2><div><label for="participant">Participant workspace</label><select id="participant" data-lock><option value="demo-01">Demo learner 01</option><option value="demo-02">Demo learner 02</option></select></div><button id="cloud" class="secondary" data-lock>Open authorised records</button><button id="leaveCloud" hidden data-lock>Close participant records</button><p class="help">Cloud activation remains pending. The sample selector is not an access-control test.</p><nav id="library" class="library" aria-label="Framework library"></nav></aside><main><section id="tool"><span id="ref" class="tag"></span><h2 id="title"></h2><p id="purpose"></p><div class="no-print"><div><label for="module">Teaching module</label><select id="module" data-lock></select></div><p id="assignment"></p><button id="assign" class="secondary" data-lock>Assign this module version</button><div><label for="context">What will we work on?</label><select id="context" data-lock></select></div><h3>Teaching stage</h3><div id="stages" class="stages" role="group" aria-label="Teaching stage"></div></div><div id="flow" class="flow"><span>Presented information</span><b>+</b><span>Prior knowledge</span><b>→</b><span>Inferred meaning</span><b>→</b><span>Shared recognition</span><b>→</b><span>Potential connection</span></div><p id="belonging" class="example">Shared knowledge can help people connect, but it is not a requirement for acceptance. Not recognising a reference may reflect different experiences or access. You can ask, learn more, change the topic or choose not to join.</p><div id="stagePanel" class="example"><h3 id="stageTitle"></h3><p id="stageFocus"></p><p id="stageHelp"></p><h4>Prompts for this stage</h4><ol id="stageSteps"></ol></div><details id="frameworkReference"><summary>Full framework reference</summary><ol id="steps"></ol><p id="practice"></p></details><div class="no-print"><button id="model" class="secondary" data-lock>Show worked model</button></div><p id="example" class="example" hidden></p><p class="help">Draft teaching content. Informal observations only; no diagnostic or automatic mastery judgement.</p><div class="no-print"><button id="print" class="secondary" data-lock>Print generic organiser</button><button id="canva" class="secondary" data-lock>Export generic Canva CSV</button></div></section><section id="wonders" class="no-print"><h2>Things I Wonder About</h2><p>Your questions can start an investigation. You do not need to choose a prepared topic.</p><label for="wonderQuestion">A question to revisit</label><textarea id="wonderQuestion" maxlength="2000" rows="2"></textarea><button id="saveWonder" data-lock>Save question to collection</button><p class="help">Assign a module version first. A saved question is not counted as a clinical outcome.</p><div id="wonderList"></div></section><section id="activity"><h2>Explore and explain</h2><div class="grid"><div><label for="mode">Activity mode</label><select id="mode" data-lock><option value="organiser">Visual organiser</option><option value="teach-me">Teach Me — I am the expert</option><option value="investigate">Investigate — follow my curiosity</option><option value="enjoy">Enjoy and share — no scoring or saving</option></select></div></div><p id="modeHelp"></p><div class="example"><strong id="exampleLabel">Ready-made example</strong><p id="stimulus"></p><small id="source"></small> <a id="exampleSource" target="_blank" rel="noopener noreferrer" hidden></a><div><button id="revealBackground" class="secondary" data-lock>Reveal background knowledge</button><button id="revealMeaning" class="secondary" data-lock>Show one possible interpretation</button></div><p id="background" hidden></p><p id="meaning" hidden></p></div><div id="responseForm"></div></section><section id="capture"><div id="f02RecordNav" hidden><button type="button" id="backF02">Back to the tree</button><button type="button" id="assignF02">Assign F02 for recording</button><p id="f02RecordSkill"></p></div><h2>Clinician record</h2><p>Write down the skill you were listening for, what the learner said or did, and the help they used.</p><p id="captureStage" class="help"></p><form id="observation" onsubmit="return false"><details id="pilotPanel" class="example"><summary>Record one observation</summary><p id="pilotAnchor"></p><p class="help">One opportunity per save. Use the same series code for comparable examples and a new item code for each new stimulus. Use generic codes such as compare-a and probe-01.</p><div class="grid"><div><label for="pilotSeries">Series code</label><input id="pilotSeries" type="text" value="" ></div><div><label for="pilotItem">Item code</label><input id="pilotItem" type="text" value="" ></div><div><label for="pilotPhase">Pilot visit phase</label><select id="pilotPhase" ><option value="">Choose…</option><option value="baseline">Baseline</option><option value="practice">Teaching or practice</option><option value="transfer">Transfer to an unpracticed item</option><option value="maintenance">Delayed follow-up</option></select></div><div><label for="pilotExposure">Item exposure</label><select id="pilotExposure" ><option value="">Choose…</option><option value="unseen">Established as unpracticed</option><option value="practised">Practiced or previously presented</option><option value="unknown">Unknown</option></select></div><div><label for="pilotResult">What did you observe?</label><select id="pilotResult" ><option value="">Choose…</option><option value="met">Saw the skill in this activity</option><option value="not-met">Tried it; skill not yet seen in this activity</option><option value="not-sampled">No opportunity to observe it</option></select></div></div><p class="help">Record performance, visual scaffold use and cues below. Keep format and complexity comparable across visits. Leave optional ratings blank unless observed.</p></details><div class="grid">
+--></head><body><header><div class="eyebrow">Whiz Kids · Communication and Reasoning Toolkit</div><h1>Understand the reference.<br>Share the meaning.</h1><p>Pick a communication tool. Try a ready-made example or bring a story, clip or question you already use.</p></header><div id="notice" class="notice">Demo workspace. You can discuss familiar material in your session. Use fictional names and sample responses in anything you enter here. Samples stay in this browser tab.</div><div id="clinicalWorkspace" hidden></div><div id="f02Workspace" hidden></div><div class="layout"><aside><button type="button" id="openF02">Open the F02 science tree</button><button type="button" id="openClinicalWorkspace">Open the teaching workspace</button><h2>Your toolkit</h2><div><label for="participant">Participant workspace</label><select id="participant" data-lock><option value="demo-01">Demo learner 01</option><option value="demo-02">Demo learner 02</option></select></div><button id="cloud" class="secondary" data-lock>Open authorised records</button><button id="leaveCloud" hidden data-lock>Close participant records</button><p class="help">Cloud activation remains pending. The sample selector is not an access-control test.</p><nav id="library" class="library" aria-label="Framework library"></nav></aside><main><section id="tool"><span id="ref" class="tag"></span><h2 id="title"></h2><p id="purpose"></p><div class="no-print"><div><label for="module">Teaching module</label><select id="module" data-lock></select></div><p id="assignment"></p><button id="assign" class="secondary" data-lock>Assign this module version</button><div><label for="context">What will we work on?</label><select id="context" data-lock></select></div><h3>Teaching stage</h3><div id="stages" class="stages" role="group" aria-label="Teaching stage"></div></div><div id="flow" class="flow"><span>Presented information</span><b>+</b><span>Prior knowledge</span><b>→</b><span>Inferred meaning</span><b>→</b><span>Shared recognition</span><b>→</b><span>Potential connection</span></div><p id="belonging" class="example">Shared knowledge can help people connect, but it is not a requirement for acceptance. Not recognising a reference may reflect different experiences or access. You can ask, learn more, change the topic or choose not to join.</p><div id="stagePanel" class="example"><h3 id="stageTitle"></h3><p id="stageFocus"></p><p id="stageHelp"></p><h4>Prompts for this stage</h4><ol id="stageSteps"></ol></div><details id="frameworkReference"><summary>Full framework reference</summary><ol id="steps"></ol><p id="practice"></p></details><div class="no-print"><button id="model" class="secondary" data-lock>Show worked model</button></div><p id="example" class="example" hidden></p><p class="help">Draft teaching content. Informal observations only; no diagnostic or automatic mastery judgement.</p><div class="no-print"><button id="print" class="secondary" data-lock>Print generic organiser</button><button id="canva" class="secondary" data-lock>Export generic Canva CSV</button></div></section><section id="wonders" class="no-print"><h2>Things I Wonder About</h2><p>Your questions can start an investigation. You do not need to choose a prepared topic.</p><label for="wonderQuestion">A question to revisit</label><textarea id="wonderQuestion" maxlength="2000" rows="2"></textarea><button id="saveWonder" data-lock>Save question to collection</button><p class="help">Assign a module version first. A saved question is not counted as a clinical outcome.</p><div id="wonderList"></div></section><section id="activity"><h2>Explore and explain</h2><div class="grid"><div><label for="mode">Activity mode</label><select id="mode" data-lock><option value="organiser">Visual organiser</option><option value="teach-me">Teach Me — I am the expert</option><option value="investigate">Investigate — follow my curiosity</option><option value="enjoy">Enjoy and share — no scoring or saving</option></select></div></div><p id="modeHelp"></p><div class="example"><strong id="exampleLabel">Ready-made example</strong><p id="stimulus"></p><small id="source"></small> <a id="exampleSource" target="_blank" rel="noopener noreferrer" hidden></a><div><button id="revealBackground" class="secondary" data-lock>Reveal background knowledge</button><button id="revealMeaning" class="secondary" data-lock>Show one possible interpretation</button></div><p id="background" hidden></p><p id="meaning" hidden></p></div><div id="responseForm"></div></section><section id="capture"><div id="f02RecordNav" hidden><button type="button" id="backF02">Back to the tree</button><button type="button" id="assignF02">Assign F02 for recording</button><p id="f02RecordSkill"></p><div id="linkedParticipantWork" hidden></div></div><h2>Clinician record</h2><p>Write down the skill you were listening for, what the learner said or did, and the help they used.</p><p id="captureStage" class="help"></p><form id="observation" onsubmit="return false"><details id="pilotPanel" class="example"><summary>Record one observation</summary><p id="pilotAnchor"></p><p class="help">One opportunity per save. Use the same series code for comparable examples and a new item code for each new stimulus. Use generic codes such as compare-a and probe-01.</p><div class="grid"><div><label for="pilotSeries">Series code</label><input id="pilotSeries" type="text" value="" ></div><div><label for="pilotItem">Item code</label><input id="pilotItem" type="text" value="" ></div><div><label for="pilotPhase">Pilot visit phase</label><select id="pilotPhase" ><option value="">Choose…</option><option value="baseline">Baseline</option><option value="practice">Teaching or practice</option><option value="transfer">Transfer to an unpracticed item</option><option value="maintenance">Delayed follow-up</option></select></div><div><label for="pilotExposure">Item exposure</label><select id="pilotExposure" ><option value="">Choose…</option><option value="unseen">Established as unpracticed</option><option value="practised">Practiced or previously presented</option><option value="unknown">Unknown</option></select></div><div><label for="pilotResult">What did you observe?</label><select id="pilotResult" ><option value="">Choose…</option><option value="met">Saw the skill in this activity</option><option value="not-met">Tried it; skill not yet seen in this activity</option><option value="not-sampled">No opportunity to observe it</option></select></div></div><p class="help">Record performance, visual scaffold use and cues below. Keep format and complexity comparable across visits. Leave optional ratings blank unless observed.</p></details><div class="grid">
 <div><label for="sessionDate">Session date (Perth)</label><input id="sessionDate" type="date" value="" ></div>
 <div><label for="phase">Response phase</label><select id="phase" ><option value="first">First response before teaching</option><option value="teaching">Teaching / supported response</option><option value="transfer">Transfer / generalisation</option></select></div>
 <div><label for="firstResponse">Link to saved first response</label><select id="firstResponse" ></select></div>
@@ -1662,11 +1678,11 @@ window.mountF02Science = function ({ root, participant, openClinician, openToolk
   return {render, reset(){data=read();phase=0;view='toolkit';feedback='';placement='';revealed=false;usedHelp=false;modelSeen=false;}};
 };
 </script><script>window.TOOLKIT_CLINICAL_CONTENT={
-  "schemaVersion": "1.0.0",
+  "schemaVersion": "1.1.0",
   "modules": [
     {
       "id": "F02",
-      "contentVersion": "1.0.0-draft.1",
+      "contentVersion": "1.1.0-draft.1",
       "reviewStatus": "draft",
       "title": "Organise my ideas",
       "purpose": "Group ideas so you can see where examples belong and explain how they are related.",
@@ -1681,9 +1697,9 @@ window.mountF02Science = function ({ root, participant, openClinician, openToolk
       "lessons": {
         "learn": "The topic names the whole subject. A category is a group. A subcategory is a smaller group within it. An attribute is a feature, such as number of wheels. An example is a specific member, such as a bus.",
         "model": "Transport is the topic. Land, Water and Air are ways of grouping it. Ferry belongs under Water because that is where it normally travels.",
-        "practice": "Two branches have their examples. Add ferry and boat to the Water branch. Explain the sorting rule. Could a seaplane fit more than one branch if the rule includes where it takes off?",
+        "practice": "Name the topic and the sorting rule. Find a misplaced example, then move it and explain your decision. An attribute describes something; a category groups examples.",
         "apply": "Pick a topic. Name a sorting rule, add categories and examples, and explain one placement aloud or in writing.",
-        "transfer": "Choose another topic, such as substances in science, characters in a novel or music. Use a fresh rule and explain where a difficult example could go."
+        "transfer": "Re-sort the same examples using a different rule or choose an abstract topic. Explain why both groupings can be useful. If an example fits twice, give the reason for each placement."
       },
       "examples": [
         {
@@ -1747,10 +1763,68 @@ window.mountF02Science = function ({ root, participant, openClinician, openToolk
             }
           ],
           "practiceOmit": [
-            "ferry",
             "boat"
           ],
-          "feedback": "Ferry and boat fit Water because that is where they usually travel. Number of wheels is an attribute. A bus is an example."
+          "feedback": "Ferry belongs under Water using the first rule. A bus can have wheels, but number of wheels is an attribute. A seaplane might fit both Water and Air if you change the rule to where it operates.",
+          "practiceMoves": {
+            "ferry": "air"
+          },
+          "alternatives": [
+            {
+              "title": "By whether it runs on rails",
+              "rule": "Group by whether normal travel uses fixed rails.",
+              "nodes": [
+                {
+                  "id": "rails",
+                  "label": "Runs on rails",
+                  "kind": "category",
+                  "parent": null
+                },
+                {
+                  "id": "no-rails",
+                  "label": "Does not run on rails",
+                  "kind": "category",
+                  "parent": null
+                },
+                {
+                  "id": "bus",
+                  "label": "Bus",
+                  "kind": "example",
+                  "parent": "no-rails"
+                },
+                {
+                  "id": "train",
+                  "label": "Train",
+                  "kind": "example",
+                  "parent": "rails"
+                },
+                {
+                  "id": "ferry",
+                  "label": "Ferry",
+                  "kind": "example",
+                  "parent": "no-rails"
+                },
+                {
+                  "id": "boat",
+                  "label": "Boat",
+                  "kind": "example",
+                  "parent": "no-rails"
+                },
+                {
+                  "id": "plane",
+                  "label": "Plane",
+                  "kind": "example",
+                  "parent": "no-rails"
+                },
+                {
+                  "id": "helicopter",
+                  "label": "Helicopter",
+                  "kind": "example",
+                  "parent": "no-rails"
+                }
+              ]
+            }
+          ]
         },
         {
           "id": "periodic-table",
@@ -1847,12 +1921,54 @@ window.mountF02Science = function ({ root, participant, openClinician, openToolk
           ],
           "feedback": "A magnet can attract an object from a distance, so magnetic force belongs under Non-contact forces.",
           "model": "Gravity goes under Non-contact forces because objects can attract while apart. A push by hand goes under Contact forces because the hand touches the object."
+        },
+        {
+          "id": "school-change",
+          "topic": "Reasons for changing a school rule",
+          "rule": "Group by whom the reason mainly concerns.",
+          "nodes": [
+            {
+              "id": "students",
+              "label": "Students",
+              "kind": "category",
+              "parent": null
+            },
+            {
+              "id": "staff",
+              "label": "Staff",
+              "kind": "category",
+              "parent": null
+            },
+            {
+              "id": "access",
+              "label": "Access",
+              "kind": "subcategory",
+              "parent": "students"
+            },
+            {
+              "id": "later-bus",
+              "label": "Later buses make it easier to stay",
+              "kind": "example",
+              "parent": "access"
+            },
+            {
+              "id": "supervise",
+              "label": "A later finish requires more supervision",
+              "kind": "example",
+              "parent": "staff"
+            }
+          ],
+          "practiceOmit": [
+            "later-bus"
+          ],
+          "feedback": "A change can affect more than one group. State the rule and explain each connection rather than forcing every reason into one branch.",
+          "model": "I can group reasons by who is affected or by what matters, such as access, fairness and effort. A later bus can belong in both discussion maps for different reasons."
         }
       ]
     },
     {
       "id": "F02.2",
-      "contentVersion": "1.0.0-draft.1",
+      "contentVersion": "1.1.0-draft.1",
       "reviewStatus": "draft",
       "title": "Decide what belongs",
       "purpose": "Use a definition to decide what belongs in a category and explain your decision.",
@@ -1864,7 +1980,7 @@ window.mountF02Science = function ({ root, participant, openClinician, openToolk
         "I cannot decide until I know …"
       ],
       "lessons": {
-        "learn": "A defining characteristic has to be present. An associated characteristic may be common, but it does not decide membership.",
+        "learn": "A necessary feature has to be present. A sufficient set of features is enough to decide membership under your definition. An associated feature may be common without deciding membership. A triangle needs straight sides, but straight sides alone are not enough. Together, flat, closed and exactly three straight sides are enough for this definition. Looking pointy or being large does not decide membership.",
         "model": "A long, narrow shape still counts as a triangle if it is flat, closed and has exactly three straight sides. The size and its orientation are associated features.",
         "practice": "Use the definition to group the items. Highlight the characteristic that decides each placement.",
         "apply": "Classify the new examples yourself. If information is missing, say what you would check.",
@@ -1926,11 +2042,315 @@ window.mountF02Science = function ({ root, participant, openClinician, openToolk
           "reason": "Check if the shape is closed and each side is straight.",
           "set": "apply"
         }
+      ],
+      "concepts": [
+        {
+          "id": "functional",
+          "title": "Functional · Refillable drink container",
+          "definition": "A portable container designed to hold a drink and be filled again after normal use.",
+          "characteristics": [
+            "Holds a drink",
+            "Can be filled again",
+            "Designed for repeated use"
+          ],
+          "items": [
+            {
+              "id": "functional-0",
+              "text": "A screw-top reusable drink bottle",
+              "answer": "examples",
+              "reason": "It holds drinks and is designed to be filled again.",
+              "set": "model"
+            },
+            {
+              "id": "functional-1",
+              "text": "A disposable sealed pouch with no opening for refilling",
+              "answer": "non-examples",
+              "reason": "The pouch has no refill opening and is intended for one use.",
+              "set": "model"
+            },
+            {
+              "id": "functional-2",
+              "text": "An unlabelled container whose lid cannot be seen",
+              "answer": "uncertain",
+              "reason": "Check whether it holds drinks and has a refill opening.",
+              "set": "model"
+            },
+            {
+              "id": "functional-3",
+              "text": "A refillable flask",
+              "answer": "examples",
+              "reason": "It holds drinks and is designed to be filled again.",
+              "set": "practice"
+            },
+            {
+              "id": "functional-4",
+              "text": "A single-use foil sachet",
+              "answer": "non-examples",
+              "reason": "The pouch has no refill opening and is intended for one use.",
+              "set": "practice"
+            },
+            {
+              "id": "functional-5",
+              "text": "A refillable sports cup with a lid",
+              "answer": "examples",
+              "reason": "It holds drinks and is designed to be filled again.",
+              "set": "apply"
+            },
+            {
+              "id": "functional-6",
+              "text": "A container sold without a description",
+              "answer": "uncertain",
+              "reason": "Check whether it holds drinks and has a refill opening.",
+              "set": "apply"
+            }
+          ]
+        },
+        {
+          "id": "scientific",
+          "title": "Scientific · Chemical element",
+          "definition": "A chemical element is defined by atoms having the same number of protons.",
+          "characteristics": [
+            "Identify the kind of atoms",
+            "The atoms of one element have the same proton number"
+          ],
+          "items": [
+            {
+              "id": "scientific-0",
+              "text": "A sample containing only helium atoms",
+              "answer": "examples",
+              "reason": "Only one element is specified.",
+              "set": "model"
+            },
+            {
+              "id": "scientific-1",
+              "text": "Water made of hydrogen and oxygen atoms",
+              "answer": "non-examples",
+              "reason": "Water contains two different elements and the sample is a compound.",
+              "set": "model"
+            },
+            {
+              "id": "scientific-2",
+              "text": "An unlabelled gas sample",
+              "answer": "uncertain",
+              "reason": "Check which atoms or molecules are in the gas.",
+              "set": "model"
+            },
+            {
+              "id": "scientific-3",
+              "text": "A sample containing only neon atoms",
+              "answer": "examples",
+              "reason": "Only one element is specified.",
+              "set": "practice"
+            },
+            {
+              "id": "scientific-4",
+              "text": "A mixture of helium and neon",
+              "answer": "non-examples",
+              "reason": "The mixture contains atoms of two elements with different proton numbers.",
+              "set": "practice"
+            },
+            {
+              "id": "scientific-5",
+              "text": "A sample containing only argon atoms",
+              "answer": "examples",
+              "reason": "Only one element is specified.",
+              "set": "apply"
+            },
+            {
+              "id": "scientific-6",
+              "text": "A gas labelled only “sample A”",
+              "answer": "uncertain",
+              "reason": "Check which atoms or molecules are in the gas.",
+              "set": "apply"
+            }
+          ]
+        },
+        {
+          "id": "linguistic",
+          "title": "Linguistic · Adjective in context",
+          "definition": "In this activity, identify words used to describe a noun. Use the whole sentence to establish their role.",
+          "characteristics": [
+            "Identify the noun",
+            "Check how the word relates to the noun in this sentence"
+          ],
+          "items": [
+            {
+              "id": "linguistic-0",
+              "text": "“Quiet” in “a quiet room”",
+              "answer": "examples",
+              "reason": "It describes the noun in this sentence.",
+              "set": "model"
+            },
+            {
+              "id": "linguistic-1",
+              "text": "“Quietly” in “they spoke quietly”",
+              "answer": "non-examples",
+              "reason": "It describes how the action was done, not the noun.",
+              "set": "model"
+            },
+            {
+              "id": "linguistic-2",
+              "text": "“Light” shown without a sentence",
+              "answer": "uncertain",
+              "reason": "Check the whole sentence to see the word’s role.",
+              "set": "model"
+            },
+            {
+              "id": "linguistic-3",
+              "text": "“Heavy” in “a heavy bag”",
+              "answer": "examples",
+              "reason": "It describes the noun in this sentence.",
+              "set": "practice"
+            },
+            {
+              "id": "linguistic-4",
+              "text": "“Slowly” in “it moved slowly”",
+              "answer": "non-examples",
+              "reason": "It describes how the action was done, not the noun.",
+              "set": "practice"
+            },
+            {
+              "id": "linguistic-5",
+              "text": "“Bright” in “a bright screen”",
+              "answer": "examples",
+              "reason": "It describes the noun in this sentence.",
+              "set": "apply"
+            },
+            {
+              "id": "linguistic-6",
+              "text": "“Clean” shown without a sentence",
+              "answer": "uncertain",
+              "reason": "Check the whole sentence to see the word’s role.",
+              "set": "apply"
+            }
+          ]
+        },
+        {
+          "id": "abstract",
+          "title": "Abstract · Fair turn-taking",
+          "definition": "For this discussion, fair turn-taking means each person has a reasonable opportunity to participate under a rule they can understand.",
+          "characteristics": [
+            "A meaningful chance to participate",
+            "The rule can be understood"
+          ],
+          "items": [
+            {
+              "id": "abstract-0",
+              "text": "Everyone can take a turn and extra time is available when needed",
+              "answer": "examples",
+              "reason": "Each person has a meaningful opportunity under an understandable arrangement.",
+              "set": "model"
+            },
+            {
+              "id": "abstract-1",
+              "text": "One person takes every turn and never opens the activity to others",
+              "answer": "non-examples",
+              "reason": "Other people are denied an opportunity to join under this rule.",
+              "set": "model"
+            },
+            {
+              "id": "abstract-2",
+              "text": "Everyone gets one minute but it is unclear whether all can use the equipment",
+              "answer": "uncertain",
+              "reason": "Check whether the rule provides a usable opportunity for each person.",
+              "set": "model"
+            },
+            {
+              "id": "abstract-3",
+              "text": "Each person gets a chance to speak in a way they can access",
+              "answer": "examples",
+              "reason": "Each person has a meaningful opportunity under an understandable arrangement.",
+              "set": "practice"
+            },
+            {
+              "id": "abstract-4",
+              "text": "A new member is skipped without a reason or way to join",
+              "answer": "non-examples",
+              "reason": "Other people are denied an opportunity to join under this rule.",
+              "set": "practice"
+            },
+            {
+              "id": "abstract-5",
+              "text": "Each player gets a turn under a rule the group can understand",
+              "answer": "examples",
+              "reason": "Each person has a meaningful opportunity under an understandable arrangement.",
+              "set": "apply"
+            },
+            {
+              "id": "abstract-6",
+              "text": "The group changed the rule, but we do not know whether everyone could use it",
+              "answer": "uncertain",
+              "reason": "Check whether the rule provides a usable opportunity for each person.",
+              "set": "apply"
+            }
+          ]
+        },
+        {
+          "id": "contested",
+          "title": "Contested · What counts as a team sport?",
+          "definition": "Working definition A: participants cooperate as a team and their coordinated performance counts towards the result.",
+          "characteristics": [
+            "More than one teammate",
+            "Coordination contributes to a shared result"
+          ],
+          "alternative": "Working definition B: individual performances count if they contribute to a named team result. A coordinated performance is optional.",
+          "items": [
+            {
+              "id": "contested-0",
+              "text": "A relay in which teammates pass the baton",
+              "answer": "examples",
+              "reason": "Teammates coordinate and their performance counts towards a shared result.",
+              "set": "model"
+            },
+            {
+              "id": "contested-1",
+              "text": "A runner timing a solo practice lap",
+              "answer": "non-examples",
+              "reason": "It has no coordinated team performance or team result.",
+              "set": "model"
+            },
+            {
+              "id": "contested-2",
+              "text": "A club’s individual times are added into one score",
+              "answer": "uncertain",
+              "reason": "Check which definition applies and whether coordination is part of the result.",
+              "set": "model"
+            },
+            {
+              "id": "contested-3",
+              "text": "A doubles match with two teammates working together",
+              "answer": "examples",
+              "reason": "Teammates coordinate and their performance counts towards a shared result.",
+              "set": "practice"
+            },
+            {
+              "id": "contested-4",
+              "text": "A solo climb with no team result",
+              "answer": "non-examples",
+              "reason": "It has no coordinated team performance or team result.",
+              "set": "practice"
+            },
+            {
+              "id": "contested-5",
+              "text": "A team rowing race",
+              "answer": "examples",
+              "reason": "Teammates coordinate and their performance counts towards a shared result.",
+              "set": "apply"
+            },
+            {
+              "id": "contested-6",
+              "text": "A school scores teams by adding individually played matches",
+              "answer": "uncertain",
+              "reason": "Check which definition applies and whether coordination is part of the result.",
+              "set": "apply"
+            }
+          ]
+        }
       ]
     },
     {
       "id": "F03",
-      "contentVersion": "1.0.0-draft.1",
+      "contentVersion": "1.1.0-draft.1",
       "reviewStatus": "draft",
       "title": "Describe it",
       "purpose": "Choose useful attributes so someone else can picture, identify or understand what you mean.",
@@ -2149,6 +2569,1198 @@ window.mountF02Science = function ({ root, participant, openClinician, openToolk
           ],
           "model": "Fairness is a principle for making decisions about how people are treated. It can mean giving people different support when their needs differ. The purpose of the decision helps explain what is fair in that situation."
         }
+      ],
+      "exercises": [
+        {
+          "id": "missing",
+          "title": "Notice a missing attribute",
+          "prompt": "Find an attribute that would help the listener recognise the target. Add it to the web before you speak."
+        },
+        {
+          "id": "vague",
+          "title": "Make a vague description specific",
+          "example": "“It’s a thing you use.”",
+          "prompt": "Choose a useful attribute. Replace the vague word with a detail a listener could picture."
+        },
+        {
+          "id": "irrelevant",
+          "title": "Leave out irrelevant information",
+          "example": "“I saw it on a Tuesday.”",
+          "prompt": "Would that detail help identify the target or answer the question? Select one detail you would keep instead."
+        },
+        {
+          "id": "distinguish",
+          "title": "Choose what sets it apart",
+          "prompt": "Imagine the listener already knows the category. What would help them tell this item from a similar one?"
+        },
+        {
+          "id": "discourse",
+          "title": "Put the description together",
+          "prompt": "Start with what it is, then add two connected details. Finish with one distinction or a detail suited to the listener."
+        }
+      ]
+    },
+    {
+      "id": "F04",
+      "title": "Explain it",
+      "purpose": "Choose the kind of explanation the question needs.",
+      "organiser": "reasoning-map",
+      "lookFor": "Connects the relevant parts of an explanation and says how they lead to the outcome.",
+      "language": [
+        "First … then …",
+        "This works because …",
+        "One possible reason is …",
+        "We can see …; we still need to check …"
+      ],
+      "lessons": {
+        "learn": "Read the title of each card. Follow the labelled connections to see how one idea supports or changes another.",
+        "model": "Follow the completed map. Explain one connection in your own words.",
+        "practice": "Fill the missing part together. Check why that idea belongs there and what would make the connection stronger.",
+        "apply": "Bring a fresh situation. Build your own version, then explain or write the whole response.",
+        "transfer": "Use the structure with a different audience, question or subject. Say what stayed useful and what you changed."
+      },
+      "reviewStatus": "draft",
+      "contentVersion": "1.0.0-draft.1",
+      "routes": [
+        {
+          "id": "procedure",
+          "title": "Procedural",
+          "intention": "How do I do it?",
+          "rows": [
+            [
+              {
+                "id": "goal",
+                "title": "Goal",
+                "model": "Make a paper bookmark."
+              }
+            ],
+            [
+              {
+                "id": "materials",
+                "title": "Materials and starting point",
+                "model": "Start with a strip of card and a ruler."
+              }
+            ],
+            [
+              {
+                "id": "first",
+                "title": "First",
+                "model": "Measure the length you want."
+              }
+            ],
+            [
+              {
+                "id": "next",
+                "title": "Next",
+                "model": "Mark it and trim the card."
+              }
+            ],
+            [
+              {
+                "id": "check",
+                "title": "Check the result",
+                "model": "Check that the bookmark fits inside the book without covering the text."
+              }
+            ]
+          ],
+          "edges": [
+            {
+              "from": "goal",
+              "to": "materials",
+              "label": "leads to"
+            },
+            {
+              "from": "materials",
+              "to": "first",
+              "label": "leads to"
+            },
+            {
+              "from": "first",
+              "to": "next",
+              "label": "leads to"
+            },
+            {
+              "from": "next",
+              "to": "check",
+              "label": "leads to"
+            }
+          ],
+          "error": "“Cut the card” alone misses the materials, order and check."
+        },
+        {
+          "id": "mechanism",
+          "title": "Mechanistic",
+          "intention": "How does it work?",
+          "rows": [
+            [
+              {
+                "id": "parts",
+                "title": "Parts",
+                "model": "The drive gear and the driven gear have teeth that mesh."
+              },
+              {
+                "id": "input",
+                "title": "Input",
+                "model": "Turn the handle attached to the drive gear."
+              }
+            ],
+            [
+              {
+                "id": "process",
+                "title": "Interaction",
+                "model": "The teeth push on the other gear as they mesh."
+              }
+            ],
+            [
+              {
+                "id": "output",
+                "title": "Result",
+                "model": "The other gear turns in the opposite direction."
+              }
+            ]
+          ],
+          "edges": [
+            {
+              "from": "parts",
+              "to": "process",
+              "label": "makes contact possible"
+            },
+            {
+              "from": "input",
+              "to": "process",
+              "label": "sets it in motion"
+            },
+            {
+              "from": "process",
+              "to": "output",
+              "label": "produces"
+            }
+          ],
+          "error": "Naming the gears without describing the contact does not explain how motion passes between them."
+        },
+        {
+          "id": "cause",
+          "title": "Causal",
+          "intention": "Why did it happen?",
+          "rows": [
+            [
+              {
+                "id": "observed",
+                "title": "Observed outcome",
+                "model": "The paper was wet after the bag sat under a window."
+              }
+            ],
+            [
+              {
+                "id": "cause",
+                "title": "Possible cause",
+                "model": "Rain may have blown through the open window."
+              },
+              {
+                "id": "alternative",
+                "title": "Alternative cause",
+                "model": "A water bottle may have leaked in the bag."
+              }
+            ],
+            [
+              {
+                "id": "check",
+                "title": "Check with evidence",
+                "model": "Check where the bag is wet and whether the bottle is leaking."
+              }
+            ],
+            [
+              {
+                "id": "conclusion",
+                "title": "Qualified conclusion",
+                "model": "Wet marks on the outside, with a dry bottle, would support rain as a cause."
+              }
+            ]
+          ],
+          "edges": [
+            {
+              "from": "observed",
+              "to": "cause",
+              "label": "might be explained by"
+            },
+            {
+              "from": "observed",
+              "to": "alternative",
+              "label": "might also be explained by"
+            },
+            {
+              "from": "cause",
+              "to": "check",
+              "label": "test"
+            },
+            {
+              "from": "alternative",
+              "to": "check",
+              "label": "test"
+            },
+            {
+              "from": "check",
+              "to": "conclusion",
+              "label": "supports or weakens"
+            }
+          ],
+          "error": "An event that happened earlier is not automatically the cause."
+        },
+        {
+          "id": "intent",
+          "title": "Intentional",
+          "intention": "Why might someone do it?",
+          "rows": [
+            [
+              {
+                "id": "seen",
+                "title": "Observed action",
+                "model": "A student moved their chair further from the group."
+              }
+            ],
+            [
+              {
+                "id": "intent-a",
+                "title": "One possible purpose",
+                "model": "They may want less noise."
+              },
+              {
+                "id": "intent-b",
+                "title": "Another possible purpose",
+                "model": "They may be making room for someone to pass."
+              }
+            ],
+            [
+              {
+                "id": "unknown",
+                "title": "What remains unknown",
+                "model": "The movement alone does not tell us what they intended."
+              },
+              {
+                "id": "ask",
+                "title": "How I could clarify",
+                "model": "Ask if the new spot works better for them, if it is useful to know."
+              }
+            ]
+          ],
+          "edges": [
+            {
+              "from": "seen",
+              "to": "intent-a",
+              "label": "could reflect"
+            },
+            {
+              "from": "seen",
+              "to": "intent-b",
+              "label": "could reflect"
+            },
+            {
+              "from": "intent-a",
+              "to": "unknown",
+              "label": "inference"
+            },
+            {
+              "from": "intent-b",
+              "to": "unknown",
+              "label": "inference"
+            },
+            {
+              "from": "intent-b",
+              "to": "ask",
+              "label": "can check"
+            }
+          ],
+          "error": "“They moved because they dislike us” turns a possibility into a certainty."
+        },
+        {
+          "id": "relationship",
+          "title": "Relational",
+          "intention": "Why do these work together?",
+          "rows": [
+            [
+              {
+                "id": "thing-a",
+                "title": "Thing A · characteristics",
+                "model": "A microphone produces an electrical audio signal."
+              },
+              {
+                "id": "thing-b",
+                "title": "Thing B · requirements",
+                "model": "A compatible powered speaker accepts that type of signal as an input."
+              }
+            ],
+            [
+              {
+                "id": "link",
+                "title": "Specific relationship",
+                "model": "The microphone output connects to the matching speaker input."
+              }
+            ],
+            [
+              {
+                "id": "why",
+                "title": "Why it works",
+                "model": "The speaker can amplify and play an accepted signal."
+              }
+            ],
+            [
+              {
+                "id": "outcome",
+                "title": "Outcome",
+                "model": "Listeners can hear the voice more clearly when the equipment is set up correctly."
+              }
+            ]
+          ],
+          "edges": [
+            {
+              "from": "thing-a",
+              "to": "link",
+              "label": "offers"
+            },
+            {
+              "from": "thing-b",
+              "to": "link",
+              "label": "accepts"
+            },
+            {
+              "from": "link",
+              "to": "why",
+              "label": "allows"
+            },
+            {
+              "from": "why",
+              "to": "outcome",
+              "label": "can lead to"
+            }
+          ],
+          "error": "“They fit” names the relationship vaguely. Say which characteristic meets which requirement and why that changes the outcome."
+        },
+        {
+          "id": "classify",
+          "title": "Classification and justification",
+          "intention": "Why does it qualify?",
+          "rows": [
+            [
+              {
+                "id": "definition",
+                "title": "Definition",
+                "model": "For this activity, a refillable drink container holds drinks and is designed to be filled again."
+              }
+            ],
+            [
+              {
+                "id": "criteria",
+                "title": "Defining features",
+                "model": "It must hold liquid for drinking and be designed for refilling."
+              },
+              {
+                "id": "evidence",
+                "title": "Evidence in this example",
+                "model": "The bottle holds water and has a removable lid for repeated refills."
+              }
+            ],
+            [
+              {
+                "id": "decision",
+                "title": "Decision and reason",
+                "model": "It qualifies under this definition because the example has both features."
+              }
+            ]
+          ],
+          "edges": [
+            {
+              "from": "definition",
+              "to": "criteria",
+              "label": "sets"
+            },
+            {
+              "from": "criteria",
+              "to": "decision",
+              "label": "test membership"
+            },
+            {
+              "from": "evidence",
+              "to": "decision",
+              "label": "supports the decision"
+            }
+          ],
+          "error": "Its colour is an attribute, but it does not determine whether it qualifies."
+        }
+      ]
+    },
+    {
+      "id": "F04.3",
+      "title": "Explain actions, techniques and relationships",
+      "purpose": "Show how a technique or a relationship produces an outcome.",
+      "organiser": "reasoning-map",
+      "lookFor": "Explains why a named feature or action contributes to the observed or predicted outcome.",
+      "language": [
+        "The action was …",
+        "The intended purpose may have been …",
+        "The observed effect was …",
+        "It works because …"
+      ],
+      "lessons": {
+        "learn": "Read the title of each card. Follow the labelled connections to see how one idea supports or changes another.",
+        "model": "Follow the completed map. Explain one connection in your own words.",
+        "practice": "Fill the missing part together. Check why that idea belongs there and what would make the connection stronger.",
+        "apply": "Bring a fresh situation. Build your own version, then explain or write the whole response.",
+        "transfer": "Use the structure with a different audience, question or subject. Say what stayed useful and what you changed."
+      },
+      "reviewStatus": "draft",
+      "contentVersion": "1.0.0-draft.1",
+      "routes": [
+        {
+          "id": "action-technique",
+          "title": "Action and technique",
+          "intention": "How did the technique produce an effect?",
+          "rows": [
+            [
+              {
+                "id": "action",
+                "title": "Action",
+                "model": "The presenter slowed down at the key instruction."
+              }
+            ],
+            [
+              {
+                "id": "mechanism",
+                "title": "Mechanism",
+                "model": "The pause separated the instruction from what came before it."
+              }
+            ],
+            [
+              {
+                "id": "purpose",
+                "title": "Purpose",
+                "model": "They may have wanted the group to notice the instruction."
+              }
+            ],
+            [
+              {
+                "id": "effect",
+                "title": "Effect",
+                "model": "Two listeners accurately repeated the instruction afterwards."
+              }
+            ],
+            [
+              {
+                "id": "connection",
+                "title": "Connection",
+                "model": "The pause could have made the instruction easier to notice, but other factors could have helped."
+              }
+            ]
+          ],
+          "edges": [
+            {
+              "from": "action",
+              "to": "mechanism",
+              "label": "leads to"
+            },
+            {
+              "from": "mechanism",
+              "to": "purpose",
+              "label": "leads to"
+            },
+            {
+              "from": "purpose",
+              "to": "effect",
+              "label": "leads to"
+            },
+            {
+              "from": "effect",
+              "to": "connection",
+              "label": "leads to"
+            }
+          ],
+          "error": "The listener’s response is an observation. The presenter’s purpose is an inference unless there is evidence for it."
+        },
+        {
+          "id": "relationship",
+          "title": "Relational",
+          "intention": "Why do these work together?",
+          "rows": [
+            [
+              {
+                "id": "thing-a",
+                "title": "Thing A · characteristics",
+                "model": "A microphone produces an electrical audio signal."
+              },
+              {
+                "id": "thing-b",
+                "title": "Thing B · requirements",
+                "model": "A compatible powered speaker accepts that type of signal as an input."
+              }
+            ],
+            [
+              {
+                "id": "link",
+                "title": "Specific relationship",
+                "model": "The microphone output connects to the matching speaker input."
+              }
+            ],
+            [
+              {
+                "id": "why",
+                "title": "Why it works",
+                "model": "The speaker can amplify and play an accepted signal."
+              }
+            ],
+            [
+              {
+                "id": "outcome",
+                "title": "Outcome",
+                "model": "Listeners can hear the voice more clearly when the equipment is set up correctly."
+              }
+            ]
+          ],
+          "edges": [
+            {
+              "from": "thing-a",
+              "to": "link",
+              "label": "offers"
+            },
+            {
+              "from": "thing-b",
+              "to": "link",
+              "label": "accepts"
+            },
+            {
+              "from": "link",
+              "to": "why",
+              "label": "allows"
+            },
+            {
+              "from": "why",
+              "to": "outcome",
+              "label": "can lead to"
+            }
+          ],
+          "error": "“They fit” names the relationship vaguely. Say which characteristic meets which requirement and why that changes the outcome."
+        }
+      ]
+    },
+    {
+      "id": "F06",
+      "title": "Build and test an argument",
+      "purpose": "Connect a claim to evidence, test it and revise it as needed.",
+      "organiser": "reasoning-map",
+      "lookFor": "Uses relevant evidence and a warrant, then qualifies the claim in response to a counterexample.",
+      "language": [
+        "I think … because …",
+        "The evidence shows …",
+        "That matters because …",
+        "However …",
+        "Given this, my claim is …"
+      ],
+      "lessons": {
+        "learn": "Read the title of each card. Follow the labelled connections to see how one idea supports or changes another.",
+        "model": "Follow the completed map. Explain one connection in your own words.",
+        "practice": "Fill the missing part together. Check why that idea belongs there and what would make the connection stronger.",
+        "apply": "Bring a fresh situation. Build your own version, then explain or write the whole response.",
+        "transfer": "Use the structure with a different audience, question or subject. Say what stayed useful and what you changed."
+      },
+      "reviewStatus": "draft",
+      "contentVersion": "1.0.0-draft.1",
+      "routes": [
+        {
+          "id": "school-break",
+          "title": "School break proposal",
+          "intention": "Does the evidence support the claim?",
+          "rows": [
+            [
+              {
+                "id": "claim",
+                "title": "Claim",
+                "model": "The school should trial a quieter lunchtime area."
+              }
+            ],
+            [
+              {
+                "id": "reason",
+                "title": "Reason",
+                "model": "Some learners want somewhere with less noise."
+              },
+              {
+                "id": "evidence",
+                "title": "Evidence",
+                "model": "In this fictional example, a short sign-up recorded 18 interested learners."
+              }
+            ],
+            [
+              {
+                "id": "warrant",
+                "title": "Warrant · why this evidence matters",
+                "model": "Interest supports trying a small trial, because some learners say they would use the option."
+              }
+            ],
+            [
+              {
+                "id": "counter",
+                "title": "Counterexample or alternative",
+                "model": "A sign-up does not show how often learners will attend or who was left out."
+              },
+              {
+                "id": "test",
+                "title": "What would strengthen the evidence?",
+                "model": "Ask who has not been reached and count use during a short trial."
+              }
+            ],
+            [
+              {
+                "id": "conclusion",
+                "title": "Revised or qualified conclusion",
+                "model": "Trial a small space, then review participation and access before making it permanent."
+              }
+            ]
+          ],
+          "edges": [
+            {
+              "from": "claim",
+              "to": "reason",
+              "label": "supported by"
+            },
+            {
+              "from": "claim",
+              "to": "evidence",
+              "label": "tested with"
+            },
+            {
+              "from": "reason",
+              "to": "warrant",
+              "label": "connects"
+            },
+            {
+              "from": "evidence",
+              "to": "warrant",
+              "label": "connects"
+            },
+            {
+              "from": "warrant",
+              "to": "counter",
+              "label": "challenge"
+            },
+            {
+              "from": "warrant",
+              "to": "test",
+              "label": "check"
+            },
+            {
+              "from": "counter",
+              "to": "conclusion",
+              "label": "qualifies"
+            },
+            {
+              "from": "test",
+              "to": "conclusion",
+              "label": "strengthens"
+            }
+          ],
+          "error": "“I think it is a good idea” is another claim, not evidence. Explain how a specific observation supports the proposal."
+        }
+      ]
+    },
+    {
+      "id": "F07",
+      "title": "Compare two or more subjects",
+      "purpose": "Choose a useful dimension before looking for similarities and differences.",
+      "organiser": "comparison-matrix",
+      "lookFor": "Uses the same relevant dimension across subjects and explains a supported comparison.",
+      "language": [
+        "Both …",
+        "Similarly …",
+        "Whereas …",
+        "Although …",
+        "Despite …",
+        "Tends to …",
+        "However …"
+      ],
+      "lessons": {
+        "learn": "Start with what you need to decide. A dimension is the feature you compare across every subject.",
+        "model": "If the question is which notice is more welcoming, compare wording across both. Comparing Notice A’s wording against Notice B’s date mixes dimensions.",
+        "practice": "Choose a comparison dimension, find a matching detail for each subject, then say why it matters.",
+        "apply": "Choose two or more subjects and compare them using shared dimensions and evidence.",
+        "transfer": "Give the same comparison to a new listener. Change the dimensions if the question or purpose changes."
+      },
+      "reviewStatus": "draft",
+      "contentVersion": "1.0.0-draft.1",
+      "comparison": {
+        "question": "Which notice is more welcoming to a new student?",
+        "subjects": [
+          "Notice A",
+          "Notice B"
+        ],
+        "texts": [
+          "Bring a friend and try a quick game. No experience needed.",
+          "The lunchtime games club runs on Thursdays. Staff can send students to Room 12."
+        ],
+        "good": "Both announce the same club. A welcomes beginners directly, whereas B gives staff practical directions.",
+        "mismatch": "“A says you can bring a friend; B lists Room 12.” Those are different features. Compare wording with wording, or directions with directions.",
+        "dimensions": [
+          "Category",
+          "Appearance",
+          "Components",
+          "Function",
+          "Mechanism",
+          "Context",
+          "Purpose",
+          "Effect",
+          "Distinctiveness",
+          "Audience",
+          "Language"
+        ],
+        "sample": {
+          "Audience": [
+            {
+              "attribute": "Students who may want to join",
+              "example": "Invites a friend",
+              "evidence": "Direct address: Bring a friend"
+            },
+            {
+              "attribute": "Staff giving directions",
+              "example": "Tells staff where to send students",
+              "evidence": "Staff can send students to Room 12"
+            }
+          ],
+          "Language": [
+            {
+              "attribute": "Friendly invitation",
+              "example": "Reassures new players",
+              "evidence": "No experience needed"
+            },
+            {
+              "attribute": "Practical directions",
+              "example": "Names the day and room",
+              "evidence": "Thursdays; Room 12"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "F01",
+      "title": "Understand the question",
+      "purpose": "Identify what the question calls for before you respond.",
+      "organiser": "reasoning-map",
+      "lookFor": "Identifies the demand and uses a response structure that fits it.",
+      "language": [
+        "Are you asking me to …?",
+        "The key word is …",
+        "A useful way to answer is …"
+      ],
+      "lessons": {
+        "learn": "Read the title of each card. Follow the labelled connections to see how one idea supports or changes another.",
+        "model": "Follow the completed map. Explain one connection in your own words.",
+        "practice": "Fill the missing part together. Check why that idea belongs there and what would make the connection stronger.",
+        "apply": "Bring a fresh situation. Build your own version, then explain or write the whole response.",
+        "transfer": "Use the structure with a different audience, question or subject. Say what stayed useful and what you changed."
+      },
+      "reviewStatus": "draft",
+      "contentVersion": "1.0.0-draft.1",
+      "routes": [
+        {
+          "id": "understand",
+          "title": "Understand and answer",
+          "intention": "Work out the response the question calls for.",
+          "rows": [
+            [
+              {
+                "id": "ask",
+                "title": "Question",
+                "model": "Why did the block stop sooner on the mat?"
+              }
+            ],
+            [
+              {
+                "id": "word",
+                "title": "Instruction word",
+                "model": "Why"
+              },
+              {
+                "id": "topic",
+                "title": "Topic and limits",
+                "model": "The same block on two surfaces."
+              }
+            ],
+            [
+              {
+                "id": "demand",
+                "title": "Response needed",
+                "model": "Give a possible cause and connect it to the result."
+              }
+            ],
+            [
+              {
+                "id": "answer",
+                "title": "Answer",
+                "model": "More friction on the mat could slow the block more quickly if the starting conditions matched."
+              }
+            ]
+          ],
+          "edges": [
+            {
+              "from": "ask",
+              "to": "word",
+              "label": "look for"
+            },
+            {
+              "from": "ask",
+              "to": "topic",
+              "label": "look for"
+            },
+            {
+              "from": "word",
+              "to": "demand",
+              "label": "signals"
+            },
+            {
+              "from": "topic",
+              "to": "demand",
+              "label": "limits"
+            },
+            {
+              "from": "demand",
+              "to": "answer",
+              "label": "guides"
+            }
+          ],
+          "error": "Repeating that it stopped sooner describes the outcome, but leaves the cause unexplained."
+        }
+      ],
+      "questionTypes": true,
+      "questionDemands": [
+        {
+          "word": "Define",
+          "question": "What is it?",
+          "structure": "Name its category, then state what makes it that kind of thing."
+        },
+        {
+          "word": "Describe",
+          "question": "What is it like?",
+          "structure": "Name the subject and choose relevant, specific attributes."
+        },
+        {
+          "word": "Explain how",
+          "question": "How does it work?",
+          "structure": "Name the parts, link their actions, and show the result."
+        },
+        {
+          "word": "Explain why",
+          "question": "Why did it happen?",
+          "structure": "Name a possible cause and link it to the effect. Say what would check it."
+        },
+        {
+          "word": "Interpret purpose",
+          "question": "Why might someone do it?",
+          "structure": "Describe the action and offer a plausible purpose with reasons and uncertainty."
+        },
+        {
+          "word": "Compare",
+          "question": "How are these alike or different?",
+          "structure": "Select the same feature for each subject, then compare evidence."
+        },
+        {
+          "word": "Predict",
+          "question": "What would happen if?",
+          "structure": "State the condition, a likely outcome, and the reasoning that connects them."
+        },
+        {
+          "word": "Support with evidence",
+          "question": "How do we know?",
+          "structure": "State the claim, evidence and why the evidence matters."
+        },
+        {
+          "word": "Qualify or make an exception",
+          "question": "Is this always true?",
+          "structure": "State when the idea holds, then name a limit or counterexample."
+        }
+      ]
+    },
+    {
+      "id": "F01.2",
+      "title": "Formulate my question",
+      "purpose": "Make an interest or uncertainty into a clear, investigable question.",
+      "organiser": "reasoning-map",
+      "lookFor": "Forms a question that names what is unknown and a way to check it.",
+      "language": [
+        "I noticed …",
+        "I wonder whether …",
+        "I could find out by …"
+      ],
+      "lessons": {
+        "learn": "Read the title of each card. Follow the labelled connections to see how one idea supports or changes another.",
+        "model": "Follow the completed map. Explain one connection in your own words.",
+        "practice": "Fill the missing part together. Check why that idea belongs there and what would make the connection stronger.",
+        "apply": "Bring a fresh situation. Build your own version, then explain or write the whole response.",
+        "transfer": "Use the structure with a different audience, question or subject. Say what stayed useful and what you changed."
+      },
+      "reviewStatus": "draft",
+      "contentVersion": "1.0.0-draft.1",
+      "routes": [
+        {
+          "id": "formulate",
+          "title": "Formulate a question",
+          "intention": "Turn curiosity into a question someone can investigate.",
+          "rows": [
+            [
+              {
+                "id": "notice",
+                "title": "Notice something",
+                "model": "The same block stopped at different places."
+              }
+            ],
+            [
+              {
+                "id": "gap",
+                "title": "Name what you want to find out",
+                "model": "I want to know whether the surface made a difference."
+              },
+              {
+                "id": "kind",
+                "title": "Choose a kind of question",
+                "model": "Causation: what caused the difference?"
+              }
+            ],
+            [
+              {
+                "id": "question",
+                "title": "Ask one question",
+                "model": "Does changing the surface change how far the same block slides?"
+              }
+            ],
+            [
+              {
+                "id": "test",
+                "title": "How I could check",
+                "model": "Use the same block and starting position. Change the surface and compare distances."
+              }
+            ]
+          ],
+          "edges": [
+            {
+              "from": "notice",
+              "to": "gap",
+              "label": "raises"
+            },
+            {
+              "from": "notice",
+              "to": "kind",
+              "label": "leads to"
+            },
+            {
+              "from": "gap",
+              "to": "question",
+              "label": "focuses"
+            },
+            {
+              "from": "kind",
+              "to": "question",
+              "label": "shapes"
+            },
+            {
+              "from": "question",
+              "to": "test",
+              "label": "can be investigated by"
+            }
+          ],
+          "error": "“Why is science confusing?” expresses a feeling but does not yet identify what you want to investigate."
+        }
+      ],
+      "questionTypes": true,
+      "questionDemands": [
+        {
+          "word": "Define",
+          "question": "What is it?",
+          "structure": "Name its category, then state what makes it that kind of thing."
+        },
+        {
+          "word": "Describe",
+          "question": "What is it like?",
+          "structure": "Name the subject and choose relevant, specific attributes."
+        },
+        {
+          "word": "Explain how",
+          "question": "How does it work?",
+          "structure": "Name the parts, link their actions, and show the result."
+        },
+        {
+          "word": "Explain why",
+          "question": "Why did it happen?",
+          "structure": "Name a possible cause and link it to the effect. Say what would check it."
+        },
+        {
+          "word": "Interpret purpose",
+          "question": "Why might someone do it?",
+          "structure": "Describe the action and offer a plausible purpose with reasons and uncertainty."
+        },
+        {
+          "word": "Compare",
+          "question": "How are these alike or different?",
+          "structure": "Select the same feature for each subject, then compare evidence."
+        },
+        {
+          "word": "Predict",
+          "question": "What would happen if?",
+          "structure": "State the condition, a likely outcome, and the reasoning that connects them."
+        },
+        {
+          "word": "Support with evidence",
+          "question": "How do we know?",
+          "structure": "State the claim, evidence and why the evidence matters."
+        },
+        {
+          "word": "Qualify or make an exception",
+          "question": "Is this always true?",
+          "structure": "State when the idea holds, then name a limit or counterexample."
+        }
+      ]
+    },
+    {
+      "id": "F01.3",
+      "title": "Respond to unexpected questions",
+      "purpose": "Understand the demand, select a tool and respond or clarify.",
+      "organiser": "reasoning-map",
+      "lookFor": "Gives a relevant response, requests thinking time, or identifies the detail needed to proceed.",
+      "language": [
+        "Can I have a moment to think?",
+        "Are you asking what or why?",
+        "I’m not sure about … yet."
+      ],
+      "lessons": {
+        "learn": "Read the title of each card. Follow the labelled connections to see how one idea supports or changes another.",
+        "model": "Follow the completed map. Explain one connection in your own words.",
+        "practice": "Fill the missing part together. Check why that idea belongs there and what would make the connection stronger.",
+        "apply": "Bring a fresh situation. Build your own version, then explain or write the whole response.",
+        "transfer": "Use the structure with a different audience, question or subject. Say what stayed useful and what you changed."
+      },
+      "reviewStatus": "draft",
+      "contentVersion": "1.0.0-draft.1",
+      "routes": [
+        {
+          "id": "unexpected",
+          "title": "Respond to an unexpected question",
+          "intention": "Find a workable response, including a repair.",
+          "rows": [
+            [
+              {
+                "id": "understand",
+                "title": "Understand",
+                "model": "“Are you asking what changed, or why it changed?”"
+              }
+            ],
+            [
+              {
+                "id": "demand",
+                "title": "Identify the demand",
+                "model": "They want a cause."
+              }
+            ],
+            [
+              {
+                "id": "retrieve",
+                "title": "Retrieve useful knowledge",
+                "model": "The block touched both surfaces. I need to check whether the starting positions matched."
+              }
+            ],
+            [
+              {
+                "id": "framework",
+                "title": "Select a framework",
+                "model": "Use the causal explanation map."
+              }
+            ],
+            [
+              {
+                "id": "respond",
+                "title": "Formulate",
+                "model": "Friction could explain it if the trial conditions were the same."
+              }
+            ],
+            [
+              {
+                "id": "repair",
+                "title": "Clarify or repair",
+                "model": "“Can I have a moment to think?” or “I don’t know that detail yet.”"
+              }
+            ]
+          ],
+          "edges": [
+            {
+              "from": "understand",
+              "to": "demand",
+              "label": "identify"
+            },
+            {
+              "from": "demand",
+              "to": "retrieve",
+              "label": "look for"
+            },
+            {
+              "from": "retrieve",
+              "to": "framework",
+              "label": "choose using what you know"
+            },
+            {
+              "from": "framework",
+              "to": "respond",
+              "label": "structure"
+            },
+            {
+              "from": "respond",
+              "to": "repair",
+              "label": "check or clarify"
+            }
+          ],
+          "error": "Guessing is optional. Asking for time or naming what you do not know can be a useful response."
+        }
+      ],
+      "questionTypes": true,
+      "questionDemands": [
+        {
+          "word": "Define",
+          "question": "What is it?",
+          "structure": "Name its category, then state what makes it that kind of thing."
+        },
+        {
+          "word": "Describe",
+          "question": "What is it like?",
+          "structure": "Name the subject and choose relevant, specific attributes."
+        },
+        {
+          "word": "Explain how",
+          "question": "How does it work?",
+          "structure": "Name the parts, link their actions, and show the result."
+        },
+        {
+          "word": "Explain why",
+          "question": "Why did it happen?",
+          "structure": "Name a possible cause and link it to the effect. Say what would check it."
+        },
+        {
+          "word": "Interpret purpose",
+          "question": "Why might someone do it?",
+          "structure": "Describe the action and offer a plausible purpose with reasons and uncertainty."
+        },
+        {
+          "word": "Compare",
+          "question": "How are these alike or different?",
+          "structure": "Select the same feature for each subject, then compare evidence."
+        },
+        {
+          "word": "Predict",
+          "question": "What would happen if?",
+          "structure": "State the condition, a likely outcome, and the reasoning that connects them."
+        },
+        {
+          "word": "Support with evidence",
+          "question": "How do we know?",
+          "structure": "State the claim, evidence and why the evidence matters."
+        },
+        {
+          "word": "Qualify or make an exception",
+          "question": "Is this always true?",
+          "structure": "State when the idea holds, then name a limit or counterexample."
+        }
       ]
     }
   ]
@@ -2201,8 +3813,10 @@ window.ToolkitOrganisers = (() => {
   function tree(example, stage, draft, persist, redraw) {
     const full = stage==='learn'||stage==='model';
     const partial = stage==='practice';
-    const initial = full ? clone(example.nodes) : partial ? clone(example.nodes.filter(n=>!example.practiceOmit.includes(n.id))) : [];
-    const state=full?{topic:example.topic,rule:example.rule,nodes:initial}:draft({topic:partial?example.topic:'',rule:partial?example.rule:'',nodes:initial});
+    const initial = full ? clone(example.nodes) : partial ? clone(example.nodes.filter(n=>!example.practiceOmit.includes(n.id))
+      .map(node=>({...node,parent:example.practiceMoves?.[node.id]??node.parent}))) : stage==='transfer'&&example.alternatives?.length ? clone(example.nodes) : [];
+    const started=partial||initial.length>0;
+    const state=full?{topic:example.topic,rule:example.rule,nodes:initial}:draft({topic:started?example.topic:'',rule:started?example.rule:'',nodes:initial});
     const panel=el('div');
     const drawTree=el('figure',undefined,'cr-tree');
     const title=el('figcaption',state.topic||'Topic','cr-root');
@@ -2228,6 +3842,15 @@ window.ToolkitOrganisers = (() => {
     panel.append(drawTree);
     if(state.rule)panel.append(el('p','Sorting rule: '+state.rule,'cr-rule'));
     if(full)return panel;
+    if(stage==='transfer'&&example.alternatives?.length) {
+      const options=el('div',undefined,'cr-card');
+      options.append(el('p','Try another sorting rule for exactly the same examples. You can edit either arrangement.'));
+      for(const alternative of example.alternatives)options.append(action(alternative.title,()=>{
+        state.rule=alternative.rule;state.nodes=clone(alternative.nodes);state.topic=example.topic;persist();redraw();
+      }));
+      options.append(input('Why might both systems be useful?',state.alternativeReason,value=>{state.alternativeReason=value;persist()},{multiline:true}));
+      panel.append(options);
+    }
     if(!partial) panel.append(input('Topic',state.topic,v=>{state.topic=v;title.textContent=v||'Topic';persist()}),
       input('Sorting rule',state.rule,v=>{state.rule=v;persist()}));
     if(partial) {
@@ -2272,6 +3895,24 @@ window.ToolkitOrganisers = (() => {
       editor.append(add);
     }
     panel.append(editor);
+    if(!partial){
+      const examples=state.nodes.filter(node=>node.kind==='example'&&!node.repeatedFrom);
+      const groups=state.nodes.filter(node=>node.kind!=='example');
+      if(examples.length&&groups.length>1){
+        const overlap=el('details',undefined,'cr-detail');overlap.append(el('summary','Show an example in more than one branch'));
+        let exampleId=examples[0].id,destination=groups[0].id;
+        const status=el('p');status.setAttribute('role','status');
+        overlap.append(input('Example to connect',exampleId,value=>exampleId=value,{options:examples.map(node=>[node.id,node.label||'Example'])}),
+          input('Second branch',destination,value=>destination=value,{options:groups.map(node=>[node.id,node.label||'Branch'])}),
+          action('Connect to this branch',()=>{
+            const original=examples.find(node=>node.id===exampleId);
+            if(original.parent===destination||state.nodes.some(node=>node.repeatedFrom===exampleId&&node.parent===destination)){status.textContent='This example is already shown on that branch.';return;}
+            state.nodes.push({...original,id:crypto.randomUUID(),parent:destination,repeatedFrom:original.id});persist();redraw();
+          }),status);
+        panel.append(overlap);
+      }
+      panel.append(input('Why could an example fit more than one branch?',state.overlap,value=>{state.overlap=value;persist()},{multiline:true}));
+    }
     return panel;
   }
 
@@ -2285,6 +3926,13 @@ window.ToolkitOrganisers = (() => {
     definition.append(el('h3','Definition'));
     if(custom) definition.append(input('Define the category',state.definition,v=>{state.definition=v;persist()}));
     else definition.append(el('p',module.definition));
+    if(module.alternative){
+      const alternative=el('details');alternative.append(el('summary','Try a competing definition'),el('p',module.alternative));
+      if(!full)alternative.append(input('Working definition I am using',state.definitionChoice||'a',value=>{
+        state.definitionChoice=value;persist();
+      },{options:[['a','A · Coordinated performance'],['b','B · Shared team result']]}));
+      definition.append(alternative);
+    }
     const characteristics=el('div',undefined,'cr-flow-card');
     characteristics.append(el('h3','Defining characteristics'));
     if(custom) characteristics.append(input('What has to be true?',state.criteria,v=>{state.criteria=v;persist()}));
@@ -2330,10 +3978,14 @@ window.ToolkitOrganisers = (() => {
       feedback.setAttribute('role','status');
       justification.append(action('Check my choices',()=>{
         const completed=activeItems.filter(item=>state.entries[item.id]?.choice);
+        if(state.definitionChoice==='b'){
+          feedback.replaceChildren(el('p','You are using definition B. Check whether you explained how each performance contributes to a named team result.'));
+          return;
+        }
         if(completed.length)reveal?.();
         feedback.replaceChildren(...(completed.length?completed.map(item=>{
           const correct=state.entries[item.id].choice===item.answer;
-          return el('p',item.text+' — '+(correct?'This placement fits. ':'Check the definition. ')+item.reason);
+          return el('p',item.text+' — '+(correct?'This placement fits. ':module.alternative?'Compare your explanation with the first definition. ':'Check the definition. ')+item.reason);
         }):[el('p','Place an item first.')]));
       }),feedback);
     }
@@ -2342,11 +3994,11 @@ window.ToolkitOrganisers = (() => {
   }
 
   function attributeWeb(variation, stage, draft, persist) {
-    const full=stage==='learn'||stage==='model',partial=stage==='practice';
+    const blank=stage==='blank',full=stage==='learn'||stage==='model'||blank,partial=stage==='practice';
     const initial=variation.attributes.map(([,value],i)=>full||(partial&&i%3!==2)?value:'');
     const state=full?{target:variation.target,values:initial}:draft({target:partial?variation.target:'',values:initial});
     const figure=el('figure',undefined,'cr-web');
-    const title=el('figcaption',state.target||'Your target','cr-root');
+    const title=el('figcaption',blank?'Your target':state.target||'Your target','cr-root');
     figure.append(title);
     const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
     svg.setAttribute('viewBox','0 0 300 300');svg.setAttribute('preserveAspectRatio','none');
@@ -2361,7 +4013,7 @@ window.ToolkitOrganisers = (() => {
     for(const [index,[label]] of variation.attributes.entries()) {
       const card=el('div',undefined,'cr-attribute');
       card.style.gridArea='spoke'+index;
-      if(full)card.append(el('h3',label),el('p',state.values[index]));
+      if(full)card.append(el('h3',label),el('p',blank?'':state.values[index]));
       else card.append(input(label,state.values[index],value=>{state.values[index]=value;persist()},{multiline:true}));
       figure.append(card);
     }
@@ -2396,7 +4048,7 @@ window.ToolkitOrganisers = (() => {
     if(ui.wordDraft) return edit(shell,panel,ui.wordDraft,clinician);
     panel.append(action('Add a word or phrase',()=>{
       ui.wordDraft=newWord();shell.render();
-    }));
+    }),action('Browse classification libraries',()=>{ui.view='categories';shell.render()}));
     const filters=el('div',undefined,'cr-editor-bar');
     const result=el('div',undefined,'cr-cards');
     filters.append(input('Search words and meanings',ui.wordQuery||'',value=>{ui.wordQuery=value;showEntries()}),
@@ -2465,6 +4117,9 @@ window.ToolkitOrganisers = (() => {
       if(related)detail.append(action('Open related word: '+related.term,()=>{ui.wordDraft=clone(related);shell.render()}));
     }
     panel.append(detail);
+    window.ToolkitWordCategories.classify(shell,panel,word);
+    window.ToolkitWordCategories.relations(shell,panel,word);
+    if(!clinician)window.ToolkitWordCategories.continuum(shell,panel,word);
     const illustration=el('div',undefined,'cr-card');
     illustration.append(el('h3','Illustration'));
     if(word.image) {
@@ -2512,6 +4167,247 @@ window.ToolkitOrganisers = (() => {
   }
   return {render,newWord};
 })();
+</script><script>window.ToolkitWordCategories=(()=>{
+ const {el,input,action}=window.ToolkitOrganisers;
+ const starters=[
+  {id:'noun',type:'grammar',name:'Noun',definition:'A word used to name a person, place, thing or idea.',examples:'book, Perth, fairness',nonexamples:'quickly, in “moved quickly”',features:'Can head a noun group, such as “the book”.'},
+  {id:'verb',type:'grammar',name:'Verb',definition:'A word used to express an action, event or state.',examples:'run, happen, seem',nonexamples:'very, in “very bright”',features:'Often changes with tense or appears after an auxiliary.'},
+  {id:'adjective',type:'grammar',name:'Adjective',definition:'A word used to describe or classify a noun.',examples:'heavy, in “a heavy bag”',nonexamples:'quietly, in “walked quietly”',features:'Can appear before a noun or after a linking verb.'},
+  {id:'object',type:'semantic',name:'Object',definition:'A physical thing that can be referred to as a unit.',examples:'watering can, notebook',nonexamples:'fairness, yesterday',features:'Has material parts or physical features.'},
+  {id:'process',type:'semantic',name:'Process',definition:'A series of changes or actions over time.',examples:'evaporation, editing a draft',nonexamples:'a ruler, courage',features:'There is a change or sequence to describe.'},
+  {id:'principle',type:'semantic',name:'Abstract principle',definition:'A general idea used to guide reasoning or action.',examples:'fairness, conservation',nonexamples:'these headphones, a single lunch break',features:'Can apply across different situations.'}
+ ];
+ function all(state){return state.categories??=structuredClone(starters)}
+ function library(shell,panel){
+  const {state,ui}=shell;
+  const type=ui.classType||'semantic';
+  panel.append(el('h2','Classification libraries'));
+  panel.append(action('Back to My Words and Meanings',()=>{ui.view='words';shell.render()}),
+   input('Library type',type,value=>{ui.classType=value;ui.categoryEdit=null;shell.render()},{options:[['semantic','Semantic concepts'],['grammar','Grammatical classes']]}));
+  for(const entry of all(state).filter(item=>item.type===type)){
+   const card=el('div',undefined,'cr-card');
+   card.append(el('h3',entry.name),el('p',entry.definition),
+    el('p','Examples: '+entry.examples),el('p','Non-examples: '+entry.nonexamples),el('p','Characteristics: '+entry.features),
+    action('Edit '+entry.name,()=>{ui.categoryEdit=structuredClone(entry);shell.render()}));
+   panel.append(card);
+  }
+  panel.append(action('Create custom category',()=>{ui.categoryEdit={id:crypto.randomUUID(),type,name:'',definition:'',examples:'',nonexamples:'',features:''};shell.render()}));
+  if(!ui.categoryEdit)return;
+  const value=ui.categoryEdit,card=el('div',undefined,'cr-card');
+  card.append(el('h3','Edit category'));
+  for(const [key,label] of [['name','Category name'],['definition','Definition'],['examples','Examples'],['nonexamples','Non-examples'],['features','Relevant characteristics']]){
+   card.append(input(label,value[key],text=>{value[key]=text},{multiline:key!=='name'}));
+  }
+  const status=el('p');status.setAttribute('role','status');
+  card.append(action('Save category',()=>{
+   if(!value.name.trim()||!value.definition.trim()){status.textContent='Add a name and definition.';return}
+   if(all(state).some(item=>item.id!==value.id&&item.type===value.type&&item.name.trim().toLowerCase()===value.name.trim().toLowerCase())){status.textContent='A category already uses that name in this library.';return}
+   const index=all(state).findIndex(item=>item.id===value.id);
+   if(index<0)all(state).push(value);else all(state)[index]=value;
+   ui.categoryEdit=null;shell.persist();shell.render();
+  },'cr-primary'),status);
+  panel.prepend(card);
+ }
+ function classify(shell,panel,word){
+  const {state,ui}=shell;
+  const box=el('details',undefined,'cr-card');box.open=true;
+  box.append(el('summary','Classify this word'));
+  word.categoryLinks??={};
+  for(const [type,title] of [['grammar','Grammatical classes'],['semantic','Semantic categories']]){
+   const field=el('fieldset');field.append(el('legend',title));
+   for(const entry of all(state).filter(item=>item.type===type)){
+    const label=el('label',entry.name,'cr-checkbox'), check=el('input');check.type='checkbox';check.checked=entry.id in word.categoryLinks;
+    const reason=input('Why it fits '+entry.name,word.categoryLinks[entry.id],value=>{word.categoryLinks[entry.id]=value},{multiline:true});
+    reason.hidden=!check.checked;
+    check.onchange=()=>{if(check.checked){word.categoryLinks[entry.id]='';reason.querySelector('textarea').value=''}else delete word.categoryLinks[entry.id];reason.hidden=!check.checked};
+    label.prepend(check);field.append(label,el('p',entry.definition,'cr-caption'),reason);
+   }
+   box.append(field);
+  }
+  box.append(action('Open classification libraries',()=>{ui.view='categories';shell.render()}));
+  panel.append(box);
+ }
+ function relations(shell,panel,word){
+  const {state,ui}=shell;
+  const box=el('div',undefined,'cr-card');box.append(el('h3','Related ideas map'));
+  word.connections??=[];
+  const map=el('div',undefined,'review-word-map');
+  map.append(el('div',word.term||'This word','cr-root'));
+  const lane=el('ul',undefined,'review-word-links');
+  for(const [i,link] of word.connections.entries()){
+   const target=state.words.find(item=>item.id===link.wordId),category=all(state).find(item=>item.id===link.categoryId);
+   const label=target?.term||category?.name||link.label;
+   const item=el('li');
+   item.append(el('span',link.relationship,'cr-caption'),el('strong',label,'cr-node cr-node-subcategory'));
+   if(target)item.append(action('Open '+target.term,()=>{ui.wordDraft=structuredClone(target);shell.render()}));
+   item.append(action('Remove link to '+label,()=>{word.connections.splice(i,1);shell.render()}));
+   lane.append(item);
+  }
+  map.append(lane);box.append(map);
+  const options=state.words.filter(item=>item.id!==word.id).map(item=>['word:'+item.id,item.term]);
+  options.push(...all(state).filter(item=>item.type==='semantic').map(item=>['category:'+item.id,item.name+' (concept)']));
+  let selected='',relationship='',label='';
+  const status=el('p');status.setAttribute('role','status');
+  box.append(input('Link to a saved word or concept','',value=>selected=value,{options:[['','Choose…'],...options]}),
+   input('Or name a new related idea','',value=>label=value),
+   input('How are they related?','',value=>relationship=value),
+   action('Add relationship',()=>{
+    if(!(selected||label.trim())||!relationship.trim()){status.textContent='Choose an idea and name the connection.';return}
+    const [kind,id]=selected.split(':');
+    word.connections.push({wordId:kind==='word'?id:null,categoryId:kind==='category'?id:null,label:label.trim(),relationship:relationship.trim()});
+    shell.render();
+   }),status);
+  panel.append(box);
+ }
+ function continuum(shell,panel,word){
+  const card=el('div',undefined,'cr-card');
+  card.append(el('h3','Practise with this word'));
+  const sequence=[
+   ['recognise','Recognise','Point to the word in a sentence. Say what it seems to mean in that context.'],
+   ['classify','Classify','Choose a grammatical class or a semantic group. Explain what made it fit.'],
+   ['define','Define it in my own words','Say what the word means and name one feature that helps distinguish it.'],
+   ['transfer','Use it somewhere new','Pick a different topic or listener and use the word in a new sentence. Explain why it fits.']
+  ];
+  const id=shell.ui.wordPractice||'recognise';
+  const controls=el('div',undefined,'cr-stages');
+  for(const [key,label] of sequence){
+   const button=action(label,()=>{shell.ui.wordPractice=key;shell.render()});
+   button.setAttribute('aria-pressed',String(key===id));controls.append(button);
+  }
+  word.practice??={};
+  card.append(controls,el('p',sequence.find(item=>item[0]===id)[2]),input('My practice wording',word.practice[id],value=>{word.practice[id]=value},{multiline:true}));
+  panel.append(card);
+ }
+ return {library,classify,relations,continuum};
+})();
+</script><script>window.ToolkitReviewVisuals=(()=>{
+ const {el,input,action,icon,clone}=window.ToolkitOrganisers;
+ const icons={action:'scan-eye',mechanism:'settings',purpose:'target',effect:'heart',connection:'link'};
+ const primary='cr-primary';
+ function map(route,stage,draft,persist,reveal){
+  const worked=['learn','model'].includes(stage), guided=stage==='practice';
+  const state=worked?{}:draft({});
+  const values=state.mapValues??={};
+  const section=el('div');
+  const graph=el('figure',undefined,'review-map');
+  graph.append(el('figcaption',route.intention,'review-map-caption'));
+  const body=el('div',undefined,'review-map-body');
+  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+  svg.classList.add('review-connectors');svg.setAttribute('aria-hidden','true');body.append(svg);
+  const cards=new Map();
+  const labels=new Map(route.rows.flat().map(node=>[node.id,node.title]));
+  for(const [rowIndex,data] of route.rows.entries()){
+   const row=el('div',undefined,'review-map-row');
+   if(rowIndex)row.classList.add('review-map-lower');
+   for(const [index,node] of data.entries()){
+    const card=el('div',undefined,'review-map-node');
+    const heading=el('h4',node.title,'cr-heading-icon');
+    if(icons[node.id])heading.prepend(icon(icons[node.id]));
+    card.append(heading);cards.set(node.id,card);
+    if(worked)card.append(el('p',node.model));
+    else{
+     if(values[node.id]===undefined)values[node.id]=guided&&(rowIndex+index)%3!==1?node.model:'';
+     card.append(input('Write '+node.title,values[node.id],value=>{values[node.id]=value;persist()},{multiline:true}));
+    }
+    row.append(card);
+   }
+   body.append(row);
+  }
+  function draw(){
+   if(!body.isConnected){observer.disconnect();return}
+   const area=body.getBoundingClientRect();
+   const wires=[];
+   for(const edge of route.edges){
+    const from=cards.get(edge.from).getBoundingClientRect(),to=cards.get(edge.to).getBoundingClientRect();
+    const x1=from.left+from.width/2-area.left,x2=to.left+to.width/2-area.left;
+    const y1=from.bottom-area.top,y2=to.top-area.top;
+    const middle=(y1+y2)/2;
+    const line=document.createElementNS(svg.namespaceURI,'path');
+    line.setAttribute('d','M '+x1+' '+y1+' V '+middle+' H '+x2+' V '+y2);
+    wires.push(line);
+    const arrow=document.createElementNS(svg.namespaceURI,'path');
+    arrow.setAttribute('d','M '+(x2-4)+' '+(y2-7)+' L '+x2+' '+(y2-1)+' L '+(x2+4)+' '+(y2-7));
+    wires.push(arrow);
+   }
+   svg.replaceChildren(...wires);
+  }
+  const observer=new ResizeObserver(draw);observer.observe(body);requestAnimationFrame(draw);
+  graph.append(body);section.append(graph);
+  const connections=el('details',undefined,'cr-detail');
+  connections.open=worked;
+  connections.append(el('summary','Read the connections'));
+  const list=el('ul');
+  for(const edge of route.edges)list.append(el('li',labels.get(edge.from)+' → '+edge.label+' → '+labels.get(edge.to)));
+  connections.append(list);section.append(connections);
+  const check=el('details',undefined,'cr-detail');
+  check.append(el('summary','Check a common mistake'),el('p',route.error));
+  check.ontoggle=()=>{if(check.open)reveal()};
+  section.append(check);
+  return section;
+ }
+
+ function compare(content,stage,draft,persist,redraw,reveal){
+  const worked=['learn','model'].includes(stage),guided=stage==='practice';
+  const state=worked?{topics:content.subjects,chosen:Object.keys(content.sample),cells:content.sample,show:stage==='model'}
+   :draft({topics:guided?[...content.subjects]:['',''],chosen:[],cells:{},show:false,comparisonQuestion:guided?content.question:''});
+  state.cells??={};state.chosen??=[];state.topics??=['',''];
+  const result=el('div');
+  if(worked||guided){
+   const source=el('div',undefined,'cr-card');
+   content.subjects.forEach((text,i)=>source.append(el('h4',text),el('p',content.texts[i])));
+   result.append(source);
+  }
+  if(worked)result.append(el('h4',content.question),el('p','Useful dimensions here: '+state.chosen.join(' and ')+'.'));
+  else {
+   result.append(input('Question this comparison should answer',state.comparisonQuestion,value=>{state.comparisonQuestion=value;persist()}));
+   state.topics.forEach((title,i)=>result.append(input('Subject '+(i+1),title,value=>{state.topics[i]=value;persist();const th=result.querySelector('[data-comparison-subject="'+i+'"]');if(th)th.textContent=value||'Subject '+(i+1)})));
+   const add=action('Add another subject',()=>{state.topics.push('');persist();redraw()});add.disabled=state.topics.length>=6;result.append(add);
+   const choices=el('fieldset',undefined,'review-dimensions');
+   choices.append(el('legend','Choose dimensions that answer your question'));
+   for(const dim of content.dimensions){
+    const label=el('label',dim,'cr-checkbox'),box=el('input');box.type='checkbox';box.checked=state.chosen.includes(dim);
+    box.onchange=()=>{state.chosen=box.checked?[...state.chosen,dim]:state.chosen.filter(d=>d!==dim);state.show=false;persist();redraw()};
+    label.prepend(box);choices.append(label);
+   }
+   const build=action('Build comparison matrix',()=>{state.show=true;persist();redraw()},primary);build.disabled=!state.chosen.length;
+   result.append(choices,build);
+  }
+  if(state.show&&state.chosen.length){
+   const wrapper=el('div',undefined,'table-wrap review-matrix');
+   const table=el('table');
+   const header=el('thead'),head=el('tr');
+   head.append(el('th','Dimension'));
+   state.topics.forEach((name,i)=>{const th=el('th',name||'Subject '+(i+1));th.scope='col';th.dataset.comparisonSubject=i;head.append(th)});
+   header.append(head);table.append(header);
+   const rows=el('tbody');
+   for(const dimension of state.chosen){
+    const row=el('tr');
+    const label=el('th',dimension);label.scope='row';row.append(label);
+    const line=state.cells[dimension]??=[];
+    for(const [i,title] of state.topics.entries()){
+     const cell=el('td'),value=line[i]??={};
+     for(const [key,name] of [['attribute','Attribute'],['example','Example'],['evidence','Evidence']]){
+      if(worked)cell.append(el('p',name+': '+(value[key]||'')));
+      else cell.append(input(name+' · '+dimension+' · subject '+(i+1),value[key],text=>{value[key]=text;persist()}));
+     }
+     row.append(cell);
+    }
+    rows.append(row);
+   }
+   table.append(rows);wrapper.append(table);result.append(wrapper);
+   if(!worked){
+    for(const [key,label] of [['relevance','Why did you choose these dimensions?'],['similar','What is similar?'],['different','What is different?'],['significance','Why does it matter for this question?']]){
+     result.append(input(label,state[key],value=>{state[key]=value;persist()},{multiline:true}));
+    }
+   }else result.append(el('p',content.good,'cr-rule'));
+  }
+  const check=el('details',undefined,'cr-detail');check.append(el('summary','Check a comparison that mixes dimensions'),el('p',content.mismatch));
+  check.ontoggle=()=>{if(check.open)reveal()};
+  result.append(check);
+  return result;
+ }
+ return {map,compare};
+})();
 </script><script>/* Participant-facing preview. The existing clinician adapter remains separate. */
 window.mountClinicalWorkspace = function ({root,participant,openClinician,openToolkit}) {
   const {el,input,action,tree,board,attributeWeb,clone,icon}=window.ToolkitOrganisers;
@@ -2554,15 +4450,25 @@ window.mountClinicalWorkspace = function ({root,participant,openClinician,openTo
     persist();render();
   }
   function exampleFor(module) {
-    const items=module.examples||module.variations||[];
+    const items=module.examples||module.variations||module.routes||[];
     return items.find(item=>item.id===ui.examples[module.id])||items[0];
+  }
+  function openRecord(module,example,stage,work){
+    const exampleId=work?.example||example?.id||(module.id==='F02.2'?ui.concept||'triangle':'default');
+    const version=work?.contentVersion||module.contentVersion;
+    const flag=['model-viewed',module.id,version,exampleId].join(':');
+    openClinician({source:'clinical-preview',moduleId:module.id,topicId:exampleId,phase:[0,1,2,4,5][stage]??3,
+      modelSeen:work?.modelSeen??!!state.drafts[flag],lookFor:module.lookFor,version,work:work||null});
   }
   function mainActivity(panel) {
     const module=modules.find(item=>item.id===ui.module);
     const [stage,label]=stages[ui.stage];
     const chosen=exampleFor(module);
     const link=module.id==='F02.2'&&stage==='transfer'?ui.classificationContext:null;
-    const subject=chosen?.id||'triangle';
+    const baseConcept={id:'triangle',title:'Concrete · Triangle',definition:module.definition,characteristics:module.characteristics,items:module.items};
+    const concepts=module.concepts?[baseConcept,...module.concepts]:[];
+    const concept=concepts.find(value=>value.id===ui.concept)||baseConcept;
+    const subject=chosen?.id||(module.id==='F02.2'?link?'triangle':concept.id:'default');
     const prefix=[module.id,module.contentVersion,stage,subject,link?.wordId].filter(Boolean).join(':');
     const flag=['model-viewed',module.id,module.contentVersion,subject].join(':');
     const reveal=()=>{state.drafts[flag]=true;persist()};
@@ -2572,11 +4478,12 @@ window.mountClinicalWorkspace = function ({root,participant,openClinician,openTo
     panel.append(input('Framework',module.id,openModule,{options:selectOptions}));
     panel.append(el('h2',module.id+' · '+module.title),el('p',module.purpose));
     if(chosen) {
-      const choices=(module.examples||module.variations).map(item=>[item.id,item.name||item.topic]);
-      panel.append(input(module.examples?'Teaching example':'What are you describing?',chosen.id,value=>{
+      const choices=(module.examples||module.variations||module.routes).map(item=>[item.id,item.name||item.topic||item.title]);
+      panel.append(input(module.examples?'Teaching example':module.routes?'Choose a route':'What are you describing?',chosen.id,value=>{
         ui.examples[module.id]=value;render();
       },{options:choices}));
     }
+    if(concepts.length&&!link)panel.append(input('Concept to classify',concept.id,value=>{ui.concept=value;render()},{options:concepts.map(item=>[item.id,item.title])}));
     const stageNav=el('div',undefined,'cr-stages');stageNav.setAttribute('role','group');stageNav.setAttribute('aria-label','Teaching stages');
     for(const [index,[,name]] of stages.entries()) {
       const tab=action(name,()=>{ui.stage=index;render();root.querySelectorAll('.cr-stages button')[index]?.focus()});
@@ -2588,24 +4495,45 @@ window.mountClinicalWorkspace = function ({root,participant,openClinician,openTo
     reference.ontoggle=()=>{
       if(!reference.open){reference.querySelector('.cr-reference-figure')?.remove();return;}
       const figure=el('div',undefined,'cr-reference-figure');
-      figure.append(organiser('learn'));reference.append(figure);
+      figure.append(organiser(module.organiser==='attribute-web'?'blank':'learn'));reference.append(figure);
       reveal();
     };
     panel.append(reference);
     const activity=el('section',undefined,'cr-activity');
     activity.append(el('h3',label),el('p',link?'Build a classification board for “'+link.term+'”.':stage==='model'&&chosen?.model?chosen.model:module.lessons[stage]));
     if(module.id==='F02'&&stage==='practice'&&chosen.id!=='transport')activity.querySelector('p').textContent='Add the missing example to its branch. Explain which rule you used.';
+    if(module.id==='F02.2'&&concept.id!=='triangle'&&stage==='model')activity.querySelector('p').textContent='Read the definition, then follow the model placements and the reasons that support them.';
+    if(module.questionTypes){
+      const menu=el('details',undefined,'cr-detail');menu.append(el('summary','Which kind of question is this?'));
+      const demands=module.questionDemands||[];
+      const answer=el('div',undefined,'cr-card');
+      const showDemand=value=>{
+        const chosen=demands.find(item=>item.word===value);
+        if(chosen)answer.replaceChildren(el('h4',chosen.question),el('p',chosen.structure));
+      };
+      if(demands.length)menu.append(input('Instruction word',demands[0].word,showDemand,{options:demands.map(item=>[item.word,item.word])}),answer);
+      if(demands.length)showDemand(demands[0].word);
+      if(module.id==='F01')menu.append(action('Formulate a question',()=>openModule('F01.2')),action('Respond to an unexpected question',()=>openModule('F01.3')));
+      activity.append(menu);
+    }
+    if(module.exercises&&['practice','apply','transfer'].includes(stage)){
+      const exercise=module.exercises.find(item=>item.id===ui.descriptionExercise)||module.exercises[0];
+      activity.append(input('Choose a description activity',exercise.id,id=>{ui.descriptionExercise=id;render()},{options:module.exercises.map(item=>[item.id,item.title])}),
+        el('p',exercise.example?exercise.example+' '+exercise.prompt:exercise.prompt));
+    }
     activity.append(organiser(stage));
     function organiser(selectedStage){
       if(module.organiser==='semantic-hierarchy')return tree(chosen,selectedStage,draft,persist,render);
-      if(module.organiser==='classification-board')return board(module,selectedStage,draft,persist,render,reveal);
-      return attributeWeb(chosen,selectedStage,draft,persist);
+      if(module.organiser==='classification-board')return board(link?module:{...module,...concept},selectedStage,draft,persist,render,reveal);
+      if(module.organiser==='attribute-web')return attributeWeb(chosen,selectedStage,draft,persist);
+      if(module.organiser==='reasoning-map')return window.ToolkitReviewVisuals.map(chosen,selectedStage,draft,persist,reveal);
+      return window.ToolkitReviewVisuals.compare(module.comparison,selectedStage,draft,persist,render,reveal);
     }
     const language=el('details',undefined,'cr-detail');
     language.append(el('summary','Words you can use'));
     const phrases=el('ul');for(const phrase of module.language)phrases.append(el('li',phrase));language.append(phrases);
     activity.append(language);
-    if(stage==='practice'&&module.organiser!=='classification-board') {
+    if(stage==='practice'&&['semantic-hierarchy','attribute-web'].includes(module.organiser)) {
       const feedback=el('details',undefined,'cr-detail');
       feedback.append(el('summary','Check a possible answer'),
         el('p',chosen?.feedback||'Choose details that help your listener identify the subject. Compare your choices with the worked example.'));
@@ -2622,7 +4550,7 @@ window.mountClinicalWorkspace = function ({root,participant,openClinician,openTo
         input('My wording or notes for speaking',response.explanation,value=>{response.explanation=value;persist()},{multiline:true}),
         action('Save to My Saved Work',()=>{
           state.work.push({id:crypto.randomUUID(),moduleId:module.id,contentVersion:module.contentVersion,stage,title:module.title,
-            example:subject,draft:clone(response),date:new Date().toISOString()});
+            example:subject,organiser:module.organiser,modelSeen:!!state.drafts[flag],draft:clone(response),date:new Date().toISOString()});
           status.textContent=persist()?'Saved to My Saved Work.':'Saved for this visit. This browser is out of storage.';
         },'cr-primary'),status);
       activity.append(present);
@@ -2663,7 +4591,8 @@ window.mountClinicalWorkspace = function ({root,participant,openClinician,openTo
       action('Save to My Saved Work',()=>{
         if(!response.topic?.trim()){status.textContent='Write a topic or question first.';return;}
         const selected=modules.find(module=>module.id===(item?.moduleId||ui.module));
-        state.work.push({id:crypto.randomUUID(),moduleId:selected.id,contentVersion:selected.contentVersion,stage:role,title:response.topic,draft:clone(response),date:new Date().toISOString()});
+        state.work.push({id:crypto.randomUUID(),moduleId:selected.id,contentVersion:selected.contentVersion,stage:role,title:response.topic,
+          organiser:selected.organiser,example:exampleFor(selected)?.id||'default',draft:clone(response),date:new Date().toISOString()});
         status.textContent=persist()?'Saved to My Saved Work.':'Saved for this visit. This browser is out of storage.';
       },'cr-primary'),status);
   }
@@ -2699,7 +4628,21 @@ window.mountClinicalWorkspace = function ({root,participant,openClinician,openTo
         } else for(const value of work.draft.values)if(value)card.append(el('p',value));
       }
       if(work.draft.explanation)card.append(el('p',work.draft.explanation));
-      card.append(action('Open the framework',()=>openModule(work.moduleId)));panel.append(card);
+      const module=modules.find(item=>item.id===work.moduleId);
+      if(work.draft.mapValues&&module) {
+        const route=module.routes?.find(item=>item.id===work.example);
+        for(const [id,value] of Object.entries(work.draft.mapValues))if(value) card.append(el('p',(route?.rows.flat().find(item=>item.id===id)?.title||id)+': '+value));
+      }
+      if(work.draft.cells)for(const [dimension,row] of Object.entries(work.draft.cells)){
+        card.append(el('h4',dimension));row.forEach((cell,i)=>{if(cell)card.append(el('p',[work.draft.topics?.[i],cell.attribute,cell.example,cell.evidence].filter(Boolean).join(' · ')))});
+      }
+      card.append(action('Open the framework',()=>openModule(work.moduleId)));
+      if(module){
+        const record=el('details',undefined,'cr-detail');
+        record.append(el('summary','Clinician'),action('Open clinician record for this work',()=>openRecord(module,exampleFor(module),stages.findIndex(([id])=>id===work.stage),work)));
+        card.append(record);
+      }
+      panel.append(card);
     }
   }
   function render(){
@@ -2719,19 +4662,19 @@ window.mountClinicalWorkspace = function ({root,participant,openClinician,openTo
     record.append(el('summary','Clinician workspace'),action('Vocabulary support',()=>show('words-clinician')),
       action('Observations and assignments',()=>{
         const module=modules.find(item=>item.id===ui.module);
-        const example=exampleFor(module)?.id||'triangle';
-        openClinician({source:'clinical-preview',moduleId:module.id,topicId:example,phase:[0,1,2,4,5][ui.stage],
-          modelSeen:!!state.drafts[['model-viewed',module.id,module.contentVersion,example].join(':')],lookFor:module.lookFor,
-          version:module.contentVersion});
-      }),action('Open full framework library',openToolkit));
+        openRecord(module,exampleFor(module),ui.stage,null);
+      }),action('Earlier references and admin tools',openToolkit));
     sidebar.append(record);
     if(ui.view==='toolkit')mainActivity(panel);
     if(ui.view==='words'||ui.view==='words-clinician')window.ToolkitWords.render(shell,panel,{clinician:ui.view==='words-clinician'});
+    if(ui.view==='categories')window.ToolkitWordCategories.library(shell,panel);
     if(ui.view==='questions')questions(panel);
     if(ui.view==='teach'||ui.view==='investigate')activity(panel,ui.view);
     if(ui.view==='saved')saved(panel);
     if(ui.view==='progress'){
-      panel.append(el('h2','My Progress'),el('p','Words saved: '+state.words.length),el('p','Questions saved: '+state.questions.length),el('p','Activities saved: '+state.work.length));
+      panel.append(el('h2','My Progress'),el('h3','What I have saved'),
+        el('p','Words saved: '+state.words.length),el('p','Questions saved: '+state.questions.length),el('p','Activities saved: '+state.work.length),
+        el('h3','Skills we are tracking'),el('p','Open the clinician record of a saved activity to see observations of the skill and support used.'));
     }
     if(storageIssue)panel.prepend(el('p','Browser storage is full or unavailable. Recent changes are available while this page stays open.','cr-caption'));
     layout.append(sidebar,panel);
@@ -2834,6 +4777,7 @@ function collect(){if(S.mode==='enjoy')throw Error('Enjoy and share does not sav
  const pilot=window.ToolkitPilot.collect(m.id,{phase:$('phase').value,performance,visual:support.visual,prompted:support.visual==='prompted'||support.verbal+support.specific+support.modelling>0,teachingRevealed:S.modelViewed||S.knowledgeRevealed||[1,2].includes(S.stage)});
  if(!pilot&&S.framework==='F07'&&S.mode==='organiser'&&!document.querySelector('[data-response="comparison-dimensions"]'))throw Error('Select dimensions and build the comparison matrix first.');
  const f02Note=f02Observation&&document.body.dataset.f02View==='clinician';
+ const work=f02Note?f02Observation.work:null;
  const responses=f02Note?{observation:$('qualityNotes').value.trim()}:Object.fromEntries([...document.querySelectorAll('[data-response]')].map(e=>[e.dataset.response,e.value.trim()]));if(!pilot&&!Object.entries(responses).some(([key,value])=>value&&!(key==='comparison-dimensions'||key==='comparison-format'||(key.endsWith('-basis')&&value==='unknown'))))throw Error('Record at least one response or observation before saving.');
  const ratings=Object.fromEntries([...document.querySelectorAll('[data-rating]')].map(e=>[e.dataset.rating,e.value===''?null:Number(e.value)]));
  const target=$('target').value,success=$('accuracy').value,total=$('opportunities').value;
@@ -2843,7 +4787,7 @@ function collect(){if(S.mode==='enjoy')throw Error('Enjoy and share does not sav
  const prior=$('firstResponse').value||null;
  if(prior&&$('phase').value==='first')throw Error('A first response cannot link to another first response.');
  if(prior&&!S.attempts.some(r=>r.id===prior&&r.assignment_id===a.id))throw Error('The linked first response must belong to this assignment.');
- return {id:crypto.randomUUID(),participant_id:S.participant,assignment_id:a.id,synthetic:!S.cloud,payload:{schemaVersion:2,entryType:'response',activityVersion:C.activityVersion,measures,...(pilot?{pilot}:{}),wonderId:S.wonderId||null,continuationOf:S.continuationId||null,frameworkId:S.framework,moduleId:m.id,contentVersion:m.version,rubricVersion:C.rubricVersion,contextId:f02Note?(f02Observation.source||'f02')+'-'+f02Observation.topicId:context().id,contextVersion:f02Note?(f02Observation.version||'1.0.0'):(context().focus?'1.0.0':'0.1.0'),mode:S.mode,stage:stages[S.stage],sessionDate:$('sessionDate').value,phase:$('phase').value,firstResponseId:prior,performance,support,selection:$('selection').value,participation:$('engagement').value,backgroundRevealed:S.knowledgeRevealed,modelViewed:S.modelViewed,responses,ratings},created_at:new Date().toISOString()};
+ return {id:crypto.randomUUID(),participant_id:S.participant,assignment_id:a.id,synthetic:!S.cloud,payload:{schemaVersion:2,entryType:'response',activityVersion:C.activityVersion,measures,...(work?{participantWork:{id:work.id,moduleId:work.moduleId,contentVersion:work.contentVersion,organiser:work.organiser||null,example:work.example||null,stage:work.stage}}:{}),...(pilot?{pilot}:{}),wonderId:S.wonderId||null,continuationOf:S.continuationId||null,frameworkId:S.framework,moduleId:m.id,contentVersion:m.version,rubricVersion:C.rubricVersion,contextId:f02Note?(f02Observation.source||'f02')+'-'+f02Observation.topicId:context().id,contextVersion:f02Note?(f02Observation.version||'1.0.0'):(context().focus?'1.0.0':'0.1.0'),mode:S.mode,stage:stages[S.stage],sessionDate:$('sessionDate').value,phase:$('phase').value,firstResponseId:prior,performance,support,selection:$('selection').value,participation:$('engagement').value,backgroundRevealed:S.knowledgeRevealed,modelViewed:S.modelViewed,responses,ratings},created_at:new Date().toISOString()};
 }
 async function savePending(){if(S.busy||!S.pending)return;setBusy(true);const row=S.pending,ticket=S.generation;try{const saved=S.cloud?await S.adapter.saveAttempt(row):row;if(ticket!==S.generation)return;if(!S.attempts.some(a=>a.id===saved.id))S.attempts.push(saved);S.pending=null;S.dirty=false;if(saved.payload.entryType==='wonder'){S.wonderDirty=false;$('wonderQuestion').value='';}const stored=persistDemo();msg(S.cloud?'Saved to authorised participant record and read back.':stored?'Saved synthetic response in this browser tab session.':'Saved in memory only; browser storage is unavailable.');$('retry').hidden=true;renderHistory();}catch(e){if(ticket===S.generation){msg('Not confirmed saved. Your response remains here. '+e.message);$('retry').hidden=false;}}finally{if(ticket===S.generation)setBusy(false)}}
 function renderHistory(){renderWonders();if(f02Observation&&document.body.dataset.f02View==='clinician')$('assignF02').hidden=!!assignment();const a=assignment();$('firstResponse').replaceChildren(option('','No linked first response'),...S.attempts.filter(r=>r.assignment_id===a?.id&&r.payload.phase==='first').map(r=>option(r.id,r.payload.sessionDate+' · '+r.payload.contextId)));
@@ -2935,6 +4879,14 @@ function showF02Clinician(activity){
  $('presentation').value='oral';
  $('backF02').textContent=activity.source==='clinical-preview'?'Back to teaching workspace':'Back to the tree';
  $('assignF02').textContent='Assign '+S.module+' for recording';
+ const linked=$('linkedParticipantWork');
+ linked.replaceChildren();linked.hidden=!activity.work;
+ if(activity.work){
+  const work=activity.work;
+  linked.append(n('strong','Linked participant work'),n('p',work.title+' · '+work.stage+' · '+work.contentVersion+' · '+(work.organiser||'saved response')));
+  if(work.draft.explanation)linked.append(n('p',work.draft.explanation));
+  if(work.draft.nodes)linked.append(n('p',work.draft.nodes.map(item=>item.label).filter(Boolean).join(' · ')));
+ }
  $('f02RecordSkill').textContent='Skill to listen for: '+(activity.lookFor||'Uses a sorting rule to place an example and explain why it belongs.')+(activity.usedHelp?' The learner opened the practice clue.':'');
  window.scrollTo(0,0);
 }

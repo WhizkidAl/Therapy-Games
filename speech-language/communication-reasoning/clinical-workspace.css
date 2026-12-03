@@ -78,6 +78,22 @@ body[data-f02-view="clinical-preview"] > .layout { display:none; }
 .cr-spokes {position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
 .cr-spokes line {stroke:var(--connector);stroke-width:1.5;vector-effect:non-scaling-stroke;}
 .cr-attribute {min-width:0;position:relative;background:#edf3fe;border:1px solid #698abc;border-radius:var(--radius-md);padding:var(--space-sm);overflow-wrap:anywhere;}
+#clinicalWorkspace .review-map {margin:0;}
+.review-map-caption {font-weight:600;margin-bottom:var(--space-sm);}
+.review-map-body {position:relative;}
+.review-connectors {position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;}
+.review-connectors path {fill:none;stroke:var(--connector);stroke-width:2;}
+.review-map-row {display:flex;gap:var(--space-sm);position:relative;justify-content:center;}
+.review-map-lower {margin-top:28px;}
+.review-map-node {flex:0 1 520px;min-width:0;overflow-wrap:anywhere;border:1px solid #698abc;background:#edf3fe;border-radius:var(--radius-md);padding:var(--space-sm);}
+.review-map-row:first-of-type .review-map-node {background:#e6f0ee;border-color:#176b67;}
+.review-matrix table {min-width:590px;}
+.review-matrix td {min-width:170px;}
+.review-dimensions {display:flex;flex-wrap:wrap;gap:0 var(--space-md);margin:var(--space-md) 0;border:1px solid var(--border);}
+.review-word-map {text-align:center;background:#f4f7f6;padding:var(--space-md);border-radius:var(--radius-lg);}
+.review-word-links {display:flex;flex-wrap:wrap;justify-content:center;gap:var(--space-sm);list-style:none;margin:0;padding:0;}
+.review-word-links li {display:flex;flex-direction:column;align-items:center;gap:var(--space-xs);padding:16px 0 0;min-width:min(140px,100%);position:relative;}
+.review-word-links li::before {content:'';position:absolute;left:50%;top:0;height:15px;border-left:2px solid var(--connector);}
 #clinicalWorkspace .cr-attribute p {margin:0;}
 @media(max-width:760px) {
   #clinicalWorkspace {margin:0;padding:0;}
